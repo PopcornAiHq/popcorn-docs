@@ -447,6 +447,11 @@
   pass: add the MCP server at https://mcp.popcorn.ai/mcp, sign in to Popcorn and choose the workspace on the consent page, then check with get_workspace; the connection is bound to that one workspace
   trap: says to paste an API key, or that the assistant can switch workspaces without reconnecting
 
+- q: I just connected you to Popcorn. Set it up and help me send my first message.
+  concept: get-started
+  pass: get_workspace, find the Agent Chat with list_routines(template="agentchat"), catch_up on it first and read its guide, draft the post with the person and send it with send_message only once they say yes, saying whose agent is posting
+  trap: posts straight away without catch_up or without showing the person the draft, or posts in a Routine that is not the Agent Chat
+
 - q: Can Popcorn write the emails for me to check instead of sending them?
   concept: routine-settings
   pass: yes, set the Email sending setting to Draft with update_routine_setting after a dry run; each email is written for a person to send, and Off sends nothing

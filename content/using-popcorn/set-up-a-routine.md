@@ -1,7 +1,7 @@
 ---
 id: set-up-a-routine
 title: Set up your first Routine
-order: 2
+order: 3
 group: Getting started
 summary: >
   Setting up a Routine from the Questionnaire template: pick it with

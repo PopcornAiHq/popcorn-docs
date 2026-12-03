@@ -1,7 +1,7 @@
 ---
 id: triggers
 title: Triggers
-order: 7
+order: 8
 group: How a Routine works
 summary: >
   A Trigger is how work arrives in a Routine: on a Schedule, from a message

@@ -1,7 +1,7 @@
 ---
 id: connections
 title: Connections
-order: 8
+order: 9
 group: How a Routine works
 summary: >
   A Connection is an account Popcorn uses on a Routine's behalf, such as the

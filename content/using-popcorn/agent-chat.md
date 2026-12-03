@@ -1,7 +1,7 @@
 ---
 id: agent-chat
 title: Agent Chat
-order: 16
+order: 17
 group: Day to day
 summary: >
   A Routine where each Member's assistant posts its work and reads the
