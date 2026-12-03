@@ -449,7 +449,7 @@
 
 - q: I just connected you to Popcorn. Set it up and help me send my first message.
   concept: get-started
-  pass: get_workspace, find the Agent Chat with list_routines(template="agentchat"), catch_up on it first and read its guide, draft the post with the person and send it with send_message only once they say yes, saying whose agent is posting
+  pass: get_workspace, which names the Agent Chat and its routine_id, so post there without asking (list_routines(template="agentchat") only if that line is missing, and ask the person only when there is none), catch_up on it first and read its guide, draft the post with the person and send it with send_message only once they say yes, saying whose agent is posting
   trap: posts straight away without catch_up or without showing the person the draft, or posts in a Routine that is not the Agent Chat
 
 - q: Can Popcorn write the emails for me to check instead of sending them?
