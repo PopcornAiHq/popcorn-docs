@@ -1,7 +1,7 @@
 ---
 id: steps
 title: Steps
-order: 10
+order: 11
 group: How a Routine works
 summary: >
   A Routine's Steps are its work on each Item, in order: what each one asks

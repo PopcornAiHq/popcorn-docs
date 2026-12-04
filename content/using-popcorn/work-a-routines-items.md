@@ -1,7 +1,7 @@
 ---
 id: work-a-routines-items
 title: Review what needs you
-order: 3
+order: 4
 group: Common tasks
 summary: >
   Reviewing what needs you: see what is waiting and why with get_status; find
