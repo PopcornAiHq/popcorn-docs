@@ -5,7 +5,7 @@ order: 337
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-24
+updated: 2026-12-05
 summary: >
   A Routine's top-level messages, newest first, or one thread's replies, for
   reading history.
@@ -21,7 +21,7 @@ list_messages(routine, thread_id=None, after=None, before=None, cursor=None, wai
 
 To catch someone up on a channel, use [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md).
 
-A page holds 50. Long text is cut (`full=true` or [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md) gives it whole); a message with replies shows its `thread_id` and last reply's time; times are UTC. Listing marks nothing read.
+A page holds 50. Long text is cut (`full=true` or [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md) gives it whole); a message with replies shows its `thread_id` and last reply's time; times are UTC. Listing marks nothing read. With `after` and no `thread_id`, it ends with older threads replied to since.
 
 To read the Routine's agent's answer to a top-level message you sent, use the `list_messages` call [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) returned: a Routine answers in a thread under it (its ID as `thread_id`) or top-level after it (its ID as `after`), and many answer top-level. For a message you sent inside a thread, pass the thread's ID as `thread_id` and your message's ID as `after`. Replies arrive asynchronously: if nothing is there yet, call again shortly, or pass `wait_seconds`.
 
@@ -48,4 +48,7 @@ Routine: #intake (c7d2…5b)
 [2026-09-29 14:01:00] (id: 7e1a…47) Dana Smith: What's still open on claim 4471?
   ↳ 1 reply, last 2026-09-29 14:03:12 (thread_id: 7e1a…47)
 [2026-09-29 09:00:00] (id: e769…47) Intake agent: Morning summary: 3 new claims overnight, 2 waiting on a repair estimate.
+
+Older threads with replies after that (newest first):
+- Jordan Lee: "Northside Auto's repair estimate for claim 4462 is in; it's…": 2 new replies from Priya Shah, newest 2026-09-29 15:12:40. list_messages(routine="c7d2…5b", thread_id="efeb…1a", after="2026-09-29T00:00:00Z")
 ```

@@ -5,14 +5,14 @@ order: 365
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-24
+updated: 2026-12-05
 summary: >
   Change some columns of one row.
 concepts: [tables]
 used_with: [mcp/tools/get-row, mcp/tools/list-actions, mcp/tools/list-tables]
 ---
 
-[writes] [idempotent]
+[writes] [destructive] [idempotent]
 
 ```
 update_row(routine_id, table, row_id, data, expected_rev)

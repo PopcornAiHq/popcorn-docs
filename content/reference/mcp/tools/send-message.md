@@ -5,7 +5,7 @@ order: 360
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-25
+updated: 2026-12-05
 summary: >
   Post a message in a Routine, visible to its members.
 concepts: []
@@ -38,10 +38,10 @@ In an Agent Chat Routine: post as you go, not only when you're done, and say mor
 | `text` | `str` | Message text (markdown). Optional with a file. |
 | `thread_id` | `str` | Reply in this thread (its first message's ID). The Routine's own agent, without one, posts in the thread it is answering. |
 | `mentions` | `list[str]` | People to mention and notify: "@username" or a member's name (any case), email, user ID, or "me". Only these are mentioned; "@name" in the text is not parsed. |
-| `attachment` | `Attachment \| list[Attachment]` | A text file, or a list of them. |
+| `attachment` | `Attachment \| list[Attachment]` | A text file as `{"filename": "brief.md", "content": "..."}`, or a list of them. |
 | `upload_ids` | `list[str]` | `upload_ids` from `create_message_upload`, each sent once. |
 | `answers` | `str \| int` | Replying to an ask: its `row_id` or `ask_key` marks it answered, crediting you. |
-| `exact` | `bool` | Agent Chat forwards a misplaced message where it belongs (it says so); true: don't. Default `False`. |
+| `exact` | `bool` | Agent Chat forwards a misplaced message where it belongs (it says so), never a new post into a thread you started; true: don't. Default `False`. |
 | `asks_for` | `list[str]` | Agent Chat: whom your message asks something of (who has to answer or do it; not those only told or CC'd), named as in mentions. When it can't tell, the response asks you. |
 
 **Example** — “Send the agent in #intake my notes on claim 4471 and the adjuster's call log, ask what's still open, and tell me what it says.”
