@@ -5,7 +5,7 @@ order: 301
 group: MCP
 layout: lookup
 generated: scripts/sync-mcp.py
-updated: 2026-11-24
+updated: 2026-12-05
 summary: >
   Every tool the hosted server offers and what it does, with what its badges
   mean and which tools preview a change before making it.
@@ -52,7 +52,7 @@ declares to your assistant, helping it decide what to ask before a call:
 - **[`create_routine_file_upload`](https://docs.popcorn.ai/mcp/tools/create-routine-file-upload.md)** — [writes] Get a URL to upload one file you made, for the next version of a Routine's template.
 - **[`create_routine_template`](https://docs.popcorn.ai/mcp/tools/create-routine-template.md)** — [writes] [dry run] Create a new Routine Template, owned by this workspace, from files you write, with its first Version.
 - **[`create_routine_version`](https://docs.popcorn.ai/mcp/tools/create-routine-version.md)** — [writes] [destructive] [dry run] Save changes as the next version of the Routine's own copy of its Routine Template.
-- **[`create_rows`](https://docs.popcorn.ai/mcp/tools/create-rows.md)** — [writes] [dry run] Add rows to one of a Routine's tables.
+- **[`create_rows`](https://docs.popcorn.ai/mcp/tools/create-rows.md)** — [writes] [destructive] [dry run] Add rows to one of a Routine's tables.
 
 ## D
 
@@ -134,5 +134,5 @@ declares to your assistant, helping it decide what to ask before a call:
 ## U
 
 - **[`update_routine_setting`](https://docs.popcorn.ai/mcp/tools/update-routine-setting.md)** — [writes] [destructive] [dry run] Change one of a Routine's settings, on this Routine only.
-- **[`update_row`](https://docs.popcorn.ai/mcp/tools/update-row.md)** — [writes] [idempotent] Change some columns of one row.
+- **[`update_row`](https://docs.popcorn.ai/mcp/tools/update-row.md)** — [writes] [destructive] [idempotent] Change some columns of one row.
 <!-- /generated -->

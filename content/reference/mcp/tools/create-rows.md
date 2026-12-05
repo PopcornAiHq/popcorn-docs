@@ -5,14 +5,14 @@ order: 313
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-13
+updated: 2026-12-05
 summary: >
   Add rows to one of a Routine's tables.
 concepts: [tables]
 used_with: [mcp/tools/update-row, mcp/tools/get-table, mcp/tools/list-rows, mcp/tools/list-tables]
 ---
 
-[writes] [dry run]
+[writes] [destructive] [dry run]
 
 ```
 create_rows(routine_id, table, rows, merge_on=None, confirm=False, plan_id=None)
