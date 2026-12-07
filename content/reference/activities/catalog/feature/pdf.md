@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/feature
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-11-25
+updated: 2026-12-07
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -55,7 +55,7 @@ combined by `pdf.merge_page_rows`.
 | `pages` | list of PdfPageImage | yes | Rendered page image refs from pdf.render_pages. |
 | `max_pages` | integer, optional | no | Maximum number of page refs to inspect serially. Default `3`. |
 | `instructions` | string | yes | Extraction instructions for the visible PDF page content. |
-| `model` | string | no | Claude model id or Bedrock inference profile id. Default `"claude-sonnet-4-6"`. |
+| `model` | string | no | Claude model id or Bedrock inference profile id. Default `"claude-sonnet-5-5"`. |
 | `max_tokens` | integer | no | Maximum model output tokens per page. Default `4096`. |
 | `progress_total_pages` | integer, optional | no | Total pages across all batches — the denominator for the overall completion percentage shown during extraction. |
 
