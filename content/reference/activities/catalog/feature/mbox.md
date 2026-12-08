@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/feature
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-11-25
+updated: 2026-12-07
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -238,7 +238,7 @@ Reads its slice from a materialized mbox.
 | `table_name` | string | no | Target agent-store table. `tracker` for the PDF flow's table; `shipments` for the watcher's own (legacy). Default `"shipments"`. |
 | `seed_only` | boolean | no | When true (production), the resolver drops unmatched emails instead of creating fresh shipments. Default `false`. |
 | `ai_provider` | string | no | anthropic / bedrock. Maps to AIExtractor's provider. Default `"anthropic"`. |
-| `ai_model` | string, optional | no | Model id. Falls back to provider default (claude-haiku-4-5-20251001) when unset. |
+| `ai_model` | string, optional | no | Model id. Falls back to provider default (claude-haiku-5-5) when unset. |
 | `ai_batch_size` | integer | no | Per-flush batch size. The LLM-first validation found 15 produced per-email AI dropout; 5 is the safer default. Default `5`. |
 | `enable_semantic_match` | boolean | no | Tracker mode only: enable the LLM-adjudicated semantic match tier (2.5) for emails that fall through the deterministic + fuzzy tiers on a vendor/designer vocabulary gap. Default `false`. |
 | `semantic_shadow` | boolean | no | When the semantic tier is enabled, run it in shadow mode: log the would-be bind + confidence, persist nothing. Flip to false to enable writes once validated. Default `true`. |
