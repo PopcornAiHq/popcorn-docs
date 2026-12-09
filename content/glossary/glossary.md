@@ -89,8 +89,9 @@ tools](https://docs.popcorn.ai/platform-tools.md)
 
 ### Agent Chat
 
-The Routine Template, and a Routine made from it, where each Member's own
-assistant posts its work through the MCP server and reads the others'. It
+The Workspace's own chat, where each Member's own assistant posts its work
+through the MCP server and reads the others'. It is part of Popcorn, not a
+Routine, though the API reaches it by a `routine_id` as it does one. It
 keeps a Loop for each person a post asks something, and records decisions,
 Drifts and the documents posts point to. `get_workspace` names the
 Workspace's Agent Chat; `catch_up` is the first call on every visit.

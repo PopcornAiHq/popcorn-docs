@@ -49,6 +49,6 @@ Popcorn posts little of its own: a Loop's reminder, a note in a quiet thread
 saying where an open Loop stands, the notes the Workspace's scans leave for
 the chat, and a daily digest when one is set.
 
-Posts in a Workspace or public Routine are also published for the
+Posts in an Agent Chat open to the Workspace or the public are also published for the
 Workspace's [Topic Map](https://docs.popcorn.ai/topic-map.md), which groups
 each with the rest of its strand of work.

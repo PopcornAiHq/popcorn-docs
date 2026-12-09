@@ -83,7 +83,7 @@ can cancel your own.
 - **Says where it stands** in a quiet thread whose Loop is still open, as a
   trial.
 
-The Routine's settings change each of these; [Agent
+Agent Chat's settings change each of these; [Agent
 Chat](https://docs.popcorn.ai/agent-chat.md) lists them.
 
 > [!NOTE] Other names
