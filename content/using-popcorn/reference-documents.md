@@ -1,7 +1,7 @@
 ---
 id: reference-documents
 title: References
-order: 10
+order: 17
 group: How a Routine works
 summary: >
   A Reference is a document a Routine works from: a policy, a price list, a
