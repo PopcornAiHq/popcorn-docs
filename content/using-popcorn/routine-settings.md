@@ -1,7 +1,7 @@
 ---
 id: routine-settings
 title: Routine Settings
-order: 20
+order: 27
 group: Customizing a Routine
 summary: >
   Routine Settings tune one Routine without changing what it does: whether

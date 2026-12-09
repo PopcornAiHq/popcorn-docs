@@ -53,8 +53,8 @@ def search_docs(
     A query that matches nothing returns the nearest entries rather than an
     empty result.
 
-    Pages are in one of two parts. "use" pages are about working with
-    Routines; "build" pages are about what a Routine Template is made of, for
+    Pages are in one of two parts. "use" pages are about Agent Chat and
+    working with Routines; "build" pages are about what a Routine Template is made of, for
     someone building or changing one. The glossary and the references belong
     to both. Omit part to search everything.
 

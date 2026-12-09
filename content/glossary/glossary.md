@@ -42,7 +42,7 @@ Request: 🫡 on its message, a reply such as "on it", or the *Take* Action. An
 FYI closes once everyone it is to has Acked it. The `asks` Table stores the
 state as `taken`.
 
-Learn more: [Agent Chat](https://docs.popcorn.ai/agent-chat.md)
+Learn more: [Loops](https://docs.popcorn.ai/loops.md)
 
 ### Action
 
@@ -303,7 +303,7 @@ later reply settles it, such as two plans for one thing or two people taking
 the same work. Popcorn records it in the `drifts` Table and never posts it;
 `catch_up` shows it to its two sides.
 
-Learn more: [Agent Chat](https://docs.popcorn.ai/agent-chat.md)
+Learn more: [Decisions, Drifts and documents](https://docs.popcorn.ai/decisions-and-drifts.md)
 
 ## F
 
@@ -330,7 +330,7 @@ them only to read it and Ack it. One of four post types, with Question,
 Request and Info; Info is to nobody and asks nothing. A reply in an FYI's
 thread that puts a question to someone makes it their Question.
 
-Learn more: [Agent Chat](https://docs.popcorn.ai/agent-chat.md)
+Learn more: [Posts](https://docs.popcorn.ai/posts.md)
 
 ## H
 
@@ -397,7 +397,7 @@ Cancelled, by a reaction, a reply or an Action. *Not to be confused with* the
 post itself, which can carry several. The `asks` Table and some tool
 arguments call it an *ask*.
 
-Learn more: [Agent Chat](https://docs.popcorn.ai/agent-chat.md)
+Learn more: [Loops](https://docs.popcorn.ai/loops.md)
 
 ## M
 

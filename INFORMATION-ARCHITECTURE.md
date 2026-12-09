@@ -15,8 +15,8 @@ directory says which: `content/using-popcorn/` or `content/building-templates/`.
 Each part also has a short name, `use` or `build`, which is what search,
 `chunks.json` and the docs tools' `part` argument say.
 
-- **`use`**, Using Popcorn — for a Popcorn user and their assistant, working
-  with Routines. Popcorn is used both in its app and headless, from an
+- **`use`**, Using Popcorn — for a Popcorn user and their assistant, taking
+  part in Agent Chat and working with Routines. Popcorn is used both in its app and headless, from an
   assistant connected over MCP, so a page says where a thing is done when the
   two differ. This is also what that assistant reads first.
 - **`build`**, Building Routine Templates — for someone building or changing
@@ -85,8 +85,8 @@ page rather than repeating it. When a task page and a thing's page overlap,
 the thing's page is authoritative.
 
 **Order:** tasks first, then things. In Using Popcorn the sidebar opens with
-Getting started and Common tasks, and the pages about one thing follow,
-grouped by topic.
+Getting started, then Agent Chat, which most readers come for first, then
+Common tasks; the pages about one thing follow, grouped by topic.
 
 **Shape:** frontmatter with a `summary` under 400 characters, then the body.
 The summary is the answer; the body is the explanation. A page whose body is
