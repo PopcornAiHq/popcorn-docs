@@ -97,7 +97,7 @@ CONCEPTS: dict[str, tuple[str, ...] | None] = {
     "routine_change": ("steps",),
     "messages": None,
     "search_messages": None,
-    "check_in": ("agent-chat",),
+    "check_in": ("catching-up", "agent-chat"),
     "app_bundle": ("copying-a-template", "versions"),
     "code_blocks": ("template-authoring",),
     "flows": ("flow-grammar",),
@@ -112,7 +112,7 @@ CONCEPTS: dict[str, tuple[str, ...] | None] = {
     "actions": ("actions-and-status",),
     "history": ("history",),
     "memories": None,
-    "notifications": None,
+    "notifications": ("notifications",),
     "docs": None,
 }
 # Long enough that no word or shortened ID matches, only an opaque token.

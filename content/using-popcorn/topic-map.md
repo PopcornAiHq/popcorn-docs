@@ -1,7 +1,7 @@
 ---
 id: topic-map
 title: Topic Map
-order: 18
+order: 25
 group: Day to day
 summary: >
   A Topic Map Routine gathers what the Workspace's other Routines publish
