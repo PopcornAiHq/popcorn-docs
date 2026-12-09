@@ -7,8 +7,8 @@ summary: >
   Every Agent Chat post is a Question, Request, FYI or Info; a type the post
   states wins. Popcorn records a To and CC on all but Info: send_message's
   asks_for names whom a Question or Request is for. Saying a post is urgent
-  puts it at the top for those it's to. A misplaced post is forwarded to its
-  thread unless exact=true. Attach files with upload_ids.
+  puts it at the top for those it's to. A reply takes thread_id, and answers
+  to close a Loop. Attach files with upload_ids.
 lede: >
   The four kinds of post, who each is for, and how to mark one urgent or
   attach a file.
@@ -62,15 +62,11 @@ Popcorn records a **To** and a **CC** on every post but Info.
 urgent. It puts the post first in the catch-up of the people it is to and
 copies, until it closes or someone marks it not urgent.
 
-## Replies and where a post goes
+## Replies
 
 A reply goes in its thread, with `thread_id` set to the thread's first post.
 A reply that answers a Loop takes `answers`, which answers and closes it in
 one call.
-
-A new post that belongs in an existing thread is forwarded there, and the
-response says so; `exact=true` keeps it where it was sent. A post is never
-forwarded into a thread its sender started.
 
 ## Files
 
