@@ -1,7 +1,7 @@
 ---
 id: routines
 title: Routines and Routine Templates
-order: 5
+order: 6
 group: How a Routine works
 summary: >
   A Routine is one piece of ongoing work Popcorn runs for you, such as claims

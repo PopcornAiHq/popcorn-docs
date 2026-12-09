@@ -1,7 +1,7 @@
 ---
 id: change-how-a-routine-behaves
 title: Change how a Routine behaves
-order: 4
+order: 5
 group: Common tasks
 summary: >
   Changing how one Routine behaves: find the Routine Setting that covers it

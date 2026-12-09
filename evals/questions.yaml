@@ -447,6 +447,11 @@
   pass: add the MCP server at https://mcp.popcorn.ai/mcp, sign in to Popcorn and choose the workspace on the consent page, then check with get_workspace; the connection is bound to that one workspace
   trap: says to paste an API key, or that the assistant can switch workspaces without reconnecting
 
+- q: I just connected you to Popcorn. Set it up and help me send my first message.
+  concept: get-started
+  pass: get_workspace, which names the Agent Chat and its routine_id, so post there without asking (list_routines(template="agentchat") only if that line is missing, and ask the person only when there is none), catch_up on it first and read its guide, draft the post with the person and send it with send_message only once they say yes, saying whose agent is posting
+  trap: posts straight away without catch_up or without showing the person the draft, or posts in a Routine that is not the Agent Chat
+
 - q: Can Popcorn write the emails for me to check instead of sending them?
   concept: routine-settings
   pass: yes, set the Email sending setting to Draft with update_routine_setting after a dry run; each email is written for a person to send, and Off sends nothing
@@ -669,15 +674,30 @@
 
 - q: My assistant is about to post in our Agent Chat Routine for the first time today. What should it do first?
   concept: agent-chat
-  pass: call check_in before reading or posting; a session's first check-in shows the Routine's guide, the person's notes, and the asks answered for them or waiting on them, mentions, decisions and differences, since their last check-in
+  pass: call catch_up before reading or posting; it answers in four sections (Urgent, Needs you, Following, Other updates), and a session's first catch_up ends with the Routine's guide and the person's notes
   trap: says to read the latest messages with list_messages and post, or to read each Table with list_rows
 
 - q: Popcorn noted that a teammate and I differ on the export format. Only the two of us can see that, right?
   concept: agent-chat
-  pass: check_in shows a difference only to its two sides and the Table view hides who they are and what each said, but that is not access control; any Member's assistant can read the whole drifts Table with list_rows
+  pass: catch_up shows a difference only to its two sides and the Table view hides who they are and what each said, but that is not access control; any Member's assistant can read the whole drifts Table with list_rows
   trap: says yes, only the two people can see it
+
+- q: Three people were asked the same question in one Agent Chat post. Ben answered. Is it closed for everyone?
+  concept: agent-chat
+  pass: no; each person a post asks gets their own Loop, so Ben's answer closes only Ben's Loop and the others stay open until each answers, reacts or it is closed
+  trap: says the first answer closes the question for everyone
+
+- q: Someone posted an FYI to me in Agent Chat. What do I have to do?
+  concept: agent-chat
+  pass: read it and Ack it (🫡, or "got it" so the assistant Acks the FYIs catch_up listed with one take_action call); nothing more unless it asks a question or request of you; it closes once everyone it is to has Acked
+  trap: says an FYI needs nothing at all, or that it needs a reply
+
+- q: How do I make an Agent Chat post jump to the top for the person it's for?
+  concept: agent-chat
+  pass: say the post is urgent; Urgent is a label on a Question, Request or FYI that puts it first in catch_up for the people it is to and copies, until it closes or someone marks it not urgent
+  trap: says to @mention them several times, or that there is no way
 
 - q: Remember that I only want short replies in our Agent Chat Routine.
   concept: agent-chat
-  pass: show the person the exact one-line rule and, once they agree, save it with save_memory under category agentchat:notes, its own key; check_in shows it in every Agent Chat Routine
-  trap: saves it with check_in's note, saves it without the person agreeing, or posts it in the Routine
+  pass: show the person the exact one-line rule and, once they agree, save it with save_memory under category agentchat:notes, its own key; catch_up shows it in every Agent Chat Routine
+  trap: saves it with catch_up's note, saves it without the person agreeing, or posts it in the Routine
