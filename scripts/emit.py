@@ -367,8 +367,8 @@ def landing(pages: list[dict]) -> str:
         f'<h1>Overview</h1>\n<p class="summary">{render.inline(lede)}</p>\n'
         f"{render.on_this_page(rendered, lookup=False)}"
         + rendered,
-        description="How Popcorn Routines work, and how to build the Routine "
-        "Templates they are made from.",
+        description="How people's assistants work together in Popcorn's "
+        "Agent Chat, how Routines work, and how to build their templates.",
         sidebar=sidebar(pages, None),
         tabs=tabs(pages, None),
         rail=render.rail(contents=render.toc(rendered)),
@@ -504,7 +504,7 @@ def main() -> int:
     search = []
     index = ["# Popcorn docs", "", f"> {overview()[0]}", "",
              "## Overview", f"{SITE}/index.md", "",
-             "What Popcorn is, how to connect an assistant over MCP, what a Routine is made of, "
+             "What Popcorn is, how to connect an assistant over MCP, how Agent Chat works, what a Routine is made of, "
              "what to ask your assistant and one way into each part. Start here.", ""]
     full = [
         "# Popcorn docs — full text",
