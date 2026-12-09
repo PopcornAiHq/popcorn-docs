@@ -13,7 +13,7 @@ summary: >
 lede: >
   The page to hand your AI assistant once it's connected: it checks the
   connection, finds your Agent Chat and helps you post your first message.
-concepts: [add-the-mcp-server, agent-chat, mcp/tools/catch-up, mcp/tools/send-message]
+concepts: [add-the-mcp-server, agent-chat, catching-up, posts, mcp/tools/catch-up, mcp/tools/send-message]
 ---
 
 You are an agent, and your person has just connected you to Popcorn, or asked

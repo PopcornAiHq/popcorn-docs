@@ -131,7 +131,7 @@ its source no longer has.
 |---|---|---|
 | a page per command (`cli/commands/<command>.md`, with commands that have no subcommands on `cli/commands/other.md`); the generated regions of `cli/index.md` (`basics`) and `cli/commands/index.md` (`commands`), whose prose is hand-written | `scripts/sync-cli.py` | automatically, daily |
 | a page per tier (`activities/catalog/<tier>/index.md`) and a page per domain under it (`activities/catalog/foundation/store.md`); the `tiers` region of `activities/catalog/index.md`. The overview, `activities/index.md`, is hand-written | `scripts/sync-activities.py` | after each prod deploy, by the backend's deploy pipeline; or by hand through an authenticated CLI |
-| a page per tool (`mcp/tools/get-status.md`) and the `tools` region of `mcp/tools/index.md` (every tool, A to Z). The overview, `mcp/index.md`, is hand-written | `scripts/sync-mcp.py` | after each prod deploy, by the backend's deploy pipeline; or by hand against a local backend checkout, under Python 3.14 since it parses the backend's source |
+| a page per tool (`mcp/tools/get-status.md`) and the `areas` and `tools` regions of `mcp/tools/index.md` (every tool by area, and A to Z). The overview, `mcp/index.md`, is hand-written | `scripts/sync-mcp.py` | after each prod deploy, by the backend's deploy pipeline; or by hand against a local backend checkout, under Python 3.14 since it parses the backend's source |
 
 ### The CLI reference
 

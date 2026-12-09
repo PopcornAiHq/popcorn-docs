@@ -1,7 +1,7 @@
 ---
 id: customizing-a-routine
 title: Customizing a Routine
-order: 19
+order: 26
 group: Customizing a Routine
 summary: >
   Customizing a Routine changes it alone. Its Routine Settings, Connections,

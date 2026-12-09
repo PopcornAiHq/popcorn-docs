@@ -6,11 +6,11 @@ arguments, as the server itself declares them: the name and signature of each
 function registered with `@mcp.tool`, its docstring, and its annotations.
 Each tool has a page of its own (`mcp/tools/get-status.md`) with its
 signature, arguments and example, and the Tools page (`mcp/tools/index.md`)
-lists every tool A to Z, one line each. They are generated, never
+lists every tool by area (`AREAS`) and A to Z, one line each. They are generated, never
 hand-written, for the same reason as the activity reference — the
 definitions are what the server serves, and a hand-kept list is a second
 source that can only drift from them. The Tools page's prose and frontmatter
-are hand-written, though: this script fills only its `tools` region
+are hand-written, though: this script fills only its `areas` and `tools` regions
 (`fences.py`).
 
 The MCP overview above them, `mcp/index.md`, is hand-written: what the
@@ -97,7 +97,7 @@ CONCEPTS: dict[str, tuple[str, ...] | None] = {
     "routine_change": ("steps",),
     "messages": None,
     "search_messages": None,
-    "check_in": ("agent-chat",),
+    "check_in": ("catching-up", "agent-chat"),
     "app_bundle": ("copying-a-template", "versions"),
     "code_blocks": ("template-authoring",),
     "flows": ("flow-grammar",),
@@ -112,8 +112,21 @@ CONCEPTS: dict[str, tuple[str, ...] | None] = {
     "actions": ("actions-and-status",),
     "history": ("history",),
     "memories": None,
-    "notifications": None,
+    "notifications": ("notifications",),
     "docs": None,
+}
+# The area of Popcorn each tool module's tools serve, in the order the Tools
+# page lists them: what a reader is doing, rather than which page explains
+# it. A module missing here stops the sync, as one missing from CONCEPTS
+# does, so a new module is placed in an area, not left out.
+AREAS: dict[str, tuple[str, ...]] = {
+    "Agent Chat": ("check_in", "messages", "search_messages"),
+    "You and your Workspace": ("context", "memories", "notifications"),
+    "Docs": ("docs",),
+    "Working a Routine": ("details", "status", "actions", "agent_store", "history", "triggers"),
+    "Setting up a Routine": ("new_project", "setup", "connections", "references"),
+    "Changing how a Routine works": ("settings", "instructions", "routine_change"),
+    "Building a template": ("app_bundle", "code_blocks", "flows"),
 }
 # Long enough that no word or shortened ID matches, only an opaque token.
 _LONG_TOKEN = re.compile(r"[A-Za-z0-9+/=_-]{32,}")
@@ -555,13 +568,29 @@ def tool_list(found: list[dict]) -> str:
     return "\n".join(out).strip("\n")
 
 
+def area_table(found: list[dict]) -> str:
+    """The Tools page's `areas` region: one row per area of Popcorn, in
+    `AREAS` order, listing its tools A to Z, each linking its page."""
+    placed = {m for modules in AREAS.values() for m in modules}
+    missing = sorted({t["module"] for t in found} - placed)
+    if missing:
+        sys.exit(f"✖  tool module(s) {missing} have no area in AREAS — place each in one")
+    rows = ["| Area | Tools |", "|---|---|"]
+    for area, modules in AREAS.items():
+        names = sorted(t["name"] for t in found if t["module"] in modules)
+        if names:
+            links = ", ".join(f"[`{n}`](https://docs.popcorn.ai/{tool_id(n)}.md)" for n in names)
+            rows.append(f"| {area} | {links} |")
+    return "\n".join(rows)
+
+
 def pages(found: list[dict], shown: dict[str, dict]) -> dict[pathlib.Path, str]:
     """Every MCP page, by the path it is written to, without `updated:`."""
     names = {t["name"] for t in found}
     index = REFERENCE / TOOLS / "index.md"
     if not index.exists():
-        sys.exit(f"✖  {index.relative_to(ROOT)} is missing — it is hand-written, with a `tools` region")
-    page = fences.fill(index.read_text(), {"tools": tool_list(found)}, str(index.relative_to(ROOT)))
+        sys.exit(f"✖  {index.relative_to(ROOT)} is missing — it is hand-written, with `areas` and `tools` regions")
+    page = fences.fill(index.read_text(), {"areas": area_table(found), "tools": tool_list(found)}, str(index.relative_to(ROOT)))
     out = {index: platform_version.without(page)}
     for n, tool in enumerate(sorted(found, key=lambda t: t["name"]), 2):
         out[REFERENCE / f"{tool_id(tool['name'])}.md"] = tool_page(tool, shown, ORDER + n, names)
