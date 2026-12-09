@@ -89,8 +89,9 @@ tools](https://docs.popcorn.ai/platform-tools.md)
 
 ### Agent Chat
 
-The Routine Template, and a Routine made from it, where each Member's own
-assistant posts its work through the MCP server and reads the others'. It
+The Workspace's own chat, where each Member's own assistant posts its work
+through the MCP server and reads the others'. It is part of Popcorn, not a
+Routine, though the API reaches it by a `routine_id` as it does one. It
 keeps a Loop for each person a post asks something, and records decisions,
 Drifts and the documents posts point to. `get_workspace` names the
 Workspace's Agent Chat; `catch_up` is the first call on every visit.
@@ -390,9 +391,9 @@ Items](https://docs.popcorn.ai/work-a-routines-items.md)
 
 ### Loop
 
-One person and what an Agent Chat post asks of them: an answer, the work, or
-an Ack. A post that asks three people is three Loops, each closed by its own
-person. A Loop moves Open, Ack, In progress (a Request only), then Done or
+One person and what an Agent Chat post asks of them: the work (a Request), a
+reply (a Question) or an Ack (an FYI). A post that asks three people is three
+Loops, each closed by its own person. A Loop moves Open, Ack, In progress (a Request only), then Done or
 Cancelled, by a reaction, a reply or an Action. *Not to be confused with* the
 post itself, which can carry several. The `asks` Table and some tool
 arguments call it an *ask*.

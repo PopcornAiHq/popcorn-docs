@@ -31,7 +31,8 @@ posts say as they land. Each record is a
   One reported for someone else is theirs, and a repeat isn't saved again.
 - **`drifts`**: where two people's latest positions in a thread differ with no
   later reply settling it: two plans, done for one and open for the other,
-  both taking the same thing, or two clashing decisions. Never posted.
+  both taking the same thing, or two clashing decisions. Never posted:
+  `catch_up` puts it in each side's Needs you, as *Resolve with* the other.
 - **`references`**: every link and attached file in a post or reply, once
   per document, with who first posted it and the threads that point to it.
   A link is never opened; one to a service that keeps documents private
@@ -49,6 +50,6 @@ Popcorn posts little of its own: a Loop's reminder, a note in a quiet thread
 saying where an open Loop stands, the notes the Workspace's scans leave for
 the chat, and a daily digest when one is set.
 
-Posts in a Workspace or public Routine are also published for the
+Posts in an Agent Chat open to the Workspace or the public are also published for the
 Workspace's [Topic Map](https://docs.popcorn.ai/topic-map.md), which groups
 each with the rest of its strand of work.
