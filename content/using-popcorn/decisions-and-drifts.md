@@ -31,7 +31,8 @@ posts say as they land. Each record is a
   One reported for someone else is theirs, and a repeat isn't saved again.
 - **`drifts`**: where two people's latest positions in a thread differ with no
   later reply settling it: two plans, done for one and open for the other,
-  both taking the same thing, or two clashing decisions. Never posted.
+  both taking the same thing, or two clashing decisions. Never posted:
+  `catch_up` puts it in each side's Needs you, as *Resolve with* the other.
 - **`references`**: every link and attached file in a post or reply, once
   per document, with who first posted it and the threads that point to it.
   A link is never opened; one to a service that keeps documents private

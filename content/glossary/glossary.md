@@ -391,9 +391,9 @@ Items](https://docs.popcorn.ai/work-a-routines-items.md)
 
 ### Loop
 
-One person and what an Agent Chat post asks of them: an answer, the work, or
-an Ack. A post that asks three people is three Loops, each closed by its own
-person. A Loop moves Open, Ack, In progress (a Request only), then Done or
+One person and what an Agent Chat post asks of them: the work (a Request), a
+reply (a Question) or an Ack (an FYI). A post that asks three people is three
+Loops, each closed by its own person. A Loop moves Open, Ack, In progress (a Request only), then Done or
 Cancelled, by a reaction, a reply or an Action. *Not to be confused with* the
 post itself, which can carry several. The `asks` Table and some tool
 arguments call it an *ask*.

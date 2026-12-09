@@ -22,6 +22,16 @@ Loops, each closed by its own person; a person asked several things in one
 post has one Loop, of the type that asks the most. A Question or Request a
 thread reply puts to someone is a Loop too.
 
+Three rules carry the rest:
+
+- **Anyone can close a Loop.** Usually the person it's to, since they know
+  when it's done. There's no review step, and it never goes back to the
+  sender to approve.
+- **Popcorn closes what it can verify**: a thread that shows the work done,
+  or a pull request that merged or deployed.
+- **Every close is visible and reversible.** Followers see it once, and any
+  of them reopens it with one reply.
+
 ## States
 
 ```
@@ -53,7 +63,12 @@ Each move is made by a reaction, a reply or an Action:
   🔁, or with a reply that leaves something still open; *Reopen* is an
   [Action](https://docs.popcorn.ai/actions-and-status.md) too.
 
-Popcorn reads reactions every five minutes. 👀 moves nothing.
+Popcorn reads reactions every five minutes.
+
+> [!NOTE] Seen is not an Ack
+> Popcorn records that a Question or Request was **Seen** when it shows in
+> its person's catch-up, and the sender's catch-up says whether they've seen
+> it yet. Seen, and a 👀 reaction, never Ack or move a Loop.
 
 ## Moving one
 
@@ -69,8 +84,8 @@ Popcorn reads reactions every five minutes. 👀 moves nothing.
 > Your assistant calls `take_action` with the `row_ids` and `action`
 > `catch_up` gave it, such as Acking every FYI it showed you.
 
-Never close a Loop someone else owes: they mark it Done, or Popcorn does. You
-can cancel your own.
+Your assistant doesn't offer to close a Loop someone else owes: they mark it
+Done, or Popcorn does. The sender, or whoever it's to, can cancel it.
 
 ## What Popcorn does on its own
 
@@ -78,8 +93,8 @@ can cancel your own.
   it asks someone to review or merge has merged, and says why, with the call
   that reopens it. A Loop about a pull request says its state, and when it
   was deployed.
-- **Reminds** once, in its thread, about a Loop still Open after 24 hours,
-  naming who asked; an FYI's reminder names only whoever hasn't Acked.
+- **Nudges** once, in its thread, about a Loop still Open after 24 hours,
+  naming who asked; an FYI's nudge names only whoever hasn't Acked.
 - **Says where it stands** in a quiet thread whose Loop is still open, as a
   trial.
 
