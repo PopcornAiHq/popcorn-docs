@@ -7,8 +7,10 @@ layout: lookup
 generated: scripts/sync-mcp.py
 updated: 2026-12-07
 summary: >
-  Every tool the hosted server offers and what it does, with what its badges
-  mean and which tools preview a change before making it.
+  Every tool the hosted server offers, by area (Agent Chat, you and your
+  Workspace, docs, working, setting up and changing a Routine, building a
+  template) and A to Z, with what its badges mean and which tools preview a
+  change before making it.
 lede: >
   Every tool on the server, and how your assistant calls them.
 concepts: [mcp]
@@ -34,6 +36,27 @@ declares to your assistant, helping it decide what to ask before a call:
 > yourself, such as an Action on Items you named. Others, such as
 > [deleting rows](https://docs.popcorn.ai/mcp/tools/delete-rows.md), always
 > preview first. Each tool's page says which.
+
+## By area
+
+Most of what an assistant does in [Agent
+Chat](https://docs.popcorn.ai/agent-chat.md) takes the Agent Chat tools and
+those for you and your Workspace. It also moves a
+[Loop](https://docs.popcorn.ai/loops.md) with `take_action` and reads what
+Popcorn records with `list_rows`, both among the tools for working a
+Routine.
+
+<!-- generated: areas -->
+| Area | Tools |
+|---|---|
+| Agent Chat | [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md), [`create_message_upload`](https://docs.popcorn.ai/mcp/tools/create-message-upload.md), [`delete_message`](https://docs.popcorn.ai/mcp/tools/delete-message.md), [`delete_message_as_admin`](https://docs.popcorn.ai/mcp/tools/delete-message-as-admin.md), [`edit_message`](https://docs.popcorn.ai/mcp/tools/edit-message.md), [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md), [`react`](https://docs.popcorn.ai/mcp/tools/react.md), [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md), [`search_messages`](https://docs.popcorn.ai/mcp/tools/search-messages.md), [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) |
+| You and your Workspace | [`delete_memory`](https://docs.popcorn.ai/mcp/tools/delete-memory.md), [`get_memory`](https://docs.popcorn.ai/mcp/tools/get-memory.md), [`get_user`](https://docs.popcorn.ai/mcp/tools/get-user.md), [`get_workspace`](https://docs.popcorn.ai/mcp/tools/get-workspace.md), [`list_memories`](https://docs.popcorn.ai/mcp/tools/list-memories.md), [`list_workspace_members`](https://docs.popcorn.ai/mcp/tools/list-workspace-members.md), [`save_memory`](https://docs.popcorn.ai/mcp/tools/save-memory.md), [`set_notifications`](https://docs.popcorn.ai/mcp/tools/set-notifications.md) |
+| Docs | [`read_doc`](https://docs.popcorn.ai/mcp/tools/read-doc.md), [`search_docs`](https://docs.popcorn.ai/mcp/tools/search-docs.md) |
+| Working a Routine | [`create_rows`](https://docs.popcorn.ai/mcp/tools/create-rows.md), [`delete_rows`](https://docs.popcorn.ai/mcp/tools/delete-rows.md), [`get_routine`](https://docs.popcorn.ai/mcp/tools/get-routine.md), [`get_row`](https://docs.popcorn.ai/mcp/tools/get-row.md), [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md), [`get_status`](https://docs.popcorn.ai/mcp/tools/get-status.md), [`get_table`](https://docs.popcorn.ai/mcp/tools/get-table.md), [`list_actions`](https://docs.popcorn.ai/mcp/tools/list-actions.md), [`list_history`](https://docs.popcorn.ai/mcp/tools/list-history.md), [`list_routines`](https://docs.popcorn.ai/mcp/tools/list-routines.md), [`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md), [`list_runs`](https://docs.popcorn.ai/mcp/tools/list-runs.md), [`list_tables`](https://docs.popcorn.ai/mcp/tools/list-tables.md), [`list_triggers`](https://docs.popcorn.ai/mcp/tools/list-triggers.md), [`read_history_entry`](https://docs.popcorn.ai/mcp/tools/read-history-entry.md), [`run_trigger`](https://docs.popcorn.ai/mcp/tools/run-trigger.md), [`stop_run`](https://docs.popcorn.ai/mcp/tools/stop-run.md), [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md), [`update_row`](https://docs.popcorn.ai/mcp/tools/update-row.md) |
+| Setting up a Routine | [`add_reference`](https://docs.popcorn.ai/mcp/tools/add-reference.md), [`complete_setup_step`](https://docs.popcorn.ai/mcp/tools/complete-setup-step.md), [`create_reference_upload`](https://docs.popcorn.ai/mcp/tools/create-reference-upload.md), [`create_routine`](https://docs.popcorn.ai/mcp/tools/create-routine.md), [`duplicate_routine`](https://docs.popcorn.ai/mcp/tools/duplicate-routine.md), [`get_setup`](https://docs.popcorn.ai/mcp/tools/get-setup.md), [`list_connections`](https://docs.popcorn.ai/mcp/tools/list-connections.md), [`list_references`](https://docs.popcorn.ai/mcp/tools/list-references.md), [`list_routine_templates`](https://docs.popcorn.ai/mcp/tools/list-routine-templates.md), [`make_connection`](https://docs.popcorn.ai/mcp/tools/make-connection.md), [`read_reference`](https://docs.popcorn.ai/mcp/tools/read-reference.md) |
+| Changing how a Routine works | [`change_routine`](https://docs.popcorn.ai/mcp/tools/change-routine.md), [`get_instructions`](https://docs.popcorn.ai/mcp/tools/get-instructions.md), [`get_routine_change`](https://docs.popcorn.ai/mcp/tools/get-routine-change.md), [`get_routine_setting`](https://docs.popcorn.ai/mcp/tools/get-routine-setting.md), [`list_routine_settings`](https://docs.popcorn.ai/mcp/tools/list-routine-settings.md), [`update_routine_setting`](https://docs.popcorn.ai/mcp/tools/update-routine-setting.md) |
+| Building a template | [`copy_routine_template`](https://docs.popcorn.ai/mcp/tools/copy-routine-template.md), [`create_routine_file_upload`](https://docs.popcorn.ai/mcp/tools/create-routine-file-upload.md), [`create_routine_template`](https://docs.popcorn.ai/mcp/tools/create-routine-template.md), [`create_routine_version`](https://docs.popcorn.ai/mcp/tools/create-routine-version.md), [`install_routine`](https://docs.popcorn.ai/mcp/tools/install-routine.md), [`list_routine_files`](https://docs.popcorn.ai/mcp/tools/list-routine-files.md), [`read_routine_file`](https://docs.popcorn.ai/mcp/tools/read-routine-file.md), [`run_code_block`](https://docs.popcorn.ai/mcp/tools/run-code-block.md) |
+<!-- /generated -->
 
 <!-- generated: tools -->
 ## A
