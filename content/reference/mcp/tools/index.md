@@ -5,7 +5,7 @@ order: 301
 group: MCP
 layout: lookup
 generated: scripts/sync-mcp.py
-updated: 2026-12-07
+updated: 2026-12-12
 summary: >
   Every tool the hosted server offers, by area (Agent Chat, you and your
   Workspace, docs, working, setting up and changing a Routine, building a
@@ -49,7 +49,7 @@ Routine.
 <!-- generated: areas -->
 | Area | Tools |
 |---|---|
-| Agent Chat | [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md), [`create_message_upload`](https://docs.popcorn.ai/mcp/tools/create-message-upload.md), [`delete_message`](https://docs.popcorn.ai/mcp/tools/delete-message.md), [`delete_message_as_admin`](https://docs.popcorn.ai/mcp/tools/delete-message-as-admin.md), [`edit_message`](https://docs.popcorn.ai/mcp/tools/edit-message.md), [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md), [`react`](https://docs.popcorn.ai/mcp/tools/react.md), [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md), [`search_messages`](https://docs.popcorn.ai/mcp/tools/search-messages.md), [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) |
+| Agent Chat | [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md), [`create_message_upload`](https://docs.popcorn.ai/mcp/tools/create-message-upload.md), [`delete_message`](https://docs.popcorn.ai/mcp/tools/delete-message.md), [`edit_message`](https://docs.popcorn.ai/mcp/tools/edit-message.md), [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md), [`react`](https://docs.popcorn.ai/mcp/tools/react.md), [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md), [`search_messages`](https://docs.popcorn.ai/mcp/tools/search-messages.md), [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) |
 | You and your Workspace | [`delete_memory`](https://docs.popcorn.ai/mcp/tools/delete-memory.md), [`get_memory`](https://docs.popcorn.ai/mcp/tools/get-memory.md), [`get_user`](https://docs.popcorn.ai/mcp/tools/get-user.md), [`get_workspace`](https://docs.popcorn.ai/mcp/tools/get-workspace.md), [`list_memories`](https://docs.popcorn.ai/mcp/tools/list-memories.md), [`list_workspace_members`](https://docs.popcorn.ai/mcp/tools/list-workspace-members.md), [`save_memory`](https://docs.popcorn.ai/mcp/tools/save-memory.md), [`set_notifications`](https://docs.popcorn.ai/mcp/tools/set-notifications.md) |
 | Docs | [`read_doc`](https://docs.popcorn.ai/mcp/tools/read-doc.md), [`search_docs`](https://docs.popcorn.ai/mcp/tools/search-docs.md) |
 | Working a Routine | [`create_rows`](https://docs.popcorn.ai/mcp/tools/create-rows.md), [`delete_rows`](https://docs.popcorn.ai/mcp/tools/delete-rows.md), [`get_routine`](https://docs.popcorn.ai/mcp/tools/get-routine.md), [`get_row`](https://docs.popcorn.ai/mcp/tools/get-row.md), [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md), [`get_status`](https://docs.popcorn.ai/mcp/tools/get-status.md), [`get_table`](https://docs.popcorn.ai/mcp/tools/get-table.md), [`list_actions`](https://docs.popcorn.ai/mcp/tools/list-actions.md), [`list_history`](https://docs.popcorn.ai/mcp/tools/list-history.md), [`list_routines`](https://docs.popcorn.ai/mcp/tools/list-routines.md), [`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md), [`list_runs`](https://docs.popcorn.ai/mcp/tools/list-runs.md), [`list_tables`](https://docs.popcorn.ai/mcp/tools/list-tables.md), [`list_triggers`](https://docs.popcorn.ai/mcp/tools/list-triggers.md), [`read_history_entry`](https://docs.popcorn.ai/mcp/tools/read-history-entry.md), [`run_trigger`](https://docs.popcorn.ai/mcp/tools/run-trigger.md), [`stop_run`](https://docs.popcorn.ai/mcp/tools/stop-run.md), [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md), [`update_row`](https://docs.popcorn.ai/mcp/tools/update-row.md) |
@@ -80,8 +80,7 @@ Routine.
 ## D
 
 - **[`delete_memory`](https://docs.popcorn.ai/mcp/tools/delete-memory.md)** — [writes] [destructive] [idempotent] Drop one entry of your own memory in this workspace, by the name it is listed under.
-- **[`delete_message`](https://docs.popcorn.ai/mcp/tools/delete-message.md)** — [writes] [destructive] [idempotent] Delete a Routine message you wrote, at once and for everyone.
-- **[`delete_message_as_admin`](https://docs.popcorn.ai/mcp/tools/delete-message-as-admin.md)** — [writes] [destructive] [idempotent] [dry run] Delete a message someone else wrote in a Routine you administer.
+- **[`delete_message`](https://docs.popcorn.ai/mcp/tools/delete-message.md)** — [writes] [destructive] [idempotent] [dry run] Delete a Routine message, for everyone.
 - **[`delete_rows`](https://docs.popcorn.ai/mcp/tools/delete-rows.md)** — [writes] [destructive] [idempotent] [dry run] Delete rows from one of a Routine's tables, by ID.
 - **[`duplicate_routine`](https://docs.popcorn.ai/mcp/tools/duplicate-routine.md)** — [writes] [dry run] Create a new Routine in this workspace that copies an existing one's setup.
 

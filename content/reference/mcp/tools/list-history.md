@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-history
 title: list_history
-order: 335
+order: 334
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-12
 summary: >
   What happened to one item: each change with who or what made it and why, the
   runs that changed it and how they ended, and its email turns.

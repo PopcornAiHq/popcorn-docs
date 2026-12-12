@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/delete-rows
 title: delete_rows
-order: 317
+order: 316
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-12
 summary: >
   Delete rows from one of a Routine's tables, by ID.
 concepts: [tables]
