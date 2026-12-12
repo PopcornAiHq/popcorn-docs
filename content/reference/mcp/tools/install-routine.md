@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/install-routine
 title: install_routine
-order: 332
+order: 331
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-12
 summary: >
   Install the newest version of a Routine's copy of its template, move it onto
   a copy the workspace already has, or give a Routine that runs no template

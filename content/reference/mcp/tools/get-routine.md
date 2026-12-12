@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/get-routine
 title: get_routine
-order: 322
+order: 321
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-12
 summary: >
   Show one Routine: its details, your membership, its Routine Template and the
   version it's on, and its Connections.

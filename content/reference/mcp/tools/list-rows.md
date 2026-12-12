@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-rows
 title: list_rows
-order: 343
+order: 342
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-12
 summary: >
   List a table's rows, newest first unless sort says otherwise.
 concepts: [tables]

@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-11-25
+updated: 2026-12-12
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -81,6 +81,15 @@ What `foundation.search.messages` puts in `$steps.<id>.output`.
 | `truncated` | boolean | True when the page's tail was dropped to fit the 1 MiB output budget. The dropped hits are NOT at `next_offset`; a flow that must see every hit re-reads this `offset` with a smaller `limit`, or with `include_parts: false` / `include_metadata: false`. |
 | `channel_ids` | list of string | Distinct channels the hits came from, in first-seen order — the set to re-read with channel.history for context. |
 
+`ChannelAgentContext`:
+
+| Field | Type | Notes |
+|---|---|---|
+| `filename` | string | The file's name. |
+| `mime_type` | string | Its MIME type, e.g. text/markdown. |
+| `size_bytes` | integer | Its size in bytes. |
+| `file_key` | string | Its file_uploads key, scoped to the channel the message is in. Read it with the foundation.file steps (own channel only) only when `agent_summary` isn't enough. |
+
 `ChannelAttachment`:
 
 | Field | Type | Notes |
@@ -102,6 +111,8 @@ What `foundation.search.messages` puts in `$steps.<id>.output`.
 | `is_bot` | boolean | True when the sender is a bot account. |
 | `is_self` | boolean | True when the sender is the bot this flow runs as — how a flow asks 'have I already replied to this?'. |
 | `text` | string | All text parts of the message joined with blank lines. Empty for a message that is only an attachment or a tool call. |
+| `agent_summary` | string, optional | What the poster's agent wrote for other agents beside `text` (its agentText parts), or null. People never see it: keep it out of anything a flow posts or stores for people. |
+| `agent_context` | list of ChannelAgentContext | The agent context files the poster's agent attached, for agents only and loaded on demand: their text is not here. |
 | `created_at` | string | ISO-8601 UTC send time. |
 | `edited_at` | string, optional | ISO-8601 UTC time of the last edit, or null. |
 | `thread_id` | string, optional | Root message id when this message is a thread reply, else null. Top-level messages in a history read always have null; read a thread's replies by passing its root as `thread_id`. |

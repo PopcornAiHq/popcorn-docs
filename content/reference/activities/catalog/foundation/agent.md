@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-12-07
+updated: 2026-12-12
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -65,8 +65,8 @@ Transform arbitrary data with an LLM and return the parsed JSON result.
 Sends `prompt` plus `data` to Claude and returns the model's JSON
 output as `$steps.<id>.output`. When `output_schema` is set the result
 is validated against it and a violation fails the step non-retryably.
-Provider defaults to Anthropic; a `us.anthropic.*` model id (or
-`CLAUDE_PROVIDER=bedrock`) routes to Bedrock.
+`model` is a model family (`opus`, `sonnet`, `haiku`) or a full
+`claude-*` id; the billing gateway picks the host.
 
 The prompt may be supplied inline (`prompt`) or sourced from an
 agent-store file (`prompt_file_key`) — exactly one is required; the file
@@ -95,7 +95,7 @@ Two prompt styles:
 | `prompt_file_key` | string, optional | no |  |
 | `prompt_format` | string, optional | no |  |
 | `data` | any | no |  |
-| `model` | string | no | Default `"claude-sonnet-5-5"`. |
+| `model` | string | no | Default `"sonnet"`. |
 | `output_schema` | object, optional | no |  |
 | `max_tokens` | integer | no | Default `4096`. |
 | `trace_step` | string, optional | no |  |

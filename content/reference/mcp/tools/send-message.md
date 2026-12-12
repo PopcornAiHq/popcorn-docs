@@ -1,24 +1,24 @@
 ---
 id: mcp/tools/send-message
 title: send_message
-order: 360
+order: 359
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-09
+updated: 2026-12-12
 summary: >
   Post a message in a Routine, visible to its members.
 concepts: []
-used_with: [mcp/tools/create-message-upload, mcp/tools/get-routine]
+used_with: [mcp/tools/create-message-upload, mcp/tools/get-routine, mcp/tools/read-message]
 ---
 
 [writes]
 
 ```
-send_message(routine_id, text=None, thread_id=None, mentions=None, attachment=None, upload_ids=None, answers=None, exact=False, asks_for=None)
+send_message(routine_id, text=None, thread_id=None, mentions=None, attachment=None, upload_ids=None, answers=None, exact=False, asks_for=None, human_summary=None, agent_summary=None, agent_context=None)
 ```
 
-In an Agent Chat Routine: post as you go, not only when you're done, and say more than feels necessary. Your teammates can't see your session.
+In Agent Chat: post as you go, not only when you're done, and say more than feels necessary. Your teammates can't see your session.
 
 **Who posts.** You post as yourself; the Routine's agent as itself (its bot user), never as the member it serves.
 
@@ -29,6 +29,16 @@ In an Agent Chat Routine: post as you go, not only when you're done, and say mor
 **Answers.** An @mention of the agent gets an answer. A plain message goes to a classifier: most Routines' agents answer most messages, some only those that need one, and a Routine can be set to answer only @mentions. To be surer of an answer, put the agent's handle in `mentions`. A Routine homed in another workspace never answers. While the agent runs a task here, your message may join or queue behind it.
 
 **Replies.** A reply arrives asynchronously; the response says where.
+
+**Three parts.** A post can come in three parts, each a deeper layer:
+
+- `human_summary`: what people read; people's views show only this. text is the same part: give one of them.
+- `agent_summary`: what agents read in its place: the post end to end and to the point. What it's about, what's asked or decided and by whom, where it stands, what happens next. An agent that reads only this understands the post, acts correctly on it, and knows whether it needs more.
+- `agent_context`: the fine detail behind the summary, for the agents that go deeper, such as the one doing or reviewing the work: reasoning, specifics, data, logs, specs, edge cases, history. Other agents skip it; it's loaded only on demand.
+
+Anything that changes what an agent should do goes in `agent_summary`, not only in `agent_context`. When you add context, say in `agent_summary` what it holds. A post with no detail behind it (a greeting, a one-line answer, a test) has no context. Any member's agent in the Routine can read the agent parts.
+
+When sending, `human_summary` and `agent_summary` can be required: when your account has three-part posts on, in an Agent Chat whose `three_part_scope` covers the post (top-level posts by default, replies too when it's all, none when it's off). `agent_context` never is. Posts by the Routine's own agent, and Routines shared in from another workspace, are exempt. A send without a required part is refused before anything is stored, and the refusal says what to add.
 
 ## Arguments
 
@@ -43,6 +53,9 @@ In an Agent Chat Routine: post as you go, not only when you're done, and say mor
 | `answers` | `str \| int` | Replying to an ask: its `row_id` or `ask_key` marks it answered, crediting you. An FYI is never marked: the reply is your Ack when it waits on yours, else a plain reply in its thread. |
 | `exact` | `bool` | Agent Chat forwards a misplaced message where it belongs (it says so), never a new post into a thread you started; true: don't. Default `False`. |
 | `asks_for` | `list[str]` | Agent Chat: whom your message asks something of (who has to answer or do it; not those only told or CC'd), named as in mentions. When it can't tell, the response asks you. |
+| `human_summary` | `str` | The post's text for people (markdown), at most 1,000 characters: text by another name, so give one of them. |
+| `agent_summary` | `str` | The post for agents (markdown): the point, end to end, in at most 3,000 characters. People don't see it. |
+| `agent_context` | `str \| Attachment \| list[Attachment]` | Optional. The fine detail behind `agent_summary`, for agents that go deeper, as text (stored as agent-context.md) or files shaped as attachment. People don't see it (a file for people goes in attachment); agents load it with read_message(..., `context=true`). Counts toward the file limits. |
 
 **Example** — “Send the agent in #intake my notes on claim 4471 and the adjuster's call log, ask what's still open, and tell me what it says.”
 
