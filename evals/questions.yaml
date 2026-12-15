@@ -584,7 +584,7 @@
 
 - q: My upload setup step reopened after the document was deleted. Is that a bug?
   concept: setup-checklist
-  pass: no; an upload step reads done only while its documents: entry's envelope scalar still holds the file, so deleting the document reopens it (get_setup still goes by the mark)
+  pass: no; an upload step reads done only while its documents: entry's envelope scalar still holds the file, so deleting the document reopens it (open_setup still goes by the mark)
   trap: says a marked step stays done forever
 
 - q: Publish refuses my States transition with transition_write_type for writing '' to a datetime column. What do I write instead?
