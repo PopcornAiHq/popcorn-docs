@@ -6,7 +6,7 @@ group: Getting started
 summary: >
   Setting up a Routine from the Questionnaire template: pick it with
   list_routine_templates, create it with create_routine, check what's left
-  with get_setup, connect Gmail with make_connection, add the questionnaire
+  with open_setup, connect Gmail with make_connection, add the questionnaire
   with add_reference, set the reply-by date with complete_setup_step, add a
   recipient with create_rows, find what starts its work with list_triggers,
   and read the replies with list_rows.
@@ -63,7 +63,7 @@ finish.
 > "What does #team-offsite need before it can run?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `get_setup`.
+> Your assistant calls `open_setup`.
 
 Your assistant reads the Routine's setup checklist and tells you what's
 needed. `#team-offsite` has three required steps: connecting Gmail, adding

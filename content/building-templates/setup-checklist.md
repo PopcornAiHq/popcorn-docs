@@ -186,8 +186,8 @@ the step again. A step can name another envelope under
 `inputs.envelope_key`, and a step whose Flow two `documents:` entries share
 goes by its mark alone, since which document it uploads can't be told.
 
-> [!NOTE] `get_setup` goes by the mark
-> An assistant's `get_setup` lists an upload step done once its Flow has
+> [!NOTE] `open_setup` goes by the mark
+> An assistant's `open_setup` lists an upload step done once its Flow has
 > marked it, and still lists it done after the document is deleted.
 
 ### A typed value
@@ -232,7 +232,7 @@ The Flow does its own checking: a value that isn't a date fails the run
 with `ReplyByRefused`, and the person sees the Flow's reason. A
 `set_value` step is done while its `scalar` holds a value its `field`
 takes, read live, so clearing the value opens the step again. The Flow
-marks the step all the same: `get_setup` reads the mark, and the step
+marks the step all the same: `open_setup` reads the mark, and the step
 falls back on it when the value can't be read.
 
 ## How the Routine is marked set up
@@ -328,7 +328,7 @@ checklist:
 > "What does #team-offsite need before it can run?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `get_setup`.
+> Your assistant calls `open_setup`.
 
 Your assistant lists each step with whether it's done and, for a step
 left, what completes it. [Set up your first
