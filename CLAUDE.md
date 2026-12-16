@@ -68,6 +68,23 @@ argument, date it.
 If a page needs two summaries, it is two pages. If it needs none, it is a
 paragraph in another page.
 
+## Guide headings are not numbered
+
+A guide's section headings are imperative, so they read as steps without
+numbers. Point at a section by its name in quotes (see "Publish"), never as
+"step 5" or "§2b"; a number goes stale the first time a section is added.
+
+## A link list puts a colon after the link
+
+`- [Title](url): lowercase fragment`, with no closing period, as in the
+Overview's reference list. Not a dash, and not a full sentence.
+
+## The Overview's opening paragraph has no links
+
+It is the page's summary on the site and, verbatim, the blockquote `llms.txt`
+opens with (`scripts/emit.py — overview`), where a link is noise. Link from the
+paragraphs after it.
+
 ## Asides are callouts
 
 A sentence the page reads fine without — where to look, a shortcut, what
