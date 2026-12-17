@@ -92,6 +92,8 @@ _SENTENCE_END = re.compile(r"(?<!\be\.g\.)(?<!\bi\.e\.)(?<=[.!?])\s+(?=[A-Z]|[a-
 # module missing here stops the sync, so a new area is placed, not dropped.
 CONCEPTS: dict[str, tuple[str, ...] | None] = {
     "context": None,
+    "invites": None,
+    "profile": None,
     "details": ("routines",),
     "new_project": ("set-up-a-routine",),
     "routine_change": ("steps",),
@@ -121,7 +123,7 @@ CONCEPTS: dict[str, tuple[str, ...] | None] = {
 # does, so a new module is placed in an area, not left out.
 AREAS: dict[str, tuple[str, ...]] = {
     "Agent Chat": ("check_in", "messages", "search_messages"),
-    "You and your Workspace": ("context", "memories", "notifications"),
+    "You and your Workspace": ("context", "profile", "invites", "memories", "notifications"),
     "Docs": ("docs",),
     "Working a Routine": ("details", "status", "actions", "agent_store", "history", "triggers"),
     "Setting up a Routine": ("new_project", "setup", "connections", "references"),
