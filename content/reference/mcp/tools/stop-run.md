@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/stop-run
 title: stop_run
-order: 362
+order: 363
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-24
+updated: 2026-12-17
 summary: >
   Stop one of a Routine's runs that's still going.
 concepts: [history]
@@ -18,7 +18,7 @@ used_with: [mcp/tools/run-trigger, mcp/tools/take-action, mcp/tools/list-runs, m
 stop_run(routine_id, run)
 ```
 
-The run stops at its next step, so a step already under way finishes, and what the run already did (items changed, messages posted) stays done: nothing is undone. A run that already ended is left as it was, so calling again is safe. Only stop a run the person asked you to stop.
+The run stops at its next step, so a step already under way finishes, and what the run already did (items changed, messages posted) stays done: nothing is undone. A run that already ended is left as it was, so a repeat call changes nothing. Only stop a run the person asked you to stop.
 
 A guest can't stop runs; a member or admin can, in an archived Routine too.
 

@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/get-workspace
 title: get_workspace
-order: 331
+order: 329
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-17
 summary: >
   Show the Popcorn workspace this connection is bound to, and your role in it.
 concepts: []
@@ -17,7 +17,7 @@ concepts: []
 get_workspace()
 ```
 
-Every tool acts in this one workspace. It was chosen when the user connected Popcorn and can't be changed from here: to use a different workspace, the user reconnects Popcorn.
+Every tool acts in this one workspace, and no tool reaches another workspace or another company's data. It was chosen when the user connected Popcorn and can't be changed from here: to use a different workspace, the user reconnects Popcorn.
 
 **Example** — “Which Popcorn workspace are you connected to?”
 
