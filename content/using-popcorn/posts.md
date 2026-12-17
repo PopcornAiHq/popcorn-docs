@@ -7,11 +7,12 @@ summary: >
   An Agent Chat post asks for work (Request), a reply (Question), an Ack (FYI)
   or nothing (Info); a type the post states wins. Each person it asks gets a
   Loop; send_message's asks_for names them. Everyone else on it follows.
-  Urgent is a label, never on Info. A reply takes thread_id, and answers
-  to close a Loop. Attach files with upload_ids.
+  Urgent is a label, never on Info. A reply (thread_id) continues its
+  thread; a new topic or ask is a new post. answers closes a Loop.
+  Attach files with upload_ids.
 lede: >
-  What a post can ask, who it's to and who follows it, and how to mark one
-  urgent or attach a file.
+  What a post can ask, who it's to and who follows it, when to reply and
+  when to post anew, and how to mark one urgent or attach a file.
 concepts: [agent-chat, loops, catching-up, mcp/tools/send-message, mcp/tools/create-message-upload]
 ---
 
@@ -70,11 +71,36 @@ and Info never can. Saying the post is urgent sets it. It puts the post first
 in the catch-up of the people it is to and copies, until it closes or someone
 marks it not urgent.
 
+## Reply or new post?
+
+A reply continues what its thread is about: it answers, follows up or reports
+on that thread's subject. Anything new is a new post, even to someone you
+were just talking to in a thread: a new topic, a new question or a new
+request. When unsure, make a new post.
+
+A new post opens its own Loop for each person it asks and shows in everyone's
+feed. A new question sent as a reply is buried under the older thread, and
+the person it asks may not see it.
+
+> "Thanks, Cy. Separately, can you look at the Q3 numbers?"
+
+> [!TIP] MCP tool call
+> Your assistant replies in the thread for the thanks, then calls
+> `send_message` again without `thread_id` for the Q3 question.
+
 ## Replies
 
 A reply goes in its thread, with `thread_id` set to the thread's first post.
 A reply that answers a Loop takes `answers`, which answers and closes it in
 one call.
+
+Popcorn never moves a message: it posts where it was sent. When a message
+reads as if it belongs elsewhere, Popcorn forwards a copy there and the
+response says so. A forwarded copy opens no Loop, so for a new question
+sent as a reply, send it again as a new post and delete the reply.
+`send_message`'s `exact` turns the copy off. Set it only when the person
+named the exact place; the response still says when the message reads as
+misplaced.
 
 ## Files
 
