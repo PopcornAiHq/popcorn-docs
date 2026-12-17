@@ -199,18 +199,28 @@ def hints(decorator: ast.Call) -> dict[str, bool]:
 
 def hidden(root: pathlib.Path) -> set[str]:
     """The tools the server keeps from a person's assistant: the keys of
-    `EXTERNAL_EXCLUDED_TOOLS` in the server's dispatch module. They stay
-    defined for the server's own use, so the page leaves them out by name.
-    None when the checkout predates the set."""
+    `EXTERNAL_EXCLUDED_TOOLS` in the server's dispatch module, and the
+    names in its `SWITCHER_TOOLS`, which only Popcorn's employees are
+    served. They stay defined for the server's own use, so the page leaves
+    them out by name. None when the checkout predates both sets."""
     path = root.joinpath(*INTERNAL_TOOLS)
     if not path.exists():
         return set()
+    names: set[str] = set()
     for node in ast.walk(ast.parse(path.read_text())):
         target = getattr(node, "target", None) or next(iter(getattr(node, "targets", [])), None)
-        if isinstance(node, (ast.Assign, ast.AnnAssign)) and isinstance(target, ast.Name) \
-                and target.id == "EXTERNAL_EXCLUDED_TOOLS" and isinstance(node.value, ast.Dict):
-            return {k.value for k in node.value.keys if isinstance(k, ast.Constant)}
-    return set()
+        if not isinstance(node, (ast.Assign, ast.AnnAssign)) or not isinstance(target, ast.Name):
+            continue
+        value = node.value
+        if target.id == "EXTERNAL_EXCLUDED_TOOLS" and isinstance(value, ast.Dict):
+            names |= {k.value for k in value.keys if isinstance(k, ast.Constant)}
+        elif target.id == "SWITCHER_TOOLS":
+            # frozenset({...}) or a bare set literal.
+            if isinstance(value, ast.Call) and value.args:
+                value = value.args[0]
+            if isinstance(value, ast.Set):
+                names |= {e.value for e in value.elts if isinstance(e, ast.Constant)}
+    return names
 
 
 def tools(root: pathlib.Path) -> list[dict]:
