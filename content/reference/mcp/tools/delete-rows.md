@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/delete-rows
 title: delete_rows
-order: 317
+order: 316
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-17
 summary: >
   Delete rows from one of a Routine's tables, by ID.
 concepts: [tables]
@@ -18,7 +18,7 @@ used_with: [mcp/tools/list-tables]
 delete_rows(routine_id, table, row_ids, confirm=False, plan_id=None)
 ```
 
-Without `confirm=true` this is a dry run that deletes nothing: it lists the rows it would delete. With a person there, show them the dry run, and confirm only once they agree. A deleted row can't be restored with these tools. Rows are deleted one at a time, and the response says which were deleted, which were already gone and which failed.
+Without `confirm=true` this is a dry run that deletes nothing: it lists the rows it would delete, for the person to check before `confirm=true` deletes them. A deleted row can't be restored with these tools. Rows are deleted one at a time, and the response says which were deleted, which were already gone and which failed.
 
 ## Arguments
 
