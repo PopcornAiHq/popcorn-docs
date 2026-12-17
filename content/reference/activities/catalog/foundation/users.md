@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-11-25
+updated: 2026-12-17
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -20,6 +20,34 @@ The `foundation.users` activities at `release` or `beta` status; `beta` ones are
 marked. Each also takes the optional `integration_id` and
 `integration_name` arguments, which the
 [Activities](https://docs.popcorn.ai/activities.md) page explains.
+
+### `foundation.users.connected_tools`
+
+*Beta.*
+
+List the tools connected to Popcorn for a workspace member: their
+own connections, and their workspace's.
+
+Names only, no tokens. Read-only: safe to retry.
+
+```yaml
+- id: <step>
+  activity: foundation.users.connected_tools
+  args:
+    user_id: <string>
+```
+
+**Arguments**
+
+| Argument | Type | Required | Notes |
+|---|---|---|---|
+| `user_id` | string | yes | The member's user id. |
+
+**Returns**
+
+| Field | Type | Notes |
+|---|---|---|
+| `providers` | list of string | The connected providers, e.g. ['github', 'notion_mcp']. |
 
 ### `foundation.users.find`
 

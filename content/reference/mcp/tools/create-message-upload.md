@@ -5,7 +5,7 @@ order: 307
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-07
+updated: 2026-12-17
 summary: >
   Get a URL to upload one file to attach to a message in a Routine.
 concepts: []
@@ -20,14 +20,14 @@ create_message_upload(routine_id, filename, size, sha256)
 
 Upload with the curl line this returns, then pass the `upload_id` to [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) in `upload_ids`. The upload goes to uploads.popcorn.ai, Popcorn's upload-only host. A claude.ai sandbox reaches it once an organization owner allows that one domain in its network egress settings; until then, send a text file as `attachment`, and add any other file in Popcorn.
 
-Exactly `size` bytes with this `sha256`, or refused; at most 50 MiB; an image, video (.mp4, .mov, .webm), PDF, common document, font (.otf, .ttf, .woff, .woff2) or zip (a refusal lists them); zip any other file, or several, to send it. The URL works 15 minutes; the `upload_id` is yours, for one message in this Routine within an hour. Refused where `send_message` is.
+Exactly `size` bytes with this `sha256`, or refused; at most 50 MiB. Any file, sent as itself: images (.png, .jpg, .jpeg, .gif, .webp) show inline, videos (.mp4, .mov, .webm) play, and any other file goes as a file to open or download. Zip a folder or a whole repo into one .zip. The URL works 15 minutes; the `upload_id` is yours, for one message in this Routine within an hour. Refused where `send_message` is.
 
 ## Arguments
 
 | Argument | Type | Notes |
 |---|---|---|
 | `routine_id` [required] | `str` | The Routine's ID. |
-| `filename` [required] | `str` | The file's name; its extension decides its kind. |
+| `filename` [required] | `str` | The file's name; its extension decides how it shows. |
 | `size` [required] | `int` | The file's size in bytes. |
 | `sha256` [required] | `str` | The file's sha256, as 64 hex characters. |
 

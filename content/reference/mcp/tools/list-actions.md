@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-actions
 title: list_actions
-order: 333
+order: 332
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-17
 summary: >
   List the Actions a person can take on one of a Routine's items now: the
   buttons Popcorn shows on it, each with the Status it moves the item to.
@@ -19,7 +19,7 @@ used_with: [mcp/tools/take-action, mcp/tools/list-rows]
 list_actions(routine, row_id)
 ```
 
-Which ones are offered depends on where the item stands; [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) takes one.
+The Routine's template declares them, and which are offered depends on where the item stands. [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) takes one of these and nothing else.
 
 One that collects values lists their names, for `take_action`'s fields. Some are taken only in Popcorn; they're marked.
 
