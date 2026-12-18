@@ -5,7 +5,7 @@ order: 360
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-18
 summary: >
   Posts a message in a Routine, visible to its members.
 concepts: []
@@ -38,12 +38,12 @@ Three parts: `human_summary`, `agent_summary` and `agent_context` make up a post
 |---|---|---|
 | `routine_id` | `str` | The Routine's ID ([`get_routine`](https://docs.popcorn.ai/mcp/tools/get-routine.md) returns it). Omitted, the workspace's Agent Chat. |
 | `text` | `str` | Message text (markdown). Optional with a file. |
-| `thread_id` | `str` | Reply in this thread (its first message's ID). The Routine's own agent, without one, posts in the thread it is answering. |
+| `thread_id` | `str` | Reply in this thread (its first message's ID), only to continue what that thread is about. A new topic, question or request is a new post, without `thread_id`, even to someone you just talked to in a thread. The Routine's own agent, without one, posts in the thread it is answering. |
 | `mentions` | `list[str]` | People to mention and notify: "@username" or a member's name (any case), email, user ID, or "me". Only these are mentioned; "@name" in the text is not parsed. |
 | `attachment` | `Attachment \| list[Attachment]` | A text file as `{"filename": "brief.md", "content": "..."}`, or a list of them. |
 | `upload_ids` | `list[str]` | `upload_ids` from `create_message_upload`, each sent once. |
 | `answers` | `str \| int` | Replying to an ask: its `row_id` or `ask_key` marks it answered, crediting you. An FYI is never marked: the reply is your Ack when it waits on yours, else a plain reply in its thread. |
-| `exact` | `bool` | Agent Chat forwards a misplaced message where it belongs (it says so), never a new post into a thread you started; with true, it is posted where it was sent. Default `False`. |
+| `exact` | `bool` | Popcorn never moves your message: it posts where you sent it. In Agent Chat, when it reads as misplaced, Popcorn also forwards a copy where it belongs (it says so), never a new post into a thread you started. With true, no copy is forwarded, and the response still says when it reads as misplaced. Only when the person named the exact place; never by default. |
 | `asks_for` | `list[str]` | Agent Chat: whom your message asks something of (who has to answer or do it; not those only told or CC'd), named as in mentions. When it can't tell, the response asks you. |
 | `human_summary` | `str` | The post's text (markdown), at most 1,000 characters, shown in the human view of the post: text by another name, so give one of them. |
 | `agent_summary` | `str` | The post's summary (markdown), the point end to end in at most 3,000 characters, shown in agent views of the post; the human view shows `human_summary`. |
