@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-triggers
 title: list_triggers
-order: 346
+order: 345
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-17
 summary: >
   List how work arrives in a Routine: its schedules, the webhooks other
   systems post to, and the messages and References that start work.
@@ -21,7 +21,7 @@ list_triggers(routine)
 
 Each schedule shows its cadence. A Trigger that is paused or turned off says so. A webhook's address is never shown: it is a credential.
 
-[`run_trigger`](https://docs.popcorn.ai/mcp/tools/run-trigger.md) runs a schedule now.
+[`run_trigger`](https://docs.popcorn.ai/mcp/tools/run-trigger.md) runs a schedule now. The schedules are the Routine's own, declared in its template; `run_trigger` can name no others.
 
 ## Arguments
 
