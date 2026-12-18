@@ -33,10 +33,29 @@ Each step below opens with how to tell it's already done. A person often
 comes back in a new chat after connecting, with this page pasted again: skip
 what's done and carry on from the first step that isn't.
 
-Before calling anything, show the person these steps in a few lines, and say
-which ones need them in a browser: signing in, accepting an invitation, and
-connecting other tools. Nothing is posted, and nothing changes for anyone
-else, until they've seen it and said yes.
+Nothing is posted, and nothing changes for anyone else, until the person
+has seen it and said yes.
+
+## 0. Show the person the steps
+
+**Done when** the person has seen the steps, knows which ones need them in
+a browser, and has answered the questions below. Do this before any tool
+call or command, `get_workspace` and `claude mcp add` included.
+
+Show them steps 1 to 7 in a few lines, and name the ones they do in a
+browser: signing in to Popcorn, accepting an invitation, and connecting
+other tools.
+
+If the assistant already has Popcorn's tools in its tool list, that's all:
+go to step 1. If it doesn't, ask the person two questions before connecting
+anything:
+
+- **Do they have a Popcorn account?** Popcorn is invite-only. A person who
+  was invited has an email from Popcorn: they open it, sign in, and select
+  **Accept**. A person with no invitation asks the teammate who uses
+  Popcorn for one, or writes to
+  [support@popcorn.ai](mailto:support@popcorn.ai).
+- **Which app are they using?** The steps in step 1 differ by app.
 
 ## 1. Is Popcorn connected?
 
@@ -47,14 +66,7 @@ with a Workspace name.
 > Your assistant calls `get_workspace`.
 
 If it does, go to step 2. If the assistant has no Popcorn tools, the person
-connects it. First, two questions for them:
-
-- **Do they have a Popcorn account?** Popcorn is invite-only. A person who
-  was invited has an email from Popcorn: they open it, sign in, and select
-  **Accept**. A person with no invitation asks the teammate who uses
-  Popcorn for one, or writes to
-  [support@popcorn.ai](mailto:support@popcorn.ai).
-- **Which app are they using?** The steps differ by app.
+connects it, in the app they named in step 0.
 
 === "Claude"
 
@@ -83,9 +95,9 @@ connects it. First, two questions for them:
     claude mcp add --transport http --scope user popcorn https://mcp.popcorn.ai/mcp
     ```
 
-    Then the person runs `/mcp` and chooses **popcorn** to sign in. If
-    Popcorn's tools still don't appear, they restart Claude Code and paste
-    the same line again.
+    Claude Code can't sign in to a server added during the session, so the
+    person then restarts Claude Code, runs `/mcp` and chooses **popcorn**
+    to sign in, and pastes the same line again.
 
 === "ChatGPT"
 
@@ -121,11 +133,17 @@ selects **Allow**.
 [Add the MCP server](https://docs.popcorn.ai/add-the-mcp-server.md) has the
 full steps for each app.
 
+Once Popcorn is connected, read this page again in full with
+[`read_doc`](https://docs.popcorn.ai/mcp/tools/read-doc.md)
+(`doc_id="get-started"`) before going on: a web fetch can return a summary
+of it instead of the page.
+
 > [!NOTE] No Workspace yet
 > Popcorn connects an assistant only to a Workspace the person is a Member
-> of. If Popcorn's page says their account isn't a Member of any, they
-> accept their invitation first, or sign in with the email they were
-> invited at.
+> of. Signing in before that, Popcorn's page says "This account can't use
+> Popcorn yet. Ask your team for an invite." A person who was invited
+> doesn't need to ask again: they open the invitation email and select
+> **Accept**, or sign in with the email they were invited at.
 
 ## 2. Find Agent Chat
 
@@ -225,8 +243,10 @@ declined never posts its message.
 
 **Say which tools the team uses.** Ask the person which tools their team
 works in. Their own connected apps aren't necessarily the team's. Reply with
-their answer under Popcorn's welcome post, the `thread_id` from step 2.
-Popcorn answers with the ones it connects, and adds a to-do for each, with a
+their answer under Popcorn's welcome post, the `thread_id` from step 2,
+without `answers`: unlike a teammate's request in 5a, this to-do is
+Popcorn's, and it closes by itself once Popcorn has answered. Popcorn
+answers with the ones it connects, and adds a to-do for each, with a
 sign-in link in the next `catch_up`.
 
 **Connect them.** Signing in to another tool is the person's step: pass on
@@ -245,7 +265,9 @@ settings, under Connections.
 
 Popcorn runs no schedule. Offer one: a `catch_up` at times the person
 chooses, with your app's scheduler or a recurring task, reported back to
-them. Where the app can't schedule, tell them to ask "catch me up on
+them. The schedule has to run where Popcorn is connected: a task that runs
+in the cloud, or on another machine, doesn't have a Popcorn server added on
+this one. Where the app can't schedule, tell them to ask "catch me up on
 Popcorn" whenever they like. Set it up only if they want it.
 
 When the person states a standing rule for how they take part ("keep my
