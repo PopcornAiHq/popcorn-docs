@@ -135,10 +135,13 @@ full steps for each app.
 `routine_id`. If the Agent Chat began with Popcorn's welcome post, it also
 names that post, with a `thread_id`: keep both for step 5.
 
-If the "Post here" line is missing, the Workspace has no Agent Chat that
-Popcorn posts to. There are no setup to-dos then, and `invite_teammate`
-refuses: tell the person, and invite teammates from Popcorn's web app
-instead, without a message.
+If the "Post here" line is missing, the Workspace isn't set up around Agent
+Chat, though it may still run one.
+[`list_routines(template="agentchat")`](https://docs.popcorn.ai/mcp/tools/list-routines.md)
+lists them: use its `routine_id`, and ask the person which to use if there
+is more than one. If there is none, tell the person, and go on to step 6.
+Either way there are no setup to-dos, and `invite_teammate` refuses: invite
+teammates from Popcorn's web app instead, without a message.
 
 ## 3. Names
 
