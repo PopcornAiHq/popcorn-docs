@@ -166,7 +166,9 @@ def _ast_definitions(symbol: str, tree: ast.AST) -> list[tuple[int, int]]:
 
 def _line_definitions(symbol: str, lines: list[str]) -> list[tuple[int, int]]:
     """The fallback for a file `ast` cannot parse: match the line, then take
-    every following line indented deeper than it (blank lines included)."""
+    every following line indented deeper than it (blank lines included), and
+    a closing bracket at its own indent, which ends a multi-line signature or
+    value without ending the definition."""
     head = re.compile(
         rf"^(?P<indent>\s*)(?:(?:async\s+)?def\s+{symbol}\b|class\s+{symbol}\b|{symbol}\s*[:=])"
     )
@@ -177,9 +179,12 @@ def _line_definitions(symbol: str, lines: list[str]) -> list[tuple[int, int]]:
             continue
         indent, end = len(match.group("indent")), i
         for j in range(i + 1, len(lines)):
-            if lines[j].strip() and len(lines[j]) - len(lines[j].lstrip()) <= indent:
-                break
-            if lines[j].strip():
+            stripped = lines[j].strip()
+            depth = len(lines[j]) - len(lines[j].lstrip())
+            if stripped and depth <= indent:
+                if depth < indent or stripped[:1] not in ")]}":
+                    break
+            if stripped:
                 end = j
         found.append((_decorated_from(lines, i, indent) + 1, end + 1))
     return found
