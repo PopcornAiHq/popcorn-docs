@@ -197,8 +197,9 @@ Show the person the message, help them write a reply in their own words,
 show them the exact text, and once they say yes, send it with
 [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) in that
 message's thread (`thread_id`). For a question, also pass `answers` with the
-`row_id` `catch_up` gave; for a request, take it with the `take_action` call
-`catch_up` gives, then reply.
+`row_id` `catch_up` gave. For a request, first take it with the `take_action`
+call `catch_up` gives, then send the result with `answers` the same way: that
+marks the request done, and the teammate can reopen it.
 
 ## 5b. Bring your team in
 
