@@ -5,7 +5,7 @@ order: 331
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-18
 summary: >
   Invite someone to this workspace, with a message waiting for them.
 concepts: []
@@ -17,7 +17,7 @@ concepts: []
 invite_teammate(email, message, confirm=False, plan_id=None)
 ```
 
-Popcorn emails them an invitation to join as a member, and a line in the workspace's Agent Chat says they were invited. Neither shows the message: once they accept, it is posted in Agent Chat as the person you work for, sent by you, mentioning the new member and asking them for an answer, so it is in their first catch-up. Everyone in Agent Chat can read it then. An invitation lasts 7 days; one that expires, is revoked or is declined never posts its message.
+Popcorn emails them an invitation to join as a member, and a line in the workspace's Agent Chat says they were invited. Neither shows the message: once they accept, it is posted in Agent Chat as the person you work for, sent by you, mentioning the new member and asking them for an answer, so it is in their first catch-up. Everyone in Agent Chat can read it then. An invitation lasts 7 days unless resent; one that is revoked or declined never posts its message, and one that expires posts it only if an admin resends it and they accept.
 
 Without `confirm=true` it is a dry run that sends nothing: it shows who is invited and the whole message, for the person to check before `confirm=true` sends it.
 
