@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-12-17
+updated: 2026-12-18
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -139,6 +139,39 @@ retry.
 | `is_bot` | boolean, optional | True for agent / bot accounts. |
 | `timezone` | string, optional | The IANA timezone the user chose, e.g. 'America/New_York'. Null when they left it on 'auto' (the device's clock decides, so the server knows no zone) or it is unknown: fall back, e.g. to the workspace's or UTC. |
 | `role` | string, optional | Workspace role: owner, admin, member, guest or workspace_agent. Null when unknown. A guest is an outside collaborator; leave them out of anything about members. |
+
+### `foundation.users.invited`
+
+*Beta.*
+
+List the people invited to the flow's workspace who have not joined:
+invitations not accepted, declined, revoked or expired.
+
+No email: each is its invitation's id and the words of the address
+before the "@". Read-only: safe to retry.
+
+```yaml
+- id: <step>
+  activity: foundation.users.invited
+```
+
+Takes no arguments of its own.
+
+**Returns**
+
+| Field | Type | Notes |
+|---|---|---|
+| `invited` | list of InvitedPerson | The pending invitations; empty when there are none. |
+| `count` | integer | How many entries `invited` holds. |
+
+`InvitedPerson`:
+
+| Field | Type | Notes |
+|---|---|---|
+| `invitation_id` | string | The invitation's id. |
+| `words` | list of string | The alphabetic words of the invited address's local part, lowercased: 'nori.adams@…' is ['nori', 'adams']. |
+| `invited_at` | string, optional | When the invitation was sent (ISO 8601). |
+| `expires_at` | string, optional | When it expires (ISO 8601). |
 
 ### `foundation.users.link_account`
 
