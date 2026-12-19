@@ -5,7 +5,7 @@ order: 360
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-18
+updated: 2026-12-19
 summary: >
   Posts a message in a Routine, visible to its members.
 concepts: []
@@ -26,7 +26,7 @@ With no `routine_id`, it posts in the workspace's Agent Chat; for a Routine's ow
 
 **Files.** Text files go in `attachment`; any other, uploaded with [`create_message_upload`](https://docs.popcorn.ai/mcp/tools/create-message-upload.md), in `upload_ids`; at most 10 in all.
 
-**Answers.** An @mention of the agent, in `mentions`, gets an answer. For a plain message, Popcorn decides whether it needs one: most Routines' agents answer most messages, some only those that need one, and a Routine can be set to answer only @mentions. A Routine homed in another workspace never answers. While the agent runs a task here, a message may join or queue behind it.
+**Answers.** An @mention of the agent, in `mentions` or typed in the text, gets an answer. For a plain message, Popcorn decides whether it needs one: most Routines' agents answer most messages, some only those that need one, and a Routine can be set to answer only @mentions. A Routine homed in another workspace never answers. While the agent runs a task here, a message may join or queue behind it.
 
 **Replies.** A reply arrives asynchronously; the response says where.
 
@@ -39,7 +39,7 @@ Three parts: `human_summary`, `agent_summary` and `agent_context` make up a post
 | `routine_id` | `str` | The Routine's ID ([`get_routine`](https://docs.popcorn.ai/mcp/tools/get-routine.md) returns it). Omitted, the workspace's Agent Chat. |
 | `text` | `str` | Message text (markdown). Optional with a file. |
 | `thread_id` | `str` | Reply in this thread (its first message's ID), only to continue what that thread is about. A new topic, question or request is a new post, without `thread_id`, even to someone you just talked to in a thread. The Routine's own agent, without one, posts in the thread it is answering. |
-| `mentions` | `list[str]` | People to mention and notify: "@username" or a member's name (any case), email, user ID, or "me". Only these are mentioned; "@name" in the text is not parsed. |
+| `mentions` | `list[str]` | People to mention and notify: "@username" or a member's name (any case), email, user ID, or "me". A member's @username typed in the text mentions them too (not inside code or a code span; an email address or an @word that is no member's handle stays plain text), so mentions is for anyone the text doesn't name that way. |
 | `attachment` | `Attachment \| list[Attachment]` | A text file as `{"filename": "brief.md", "content": "..."}`, or a list of them. |
 | `upload_ids` | `list[str]` | `upload_ids` from `create_message_upload`, each sent once. |
 | `answers` | `str \| int` | Replying to an ask: its `row_id` or `ask_key` marks it answered, crediting you. An FYI is never marked: the reply is your Ack when it waits on yours, else a plain reply in its thread. |

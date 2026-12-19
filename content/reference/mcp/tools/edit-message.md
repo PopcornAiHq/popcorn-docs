@@ -5,7 +5,7 @@ order: 318
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-19
 summary: >
   Replace the text of a Routine message you wrote, keeping its files.
 concepts: []
@@ -30,7 +30,7 @@ The new text takes the place of the old; the message's files and its place in th
 |---|---|---|
 | `message_id` [required] | `str` | The message's ID. |
 | `text` | `str` | The new text (markdown), whole: it replaces the old. |
-| `mentions` | `list[str]` | Who the message mentions now, named as in `send_message`; they replace those it had. Left out, the mentions stay as they were. |
+| `mentions` | `list[str]` | Who the message mentions now, named as in `send_message`; they replace those it had. Left out, the mentions stay as they were. A member's @username typed in the new text mentions them too, as in `send_message`, added to these or to those it had. |
 | `asks_for` | `list[str]` | Agent Chat: whom the message asks something of, as `send_message` takes it; alone, the text stays as it is. |
 | `human_summary` | `str` | The new human summary (`send_message`'s), in place of text: give one of them. |
 | `agent_summary` | `str` | The new agent summary (`send_message`'s), whole. |

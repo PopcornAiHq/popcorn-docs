@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-12-17
+updated: 2026-12-19
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -313,6 +313,7 @@ the reaction is not there either way.
 | `message_id` | string | yes | UUID of the message to react to (from channel.history or search.messages, or a tracker column). |
 | `emoji` | string | yes | The emoji itself, e.g. 👀 or ✅ — a Unicode character, not a :shortcode:. |
 | `remove` | boolean | no | True to take the bot's own reaction with this emoji off the message instead of adding it. One emoji at a time. Only the bot's own reaction is removed, never a person's. Default `false`. |
+| `as_user_id` | string, optional | no | Add the reaction as this person, their own, for something they did on the message (Agent Chat shows a person's Ack as their 🫡 however they made it). The platform allows it only for a member of the channel who is the person this run acts for (they, or their assistant, pressed the button that started it), or who has posted in the message's thread since it was posted; anything else answers `refused: true` and adds nothing. Never with `remove`. |
 
 **Returns**
 
@@ -320,7 +321,8 @@ the reaction is not there either way.
 |---|---|---|
 | `message_id` | string | The message reacted to (echoed). |
 | `emoji` | string | The emoji added or removed (echoed). |
-| `already` | boolean | True when nothing changed: the bot had already reacted with this emoji (add), or had not (remove). |
+| `already` | boolean | True when nothing changed: the bot had already reacted with this emoji (add), or had not (remove); with `as_user_id`, the person had. |
+| `refused` | boolean | True when `as_user_id` was refused: the person is no member here, or did not act on this message. Nothing was added. |
 
 ### `foundation.channel.set_attachment_metadata`
 
