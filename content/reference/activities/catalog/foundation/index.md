@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-12-18
+updated: 2026-12-20
 summary: >
   The foundation tier: the platform operations every Flow is built from, each
   with the Step that calls it, its arguments and what it returns.
@@ -16,14 +16,14 @@ lede: >
 concepts: [activities, flow-grammar]
 ---
 
-The 77 `foundation` activities at `release` or `beta` status, a page for
+The 78 `foundation` activities at `release` or `beta` status, a page for
 each domain. Each activity also takes the optional `integration_id` and
 `integration_name` arguments, which the
 [Activities](https://docs.popcorn.ai/activities.md) page explains with the
 rest of what every activity shares.
 
 - **[`foundation.agent`](https://docs.popcorn.ai/activities/catalog/foundation/agent.md)** — 2 activities
-- **[`foundation.channel`](https://docs.popcorn.ai/activities/catalog/foundation/channel.md)** — 8 activities
+- **[`foundation.channel`](https://docs.popcorn.ai/activities/catalog/foundation/channel.md)** — 9 activities
 - **[`foundation.channels`](https://docs.popcorn.ai/activities/catalog/foundation/channels.md)** — 3 activities
 - **[`foundation.code`](https://docs.popcorn.ai/activities/catalog/foundation/code.md)** — 1 activity
 - **[`foundation.contacts`](https://docs.popcorn.ai/activities/catalog/foundation/contacts.md)** — 3 activities
