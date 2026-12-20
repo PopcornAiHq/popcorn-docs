@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-12-19
+updated: 2026-12-20
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -407,3 +407,40 @@ same token the channel-config endpoints hand out.
 | `value` | any |  |
 | `changed` | boolean |  |
 | `rev` | string |  |
+
+### `foundation.channel.typing`
+
+Show the flow's bot typing in the threads it is about to post in
+(`start`), or end what this run started (`stop`).
+
+Start right after the step that makes a post certain, never before:
+the dots must not appear and vanish with nothing posted. A post in the
+thread (`foundation.channel.post` / `post_file`) ends that thread's
+dots as it lands; a `stop` step after the posts, and the same `stop`
+as the flow's `on_failure`, end the rest. Dots end on their own 45 s
+after the start. Never fails the step; only threads, never a
+top-level post.
+
+```yaml
+- id: <step>
+  activity: foundation.channel.typing
+  args:
+    channel_id: <string>
+    action: <string>
+```
+
+**Arguments**
+
+| Argument | Type | Required | Notes |
+|---|---|---|---|
+| `channel_id` | string | yes | The conversation the posts go to. |
+| `action` | `start` / `stop` | yes | `start`: typing in the threads given. `stop`: every session this run started that is still live; takes no thread. |
+| `thread_id` | string, optional | no | `start`: the thread's root message id. Omitted (and no `threads`), the run's trigger thread: where `channel.post` with no `thread_id` posts. |
+| `threads` | list of any, optional | no | `start`: several threads at once, for a foreach of posts: thread root ids, or the post objects the foreach is about to post, each read by its `thread_id`. An entry with no thread or a top-level one ('', 'none') is skipped. At most 20 threads. |
+
+**Returns**
+
+| Field | Type | Notes |
+|---|---|---|
+| `action` | string | `start` or `stop` (echoed). |
+| `threads` | integer | Sessions started or stopped; 0 when dropped, failed or there was nothing to do. |
