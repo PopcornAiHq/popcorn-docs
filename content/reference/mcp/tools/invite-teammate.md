@@ -42,7 +42,7 @@ Refused: for a workspace guest, for someone who is already a member or already i
 
 Would invite sam@acme.example to Acme as a member. Popcorn emails them the invitation, which doesn't show the message.
 #agent-chat then shows: [note] Invited sam@acme.example to Acme.
-Once they accept, this is posted in #agent-chat as Dana, sent by their agent, opening with the new member's @name and asking them for an answer:
+Once they accept, this is posted in #agent-chat as <first name>, sent by their agent, opening with the new member's @name and asking them for an answer:
 
 [request] Can you review the claims intake draft by Friday?
 
