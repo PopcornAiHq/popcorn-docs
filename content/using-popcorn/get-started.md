@@ -236,8 +236,8 @@ marks the request done, and the teammate can reopen it.
 ## 5b. Bring your team in
 
 **Done when** `catch_up` shows no "Invite your teammates" or "Connect Slack"
-to-do, or the person has said to leave them for later. Each closes by itself
-once it's done.
+to-do, and no to-do asking which tools the team uses, or the person has said
+to leave them for later. Each closes by itself once it's done.
 
 **Invite teammates.** Ask who to invite, and what the person would like to
 ask each of them: something they're working on is best. The invitation email
