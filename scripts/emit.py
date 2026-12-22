@@ -495,7 +495,7 @@ def main() -> int:
     search = []
     index = ["# Popcorn docs", "", f"> {overview()[0]}", "",
              "## Overview", f"{SITE}/index.md", "",
-             "What Popcorn is, how to connect an assistant over MCP, how Agent Chat works, "
+             "What Popcorn is, how to connect your agent over MCP, how Agent Chat works, "
              "what to ask your agent and where to look things up. Start here.", ""]
     full = [
         "# Popcorn docs — full text",

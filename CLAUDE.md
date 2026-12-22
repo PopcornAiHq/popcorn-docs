@@ -88,11 +88,11 @@ paragraphs after it.
 ## Asides are callouts
 
 A sentence the page reads fine without — where to look, a shortcut, what
-an assistant shows along the way — goes in a callout, not in the prose:
+an agent shows along the way — goes in a callout, not in the prose:
 
 ```
 > [!TIP]
-> Most assistants show the tool calls they make: look for `get_workspace`.
+> Most agents show the tool calls they make: look for `get_workspace`.
 ```
 
 The kinds are GitHub's five, each with its own colour and icon, from
@@ -112,22 +112,22 @@ instead of the kind's name (`> [!NOTE] One Workspace at a time`); keep it
 to a few words.
 
 The MCP tools behind a step go in a Tip labelled "MCP tool call", right
-under the step's prompt, so the prose can say what the assistant does
+under the step's prompt, so the prose can say what the agent does
 instead of naming them:
 
 ```
 > [!TIP] MCP tool call
-> Your assistant calls `list_connections`, then `make_connection`.
+> Your agent calls `list_connections`, then `make_connection`.
 ```
 
 A plain `>` quote stays what it is everywhere else:
-something a person says to their assistant. Anything a reader must do is a
+something a person says to their agent. Anything a reader must do is a
 step, never a callout.
 
 ## Tabs are for one choice, made once
 
 When the same step differs by what the reader uses, such as their
-assistant, give each a tab instead of a list of alternatives:
+agent, give each a tab instead of a list of alternatives:
 
 ````
 === "Claude Code"
@@ -169,6 +169,9 @@ the same reason.
 - **Ordinary English stays lowercase.** "Run the command", "the server's
   state", "a dry run", "ask for an outcome". Decide by meaning, never by
   search-and-replace.
+- **"Your agent" is not "the Routine's Agent".** Your agent, lowercase, is
+  the one a person connects, such as Claude or ChatGPT; the Routine's Agent,
+  capitalized, is the one inside a Routine. Neither is an "assistant".
 - **Verbs stay lowercase.** Copy, publish, install, apply and check out are
   capitalized as nouns of the concept — a Copy, the Publish, an Install —
   and not as the action: "publish the Bundle".
