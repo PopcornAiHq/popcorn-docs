@@ -12,7 +12,7 @@ summary: >
   template) and A to Z, with what its badges mean and which tools preview a
   change before making it.
 lede: >
-  Every tool on the server, and how your assistant calls them.
+  Every tool on the server, and how your agent calls them.
 concepts: [mcp]
 ---
 
@@ -20,7 +20,7 @@ Each tool's page, generated from the server's own definitions, has its call
 and arguments. Many also have a worked example.
 
 A tool's badges say how it behaves. The first four are hints the server
-declares to your assistant, helping it decide what to ask before a call:
+declares to your agent, helping it decide what to ask before a call:
 
 | Badge | Means |
 |---|---|
@@ -39,7 +39,7 @@ declares to your assistant, helping it decide what to ask before a call:
 
 ## By area
 
-Most of what an assistant does in [Agent
+Most of what your agent does in [Agent
 Chat](https://docs.popcorn.ai/agent-chat.md) takes the Agent Chat tools and
 those for you and your Workspace. It also moves a
 [Loop](https://docs.popcorn.ai/loops.md) with `take_action` and reads what
