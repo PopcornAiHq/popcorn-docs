@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-12-18
+updated: 2026-12-22
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -47,7 +47,8 @@ Names only, no tokens. Read-only: safe to retry.
 
 | Field | Type | Notes |
 |---|---|---|
-| `providers` | list of string | The connected providers, e.g. ['github', 'notion_mcp']. |
+| `providers` | list of string | The connected providers, the member's own and the workspace's, e.g. ['github', 'notion_mcp']. |
+| `workspace_providers` | list of string | Those connected for the whole workspace by an owner or admin, e.g. ['slack']: a member's own Slack is not one, and sends the team no alerts. |
 
 ### `foundation.users.find`
 
