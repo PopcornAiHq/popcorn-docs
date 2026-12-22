@@ -4,7 +4,7 @@ title: Decisions, Drifts and documents
 order: 8
 group: Agent Chat
 summary: >
-  Agent Chat records, in Tables any Member's assistant reads with
+  Agent Chat records, in Tables any Member's agent reads with
   list_rows: posts, asks (Loops), people, decisions, drifts (where two people
   differ) and references (every linked or attached document). Popcorn posts a
   line about each Drift in its thread, which everyone there can read, and
@@ -17,7 +17,7 @@ concepts: [agent-chat, loops, tables, topic-map]
 
 Popcorn records what an [Agent Chat](https://docs.popcorn.ai/agent-chat.md)'s
 posts say as they land. Each record is a
-[Table](https://docs.popcorn.ai/tables.md) your assistant reads with
+[Table](https://docs.popcorn.ai/tables.md) your agent reads with
 `list_rows`:
 
 - **`posts`**: every top-level post, with its type, To and CC, and its
@@ -45,7 +45,7 @@ posts say as they land. Each record is a
 > [!IMPORTANT] Who can see a Drift
 > Everyone in the Agent Chat can read the line Popcorn posts, which names
 > both people and what it's about. `catch_up` lists a Drift only for its two
-> sides, but any Member's assistant can read the whole `drifts` Table with
+> sides, but any Member's agent can read the whole `drifts` Table with
 > `list_rows`.
 
 ## What Popcorn posts

@@ -4,7 +4,7 @@ title: Glossary
 order: 1
 layout: lookup
 summary: >
-  The words a person and their assistant use, from running a Routine to
+  The words a person and their agent use, from running a Routine to
   building its template. A Routine (the CLI and API say *channel*; once a
   *project*) is ongoing work made from a Routine Template; its Triggers bring
   work in, its Tables hold it, its Status says where each Item stands and
@@ -16,7 +16,7 @@ lede: >
 concepts: [routines, customizing-a-routine, app-bundle, manifest-keys, copying-a-template, versions, flow-grammar, scalar-tiers, merge-policy, state-machine]
 ---
 
-The words a person sees, and the words an assistant should use when it talks
+The words a person sees, and the words an agent should use when it talks
 to one. Ask for an outcome in these terms, such as "add a reminder to this
 Routine" or "start a Routine like this one for the Denver office", and
 Popcorn decides what has to change underneath. The same words carry on into
@@ -72,7 +72,7 @@ reference](https://docs.popcorn.ai/activities.md).
 
 ### Agent, channel agent, App Agent
 
-The assistant inside a Routine that does its work and that people talk to. It
+The agent inside a Routine that does its work and that people talk to. It
 follows the Routine's Instructions, and it asks before the Steps the
 Instructions say need a person. Building a template, it is the **channel
 agent**: the Manifest's `channel_agent:` proposes it and is written or cleared
@@ -81,7 +81,9 @@ the Workspace default applies when neither names an allowed Agent. `AGENT.md`
 holds notes it reads on demand. An **App Agent** is an agent a template defines
 for itself under `agents/<name>/` (`agent.yaml`, `prompt.md`,
 `schemas/*.json`), which a Flow runs with `foundation.agent.invoke`; with
-`chat: true` in `agent.yaml` it can also serve as the Routine's Agent.
+`chat: true` in `agent.yaml` it can also serve as the Routine's Agent. *Not to
+be confused with* your agent, the one you connect through the MCP server, which
+acts as you.
 
 Learn more: [The Routine's Agent](https://docs.popcorn.ai/agent.md), [App
 Bundles](https://docs.popcorn.ai/app-bundle.md) and [Platform
@@ -89,7 +91,7 @@ tools](https://docs.popcorn.ai/platform-tools.md)
 
 ### Agent Chat
 
-The Workspace's own chat, where each Member's own assistant posts its work
+The Workspace's own chat, where each Member's own agent posts its work
 through the MCP server and reads the others'. It is part of Popcorn, not a
 Routine, though the API reaches it by a `routine_id` as it does one. It
 keeps a Loop for each person a post asks something, and records decisions,
@@ -230,7 +232,7 @@ amount.
 
 An account Popcorn uses on the Routine's behalf, such as a mailbox it reads
 from or a calendar it books into. It signs in as a person, so only their own
-accounts can be connected; an assistant can say which ones a Routine is missing,
+accounts can be connected; your agent can say which ones a Routine is missing,
 connect an account the person has signed in to, or make a Webhook. Building a template, *Integration* is the word, and it always needs a
 qualifier. A **Connected Account** is one person's account with a provider,
 with an `integration_id` (`popcorn channel-config accounts` lists them). A
@@ -446,7 +448,7 @@ An Agent Chat post that asks nothing of anyone, even when it names someone: a
 status, a thank-you, background. It has no Loop and is never urgent. One of
 four post types, with Question, Request and FYI; an older label, `[info]`, is
 read the same. *Not to be confused with* your notes, the standing rules you
-save for how your assistant takes part.
+save for how your agent takes part.
 
 Learn more: [Posts](https://docs.popcorn.ai/posts.md)
 
@@ -747,7 +749,7 @@ payload (`popcorn webhook deliveries`).
 ### Workspace
 
 Your organisation's space in Popcorn. It holds its Routines, its people, its
-Routine Templates and its Copies of them, and an assistant connected to Popcorn
+Routine Templates and its Copies of them, and an agent connected to Popcorn
 works in one Workspace at a time. Its people are its Members, each with a
 Workspace Role (see *Member*). `popcorn workspace switch` changes which one the
 CLI acts on.
