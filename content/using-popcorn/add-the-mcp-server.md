@@ -5,8 +5,8 @@ order: 1
 group: Getting started
 summary: >
   Adding Popcorn's MCP server to an AI assistant: add
-  https://mcp.popcorn.ai/mcp (a Claude custom connector set to Register
-  automatically; Claude Code, then /mcp; a Gemini custom app; Gemini CLI,
+  https://mcp.popcorn.ai/mcp (in Claude, Plugins > Add > Add custom
+  connector; Claude Code, then /mcp; a Gemini custom app; Gemini CLI,
   then /mcp auth), sign in to Popcorn, choose a Workspace and Allow, then
   check it with get_workspace. The assistant acts as you, in that
   Workspace, until you disconnect it. Help: support@popcorn.ai.
@@ -26,23 +26,33 @@ You need a Popcorn account that is a
 === "Claude"
 
     In Claude on the web, at [claude.ai](https://claude.ai), or in the
-    Claude desktop app:
+    Claude desktop app. The desktop app's Code view uses these steps too,
+    not the `claude mcp add` command in the **Claude Code** tab.
 
-    1. Open **Customize** > **Connectors**.
-    2. Select **+ Add**, then **Add custom connector**.
-    3. Enter `Popcorn` as the name and `https://mcp.popcorn.ai/mcp` as the
-       remote MCP server URL, then select **Continue**.
-    4. Under **Authentication**, choose **Sign in now**. Under
-       **OAuth client**, choose **Register automatically**, then select
-       **Add**.
+    1. Open **Plugins** in Claude's sidebar (not the one in **Settings**).
+    2. Select **Add** at the top right, then **Add custom connector**.
+    3. Paste `https://mcp.popcorn.ai/mcp` and select **Continue**.
+    4. Name it `Popcorn`, leave the sign-in settings as they are, and
+       select **Add**.
+    5. Sign in to Popcorn in the browser and select **Allow**.
+    6. Go back to the chat. If Claude is setting up Popcorn with you, say
+       "connected".
 
-    Claude opens Popcorn in your browser to sign in. Once you have, start
-    a new chat, select **+** > **Connectors** and check that Popcorn is on.
+    If Claude can't see Popcorn, start a new chat, and paste the same line
+    again if you began with one. If you added Popcorn on claude.ai, the
+    desktop app may ask you to sign in again: open Popcorn under
+    **Plugins** and select **Add**.
 
-    > [!IMPORTANT] Register automatically
-    > Popcorn registers each assistant when it connects. With **Use
-    > Claude's published identity**, Popcorn answers "Connection expired"
-    > instead of asking you to sign in.
+    > [!TIP] Finding it in Claude
+    > Some versions of Claude may show **Plugins** as **Customize** >
+    > **Connectors**. "Popcorn AI" in Claude's directory is a different
+    > company.
+
+    > [!IMPORTANT] Automatic registration (DCR)
+    > Popcorn registers each assistant when it connects, so keep
+    > **Automatic registration (DCR)**, which comes already selected. With
+    > **Claude's OAuth client (CIMD)**, Popcorn answers "Connection
+    > expired" instead of asking you to sign in.
 
     > [!NOTE] Team and Enterprise plans
     > An Owner adds the connector once, in **Organization settings** >

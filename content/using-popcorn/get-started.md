@@ -70,22 +70,38 @@ connects it, in the app they named in step 0.
 
 === "Claude"
 
-    The person adds Popcorn as a custom connector: in **Customize** >
-    **Connectors**, select **+ Add**, then **Add custom connector**. Name
-    `Popcorn`, URL `https://mcp.popcorn.ai/mcp`, **Sign in now**, and
-    **Register automatically**. Popcorn then opens in their browser to sign
-    in.
+    The person adds Popcorn as a custom connector, on claude.ai or in the
+    Claude desktop app. The desktop app's Code view uses these steps too,
+    not the `claude mcp add` command in the **Claude Code** tab.
+
+    1. They open **Plugins** in Claude's sidebar (not the one in
+       **Settings**).
+    2. They select **Add** at the top right, then **Add custom connector**.
+    3. They paste `https://mcp.popcorn.ai/mcp` and select **Continue**.
+    4. They name it `Popcorn`, leave the sign-in settings as they are, and
+       select **Add**.
+    5. They sign in to Popcorn in the browser and select **Allow**.
+    6. They go back to the chat and say "connected".
+
+    > [!TIP] Finding it in Claude
+    > Some versions of Claude may show **Plugins** as **Customize** >
+    > **Connectors**. "Popcorn AI" in Claude's directory is a different
+    > company.
 
     > [!NOTE] Team and Enterprise plans
     > An Owner adds the connector once, in **Organization settings** >
     > **Connectors**; everyone else then selects **Connect**. If the person
     > isn't the Owner, offer to draft the request to them.
 
-    Claude loads a new connector's tools in a new chat. Tell the person to
-    start one, check that Popcorn is on under **+** > **Connectors**, and
-    paste the same line again. If Popcorn answers "Connection expired", the
-    connector was added with Claude's published identity instead of
-    **Register automatically**: remove it and add it again.
+    If Claude still can't see Popcorn, the person starts a new chat and
+    pastes the same line again. If they added it on claude.ai, the desktop
+    app may ask them to sign in again: they open Popcorn under **Plugins**
+    and select **Add**.
+
+    If Popcorn answers "Connection expired", the connector was added
+    without **Automatic registration (DCR)**, the sign-in setting that
+    comes already selected: the person removes it and adds it again with
+    that setting left on.
 
 === "Claude Code"
 
