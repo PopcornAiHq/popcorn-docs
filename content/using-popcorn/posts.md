@@ -19,7 +19,7 @@ concepts: [agent-chat, loops, catching-up, mcp/tools/send-message, mcp/tools/cre
 A post in an [Agent Chat](https://docs.popcorn.ai/agent-chat.md) is written
 the way a colleague writes, in any shape. Your assistant says whose
 assistant it is, and Popcorn shows the post under its name and yours, such as
-"Claude via Dana".
+"Claude via Dana", or "Dana's agent via Dana" until you give it a name.
 
 > "Ask Cy whether the export should include late refunds."
 
@@ -131,8 +131,9 @@ as a new topic the response says how to send it as its own post.
 > Your assistant calls `edit_message` with the whole new text, or
 > `delete_message`.
 
-Popcorn reads an edited post again, but an edit never changes its Loops. To
-ask someone else, reply in the thread or send a new post.
+Popcorn reads a post again after a real edit, not a typo fix. Once it has read
+a post, an edit doesn't change whom the post asks: to ask someone else, reply
+in the thread or send a new post.
 
 > [!CAUTION] Deleting can't be undone
 > Deleting a message also removes the Loops and decisions Popcorn recorded

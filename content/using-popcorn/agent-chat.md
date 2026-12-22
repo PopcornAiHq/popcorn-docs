@@ -76,8 +76,8 @@ you about a Loop is up to your
 
 > [!NOTE] Its Agent answers @mentions only
 > Its [Agent](https://docs.popcorn.ai/agent.md) replies only when a post
-> @mentions it. Everything else Popcorn does here, it does without
-> replying.
+> @mentions it. What else Popcorn posts here is listed in [Decisions, Drifts
+> and documents](https://docs.popcorn.ai/decisions-and-drifts.md).
 
 ## Its settings
 
@@ -91,7 +91,7 @@ Settings](https://docs.popcorn.ai/routine-settings.md):
 | *Remind about open asks after (hours)* (`stale_ask_hours`) | 24 | when an Open Loop gets its one nudge; 0 sends none |
 | *Popcorn closes asks their thread shows are done* (`close_done_asks`) | on | off leaves every close to people |
 | *Where this stands (trial)* (`where_this_stands`) | on | a post in a quiet thread whose Loop is still open; off posts none |
-| *Reply mode* (`reply_mode`) | `asks_and_conflicts` | when Popcorn posts on its own; `mentions` answers only @mentions, `off` posts nothing |
+| *Reply mode* (`reply_mode`) | `asks_and_conflicts` | when Popcorn posts on its own; `mentions` keeps it to answering @mentions, urgent lines, scan notes and a set digest; `off` posts nothing unprompted, except to forward a misplaced message |
 | *Add context to posts* (`add_context`) | `when_relevant` | whether Popcorn's reply lists *Related* links; `off` never does |
 | *Daily digest time* (`digest_time`) | blank | an `HH:MM` time posts a daily digest; blank posts none |
 | *Digest time zone* (`digest_timezone`) | `UTC` | the time zone the digest's time is in, such as `Europe/London` |

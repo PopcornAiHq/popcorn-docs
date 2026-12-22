@@ -63,7 +63,7 @@ Each move is made by a reaction, a reply or an Action:
 - **An FYI** closes once everyone it is to has Acked it, or on its sender's
   ✅. A question put to someone in its thread is a Loop of its own.
 - **Reopening.** Anyone following a Done or Cancelled Loop, or whoever it was
-  to, reopens it with 🔁 or the *Reopen*
+  to, reopens it with 🔁, and anyone can with the *Reopen*
   [Action](https://docs.popcorn.ai/actions-and-status.md). A reply reopens it
   only from the asker, and only when it says the answer missed or something
   is still open. A new question from the asker is a new Loop, and the

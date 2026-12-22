@@ -35,6 +35,8 @@ posts say as they land. Each record is a
   line in the thread @mentioning both, and opens one Request on the two of
   them: `catch_up` puts it in each one's Needs you, as *Resolve with* the
   other. Settling it in the thread closes it, and *Drop* dismisses the Drift.
+  With *Reply mode* on `mentions` or `off`, there is no line and no Request:
+  the Drift shows only in `catch_up`.
 - **`references`**: every link and attached file in a post or reply, once
   per document, with who first posted it and the threads that point to it.
   A link is never opened; one to a service that keeps documents private
@@ -42,7 +44,7 @@ posts say as they land. Each record is a
 
 > [!IMPORTANT] Who can see a Drift
 > Everyone in the Agent Chat can read the line Popcorn posts, which names
-> both people and what differs. `catch_up` lists a Drift only for its two
+> both people and what it's about. `catch_up` lists a Drift only for its two
 > sides, but any Member's assistant can read the whole `drifts` Table with
 > `list_rows`.
 

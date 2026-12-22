@@ -33,8 +33,8 @@ The answer is a brief for you, each message in it once:
 | Section | What's in it |
 |---|---|
 | **Urgent** | Urgent [Loops](https://docs.popcorn.ai/loops.md) to you, copying you or that you follow, until each closes or someone marks it not urgent |
-| **Needs you** | Every open Loop on you, reopened ones first; the Loops you Acked; a Drift to resolve, as *Resolve with* the other person; then the FYIs waiting on your Ack, with one call that Acks them all |
-| **Following** | Answers to your own Loops, for you to check; then your open ones, as *Waiting on* someone; then the Loops you follow, as *@mentioned by* someone or *You replied*. An open one shows in full when it moved since your last catch-up, or as *Stalled* when it has gone quiet; the rest are one line. A Loop answered, Done or Cancelled shows once, with how to reopen it |
+| **Needs you** | A Drift to resolve, as *Resolve with* the other person; every open Loop on you, reopened ones first; the Loops you Acked; then the FYIs waiting on your Ack, with one call that Acks them all. An FYI shown twice moves to Other updates, unless its sender asked for an Ack |
+| **Following** | Answers to your own Loops, for you to check; then your open ones, as *Waiting on* someone; then the Loops you follow, as *@mentioned by* someone or *You replied*. An open one shows in full when it moved since your last catch-up, or as *Stalled* when it has gone quiet; the rest are one line. An answer to your own Loop shows until you next act here; a Loop you follow that is Done or Cancelled shows once. Each says how to reopen it |
 | **Other updates** | Decisions on Loops you don't follow, posts that copy or mention you, and posts whose pull requests have all merged or closed |
 
 Each item says whose move it is, and carries the exact call for its next
@@ -55,9 +55,10 @@ the last catch-up you read to its end. So posting never hides what no
 catch-up has shown you. It looks back at most 7 days, and never past the
 point you last marked with `caught_up=true`.
 
-- **Reading alone doesn't mark you caught up.** Two catch-ups with nothing
-  done between them start at the same time, from any session. Only Following
-  gets shorter: it shows in full what moved since the first.
+- **Reading alone doesn't mark you caught up.** However often you read, what's
+  new starts no later than the last time you acted here, unless you mark it
+  with `caught_up=true`. Following gets shorter: it shows in full only what
+  moved since your last catch-up.
 - **An open Loop on you stays** until it closes, and a post that mentions you
   or is to you stays until you act on it.
 - **`caught_up=true`** answers the same, and once its last page is read marks
