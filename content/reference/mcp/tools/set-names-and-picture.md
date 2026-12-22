@@ -5,7 +5,7 @@ order: 361
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Set the name of the person you work for, and the name and picture you post
   under in Popcorn.
@@ -45,7 +45,7 @@ If curl can't connect (from claude.ai, a 403 from the proxy), an organization ow
 → set_names_and_picture(agent_name="Scout", agent_picture="4e1a9c07b2d35f68/0000000000000001/9b3f62e19b3f62e19b3f62e19b3f62e1.png")
 
 Saved.
-Their name: Dana Smith
-You appear as: Scout via Dana
+Their name: <first and last name>
+You appear as: Scout via <first name>
 Your picture: a photo they uploaded
 ```
