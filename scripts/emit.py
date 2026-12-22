@@ -81,7 +81,6 @@ import render
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 OVERVIEW = CONTENT / "_overview.md"
-DIAGRAM = ROOT / "assets" / "routine.svg"
 BUILD = ROOT / "build"
 FONTS = ROOT / "assets" / "fonts"
 SITE = render.SITE
@@ -333,9 +332,6 @@ def sidebar(pages: list[dict], current: str | None) -> str:
     return render.site_nav(list(groups.items()), tabs(pages, current))
 
 
-_DIAGRAM_BLOCK = re.compile(r"^```diagram\n.*?^```\n", re.M | re.S)
-
-
 def overview() -> tuple[str, str]:
     """The Overview's lede and body, from `content/_overview.md`.
 
@@ -351,24 +347,19 @@ def landing(pages: list[dict]) -> str:
     """The home page, rendered from `content/_overview.md`.
 
     The page is hand-written rather than assembled from the sidebar's parts
-    and kinds: a first-time reader needs a first action and a picture of a
-    Routine, which no listing of pages gives them. Its source is also served
-    as `/index.md`, so an agent can read it like any other page.
+    and kinds: a first-time reader needs a first action and a picture of
+    Agent Chat, which no listing of pages gives them. Its source is also
+    served as `/index.md`, so an agent can read it like any other page.
     """
     lede, rest = overview()
-    # The ```diagram block is a text drawing, which is what an agent reading
-    # /index.md should get. A person gets the drawing in assets/, inlined
-    # rather than linked so it takes the page's colours in either theme.
-    rest = _DIAGRAM_BLOCK.sub("\x00diagram\x00\n", rest, count=1)
-    figure = f'<figure class="diagram">{DIAGRAM.read_text().strip()}</figure>'
-    rendered = render.body(rest).replace("<p>\x00diagram\x00</p>", figure)
+    rendered = render.body(rest)
     return render.document(
         "Overview — Popcorn docs",
         f'<h1>Overview</h1>\n<p class="summary">{render.inline(lede)}</p>\n'
         f"{render.on_this_page(rendered, lookup=False)}"
         + rendered,
-        description="How people's assistants work together in Popcorn's "
-        "Agent Chat, how Routines work, and how to build their templates.",
+        description="How people's agents work together in Popcorn's Agent "
+        "Chat, and how to connect yours.",
         sidebar=sidebar(pages, None),
         tabs=tabs(pages, None),
         rail=render.rail(contents=render.toc(rendered)),
@@ -504,8 +495,8 @@ def main() -> int:
     search = []
     index = ["# Popcorn docs", "", f"> {overview()[0]}", "",
              "## Overview", f"{SITE}/index.md", "",
-             "What Popcorn is, how to connect an assistant over MCP, how Agent Chat works, what a Routine is made of, "
-             "what to ask your assistant and one way into each part. Start here.", ""]
+             "What Popcorn is, how to connect an assistant over MCP, how Agent Chat works, "
+             "what to ask your agent and where to look things up. Start here.", ""]
     full = [
         "# Popcorn docs — full text",
         "",

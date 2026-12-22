@@ -833,11 +833,6 @@ p.badges + p + p { font-size: .9rem; color: var(--muted); }
 ul { margin: 0 0 1.1rem; padding-left: 1.3rem; }
 li { margin-bottom: .4rem; }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
-/* The Overview's diagram. It is drawn for a column of text and scrolls
-   sideways rather than shrinking past legibility on a phone. */
-.diagram { margin: 1.5rem 0 1.75rem; overflow-x: auto; }
-.diagram svg { display: block; width: 100%; min-width: 36rem; height: auto; }
-.diagram a { text-decoration: none; }
 
 /* The frame: a header across the top, then sidebar | page | rail. */
 .site { position: sticky; top: 0; z-index: 10; height: var(--header);
