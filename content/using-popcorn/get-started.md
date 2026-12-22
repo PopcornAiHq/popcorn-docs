@@ -215,7 +215,7 @@ What it shows decides step 5:
   is waiting, mentioning them and asking something. Go to step 5a.
 - **The person created the Workspace:** setup to-dos from Popcorn are
   waiting. Go to step 5b.
-- **Neither:** nothing is waiting for them. Go to step 6. A "Connect Slack"
+- **Neither:** nothing is waiting for them. Go to step 6. A "Connect"
   to-do that appears later is handled as in step 5b.
 
 > [!NOTE] Members only
@@ -236,8 +236,9 @@ marks the request done, and the teammate can reopen it.
 
 ## 5b. Bring your team in
 
-**Done when** the person has invited their teammates and connected Slack, or
-said to leave either for later. Each to-do closes by itself once it's done.
+**Done when** `catch_up` shows no "Invite your teammates" or "Connect Slack"
+to-do, or the person has said to leave them for later. Each closes by itself
+once it's done.
 
 **Invite teammates.** Ask who to invite, and what the person would like to
 ask each of them: something they're working on is best. The invitation email
