@@ -56,7 +56,7 @@ You need a Popcorn account that is a
 
     > [!NOTE] Team and Enterprise plans
     > An Owner adds the connector once, in **Organization settings** >
-    > **Connectors**. Everyone else finds Popcorn under **Plugins** and
+    > **Connectors**. Everyone else then finds Popcorn in Claude and
     > selects **Connect**.
 
     Connectors added this way also work in Claude Cowork and Claude's
