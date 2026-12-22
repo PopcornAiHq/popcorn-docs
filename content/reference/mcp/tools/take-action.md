@@ -5,7 +5,7 @@ order: 364
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Take one Action on one or more of a Routine's items, as a person pressing
   its button in Popcorn would.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/list-actions, mcp/tools/get-run, mcp/tools/list-runs]
 [writes] [destructive] [dry run]
 
 ```
-take_action(routine_id, row_ids=None, action=None, fields=None, confirm=False, run_key=None, plan_id=None)
+take_action(routine_id, row_ids=None, action=None, fields=None, confirm=False, run_key=None, plan_id=None, options=None)
 ```
 
 An Action is one of the buttons the Routine's template puts on its items, as [`list_actions`](https://docs.popcorn.ai/mcp/tools/list-actions.md) lists them; no other name is taken. Taking one moves each item to that Action's Status and runs the work the template gives it, such as sending an email.
@@ -36,6 +36,7 @@ Without `confirm=true` this is a dry run: it says what happens to each item and 
 | `confirm` | `bool` | true acts; without it, a dry run that changes nothing. Default `False`. |
 | `run_key` | `str` | The `run_key` the dry run gave, with `confirm=true`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true`. It stands in for the rest of the request: leave it out and the confirm takes the dry run's, or send it and it must be the same. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Close claim 4471 in #intake.”
 

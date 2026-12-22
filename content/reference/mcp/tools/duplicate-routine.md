@@ -5,7 +5,7 @@ order: 317
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Create a new Routine in this workspace that copies an existing one's setup.
 concepts: [set-up-a-routine]
@@ -15,7 +15,7 @@ used_with: [mcp/tools/get-routine, mcp/tools/create-routine]
 [writes] [dry run]
 
 ```
-duplicate_routine(routine_id, name, private=None, members=None, confirm=False, plan_id=None)
+duplicate_routine(routine_id, name, private=None, members=None, confirm=False, plan_id=None, options=None)
 ```
 
 **What it copies.** It copies the original's Routine Template at its latest version from the same place (Popcorn, or this workspace's same copy, which the new Routine then follows for good), the Routine Settings changed from the template's, its own Steps, its guidelines for its agent, and the References it has added.
@@ -36,6 +36,7 @@ duplicate_routine(routine_id, name, private=None, members=None, confirm=False, p
 | `members` | `list[str]` | People to add to a private Routine: "@username", email or user ID, all active members of this workspace (anyone else is refused). You're always a member. |
 | `confirm` | `bool` | true to create the Routine. Confirm straight away when the person asked to duplicate this Routine; otherwise show them the dry run first. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true`. It stands in for private and members: leave them out and the copy takes the dry run's, or send them and they must be the same. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Make a copy of #new-clients for the east office, called new-clients-east.”
 
