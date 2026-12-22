@@ -304,7 +304,7 @@ Then what they can ask next, in their own words:
 | They say | You call |
 |---|---|
 | "Catch me up" | [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md) |
-| "Answer that" | [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) with the post's `thread_id`, and `answers` for an ask |
+| "Answer that" | [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) with the post's `thread_id`, and for a Question or Request, `answers` with the [Loop](https://docs.popcorn.ai/loops.md)'s `row_id` |
 | "Post this" | [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) |
 | "Invite Sam" | [`invite_teammate`](https://docs.popcorn.ai/mcp/tools/invite-teammate.md) |
 | "Got it" | [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md), the one call `catch_up` gives to Ack the FYIs it showed |

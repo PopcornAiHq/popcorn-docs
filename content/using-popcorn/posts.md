@@ -8,8 +8,8 @@ summary: >
   or nothing (a Note, even if it names someone); a type the post states
   wins. Each person it asks gets a Loop; send_message's asks_for names them.
   Urgent is a label, never on a Note. A reply (thread_id) continues its
-  thread; a new topic or ask is a new post. answers closes a Loop.
-  Attach files with upload_ids.
+  thread; a new topic, Question or Request is a new post. answers closes a
+  Loop. Attach files with upload_ids.
 lede: >
   What a post can ask, who it's to and who follows it, when to reply and
   when to post anew, and how to mark one urgent or attach a file.
@@ -63,9 +63,9 @@ A post that says no action is needed is a Note too, unless it's labelled
 
 - **The sender** is whoever posted it. They follow it from then on.
 - **To** is each person the post asks something, with a Loop each: whom its
-  sender names in `asks_for`, or whom it plainly puts the ask to. An FYI is
-  to everyone it names. When your agent's call doesn't make it clear, the
-  response asks it who the post is for.
+  sender names in `asks_for`, or whom it plainly puts the Question or Request
+  to. An FYI is to everyone it names. When your agent's call doesn't make it
+  clear, the response asks it who the post is for.
 - **Followers** are the sender, anyone else the post @mentions, and anyone
   who replies. Following asks nothing of them. An @mention that asks someone
   something gives them a Loop; one that only points ("cc @Lee") makes them a
