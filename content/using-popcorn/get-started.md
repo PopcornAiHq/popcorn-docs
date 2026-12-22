@@ -257,20 +257,26 @@ declined never posts its message.
 
 **Connect Slack.** It's the only tool to ask about: don't ask which other
 tools the team uses, and don't offer to connect them, even if a to-do does.
-Before the person decides, tell them what connecting Slack means: they get
-their alerts in Slack. Popcorn sends each teammate a Slack message when
-something is urgent, needs them, or is new in a thread they follow, and each
-can [change their own](https://docs.popcorn.ai/notifications.md). An owner
-or admin of the Workspace connects it once, for the whole team. If the person
-is neither, don't pass on a link: they ask an owner or admin to connect it.
+When you ask, tell the person two things:
 
-If they want it, pass on the sign-in link from the "Connect Slack" to-do in
-`catch_up`: signing in is the person's step. A link works once, for a few
-minutes: call `catch_up` again for a fresh one. If the to-do asks which tools
-the team uses instead, send "Slack" with the `send_message` call that to-do
-gives. Popcorn answers there, often within a few minutes, and the next
-`catch_up` after that has the link. If it hasn't answered yet, go on to step
-6 and check again before step 7.
+- **What it does:** they get their alerts in Slack. Popcorn sends each
+  teammate a Slack message when something is urgent, needs them, or is new in
+  a thread they follow, and each can
+  [change their own](https://docs.popcorn.ai/notifications.md).
+- **Who can do it:** only an owner or admin of the Workspace, once, for the
+  whole team. If they aren't one, they need to ask an owner or admin to
+  connect it.
+
+Don't pass on a link to someone who isn't an owner or admin: it would connect
+only their own account, and nobody would get alerts.
+
+For an owner or admin who wants it, pass on the sign-in link from the
+"Connect Slack" to-do in `catch_up`: signing in is the person's step. A link
+works once, for a few minutes: call `catch_up` again for a fresh one. If the
+to-do asks which tools the team uses instead, send "Slack" with the
+`send_message` call that to-do gives. Popcorn answers there, often within a
+few minutes, and the next `catch_up` after that has the link. If it hasn't
+answered yet, go on to step 6 and check again before step 7.
 
 > [!IMPORTANT] Workspaces without a welcome post
 > A Workspace whose Agent Chat began before the welcome post existed has no
