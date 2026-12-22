@@ -5,7 +5,7 @@ order: 336
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   A Routine's top-level messages, newest first, or one thread's replies, for
   reading history.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/catch-up, mcp/tools/read-message, mcp/tools/send-message]
 [read-only]
 
 ```
-list_messages(routine, thread_id=None, after=None, before=None, cursor=None, wait_seconds=0, full=False)
+list_messages(routine, thread_id=None, after=None, before=None, cursor=None, wait_seconds=0, full=False, options=None)
 ```
 
 To catch someone up on a channel, use [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md).
@@ -36,6 +36,7 @@ To read the Routine's agent's answer to a top-level message you sent, use the `l
 | `cursor` | `str` | `next_cursor` from the previous page. |
 | `wait_seconds` | `int` | Wait up to this many seconds for a message newer than `after` (or, without it, than the newest one listed now) in the same Routine or thread, then answer, saying whether one arrived. Not with cursor or before. At most 20 (more is read as 20); 0, the default, doesn't wait. |
 | `full` | `bool` | Whole texts, a page at most 40,000 bytes. Default `False`. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `wait_seconds`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “What's happened in #intake today?”
 

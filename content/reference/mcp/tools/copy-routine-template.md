@@ -5,7 +5,7 @@ order: 306
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-13
+updated: 2026-12-22
 summary: >
   Give a Routine its own named copy of the Routine Template it runs.
 concepts: [copying-a-template, versions]
@@ -15,7 +15,7 @@ used_with: [mcp/tools/create-routine-version, mcp/tools/list-routine-settings, m
 [writes] [destructive] [dry run]
 
 ```
-copy_routine_template(routine_id, name, confirm=False, plan_id=None)
+copy_routine_template(routine_id, name, confirm=False, plan_id=None, options=None)
 ```
 
 The copy starts byte-identical to the version of Popcorn's template the Routine runs, and the Routine moves onto it. That's one-way: the Routine never goes back to Popcorn's template, stops receiving Popcorn's improvements, and from then on gets only the new versions of its copy. Only a copy takes new versions, with [`create_routine_version`](https://docs.popcorn.ai/mcp/tools/create-routine-version.md).
@@ -32,6 +32,7 @@ Without `confirm=true` this is a dry run that changes nothing. Workspace admins 
 | `name` [required] | `str` | The copy's name: lowercase letters, digits, "-" and "_", starting with a letter or digit, at most 64 characters. This only creates a copy; to move a Routine onto a copy that exists, use install_routine(copy=...). |
 | `confirm` | `bool` | true to make the copy. With a person there, show them the dry run first. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true` and the same request. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Give #intake its own copy of the claims app, called acme-intake, so we can change its intake form.”
 

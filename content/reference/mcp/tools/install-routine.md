@@ -5,7 +5,7 @@ order: 330
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Install the newest version of a Routine's copy of its template, move it onto
   a copy the workspace already has, or give a Routine that runs no template
@@ -17,7 +17,7 @@ used_with: [mcp/tools/create-routine, mcp/tools/get-routine, mcp/tools/create-ro
 [writes] [destructive] [dry run]
 
 ```
-install_routine(routine_id, copy=None, template=None, confirm=False, plan_id=None)
+install_routine(routine_id, copy=None, template=None, confirm=False, plan_id=None, options=None)
 ```
 
 **No template yet.** With template, a Routine that runs none gets it as [`create_routine`](https://docs.popcorn.ai/mcp/tools/create-routine.md) would, with default settings; its messages stay and the template acts on new ones. A dry run unless `confirm=true`. Needs the Routine's owner or admin, or a workspace admin in it.
@@ -37,6 +37,7 @@ install_routine(routine_id, copy=None, template=None, confirm=False, plan_id=Non
 | `template` | `str` | For a Routine that runs no template only: a slug from [`list_routine_templates`](https://docs.popcorn.ai/mcp/tools/list-routine-templates.md), e.g. "agentchat". |
 | `confirm` | `bool` | true to make the move or give the template. With a person there, show them the dry run first. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true` and the same copy or template. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Move #intake onto our acme-west version of the claims app.”
 

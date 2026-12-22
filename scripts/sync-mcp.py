@@ -43,6 +43,12 @@ workspace line and long cursors — without changing the files. An example
 naming a tool the server does not define stops the sync, since a rename must
 carry its example along.
 
+Some tools also take `options`, one object holding the arguments that change
+how a call runs. The server adds it as it starts, with a decorator, so it is
+in no tool's own definition: this script reads the keys and the wording from
+the module that adds it, and stops if a decorated tool's page comes out
+without them.
+
 Descriptions come from backend docstrings, which can carry internal
 references a public page must not; the leak guard runs on the generated page
 like any other, and the fix for a hit is the docstring, not this script.
@@ -78,6 +84,7 @@ DEFAULT_BACKEND = pathlib.Path.home() / "popcorn" / "backend"
 TOOLS_DIR = ("services", "mcp", "tools")
 EXAMPLES_DIR = ("services", "mcp", "examples")
 INTERNAL_TOOLS = ("services", "mcp", "internal_tools.py")
+OPTIONS = ("services", "mcp", "options.py")
 
 _ARG = re.compile(r"^(?P<name>\w+):\s*(?P<text>.*)$")
 # The end of a description's first sentence: a stop followed by a capital, or
@@ -252,9 +259,44 @@ def default_text(default: ast.expr, named: dict[str, ast.expr]) -> str | None:
     return None if value is None else ast.unparse(default).strip("'\"")
 
 
+def shared_options(root: pathlib.Path) -> tuple[list[str], ast.JoinedStr]:
+    """The keys `options` can hold, in the server's order, and the f-string
+    its description is written from: `_KEYS` and what `_doc_line` returns, in
+    the module that adds the argument. Stops the sync when either has changed
+    shape, since the pages would otherwise lose the argument unnoticed."""
+    path = root.joinpath(*OPTIONS)
+    module = ast.parse(path.read_text()) if path.exists() else ast.Module([], [])
+    keys = constants(module).get("_KEYS")
+    line = next(
+        (n.value for f in module.body if isinstance(f, ast.FunctionDef) and f.name == "_doc_line"
+         for n in f.body if isinstance(n, ast.Return)),
+        None,
+    )
+    if (
+        not isinstance(keys, ast.Dict)
+        or not all(isinstance(k, ast.Constant) for k in keys.keys)
+        or not isinstance(line, ast.JoinedStr)
+        or [ast.unparse(v.value) for v in line.values if isinstance(v, ast.FormattedValue)] != ["listed"]
+    ):
+        sys.exit("✖  can't read the keys and wording of `options` from the server's options module — "
+                 "shared_options() expects `_KEYS` and `_doc_line` there")
+    return [k.value for k in keys.keys], line
+
+
+def options_arg(args: list[dict], keys: list[str], line: ast.JoinedStr) -> dict:
+    """The `options` argument of a tool taking ``args``: it holds the shared
+    keys the tool has an argument for, as the server's `option_keys` picks them."""
+    named = {a["name"] for a in args}
+    listed = ", ".join(f"`{k}`" for k in keys if k in named)
+    text = "".join(v.value if isinstance(v, ast.Constant) else listed for v in line.values)
+    return {"name": "options", "type": "`dict[str, Any]`", "required": False, "default": None,
+            "text": text.removeprefix("options: ")}
+
+
 def tools(root: pathlib.Path) -> list[dict]:
     """Every tool a person's assistant gets, by name."""
     skip = hidden(root)
+    shared = None
     found = []
     for path in sorted(root.joinpath(*TOOLS_DIR).glob("*.py")):
         source = path.read_text()
@@ -285,9 +327,41 @@ def tools(root: pathlib.Path) -> list[dict]:
                     "default": None if default is None else default_text(default, named),
                     "text": described.get(param.arg, ""),
                 })
+            if any(ast.unparse(d) == "takes_options" for d in node.decorator_list):
+                shared = shared or shared_options(root)
+                args.append(options_arg(args, *shared))
             found.append({"name": node.name, "summary": summary, "module": path.stem,
                           "hints": hints(decorator), "args": args})
     return sorted(found, key=lambda t: t["name"])
+
+
+# A tool the server gives `options`, found in the source text and not through
+# tools(), so that check_options() doesn't share a mistake with what it checks.
+_TAKES_OPTIONS = re.compile(r"^[ \t]*@takes_options\b.*\n(?:[ \t]*@.*\n)*[ \t]*(?:async )?def (\w+)", re.M)
+
+
+def check_options(root: pathlib.Path, wanted: dict[pathlib.Path, str]) -> None:
+    """Stop unless every tool the server gives `options` shows it, in its call
+    and in its arguments table with at least one key."""
+    skip = hidden(root)
+    takes = {
+        name
+        for path in root.joinpath(*TOOLS_DIR).glob("*.py")
+        for name in _TAKES_OPTIONS.findall(path.read_text())
+    } - skip
+    if not takes and root.joinpath(*OPTIONS).exists():
+        sys.exit("✖  the server has an options module but no tool decorated with `@takes_options` — "
+                 "has the decorator been renamed?")
+    missing = []
+    for name in sorted(takes):
+        page = wanted.get(REFERENCE / f"{tool_id(name)}.md", "")
+        if not re.search(rf"^{name}\(.*\boptions=None\)$", page, re.M) or not re.search(
+            r"^\| `options` \|.*: `\w+`", page, re.M
+        ):
+            missing.append(name)
+    if missing:
+        sys.exit(f"✖  {len(missing)} tool page(s) lack the `options` argument the server gives them: "
+                 f"{', '.join(missing)}")
 
 
 def examples(root: pathlib.Path, names: set[str]) -> dict[str, dict]:
@@ -665,6 +739,7 @@ def main() -> int:
         path: platform_version.stamp(text, path.read_text() if path.exists() else "", args.platform)
         for path, text in pages(found, shown).items()
     }
+    check_options(root, wanted)
     stale = [p for p in (REFERENCE / "mcp").rglob("*.md") if p not in wanted and ours(p) and not fences.names(p.read_text())]
     changed = [p for p, text in wanted.items() if not p.exists() or p.read_text() != text]
     if args.check:

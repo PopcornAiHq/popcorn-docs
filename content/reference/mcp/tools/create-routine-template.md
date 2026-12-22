@@ -5,7 +5,7 @@ order: 311
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-13
+updated: 2026-12-22
 summary: >
   Create a new Routine Template, owned by this workspace, from files you
   write, with its first Version.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/copy-routine-template, mcp/tools/create-routine-version, m
 [writes] [dry run]
 
 ```
-create_routine_template(name, changes=None, changelog=None, confirm=False, plan_id=None, diff="full")
+create_routine_template(name, changes=None, changelog=None, confirm=False, plan_id=None, diff="full", options=None)
 ```
 
 Workspace-only: no other workspace sees it, and it never appears in Popcorn's catalog or takes Popcorn's updates. Workspace admins only. To change an existing template instead, use [`copy_routine_template`](https://docs.popcorn.ai/mcp/tools/copy-routine-template.md) and [`create_routine_version`](https://docs.popcorn.ai/mcp/tools/create-routine-version.md).
@@ -45,6 +45,7 @@ Changes: `create_routine_version`'s format over an empty template, so each chang
 | `confirm` | `bool` | true to create it. With a person there, show them the dry run first. Default `False`. |
 | `plan_id` | `str` | The dry run's `plan_id`, with `confirm=true`, in place of changes and changelog. |
 | `diff` | `DiffLevel` | The dry run's diffs: "full" (default), "summary" or "none". |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Make us a new template for tracking vendor certificates, then start a Routine on it.”
 

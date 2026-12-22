@@ -5,7 +5,7 @@ order: 325
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   One of a Routine's runs, by its reference: how it is going or how it ended,
   what started it, and its inputs and outputs.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/list-history, mcp/tools/run-trigger, mcp/tools/take-action
 [read-only]
 
 ```
-get_run(routine, run, output=None, cursor=None, wait_seconds=0)
+get_run(routine, run, output=None, cursor=None, wait_seconds=0, options=None)
 ```
 
 A failed run shows the error it failed with, and every run shows its newest steps.
@@ -32,6 +32,7 @@ A run still going shows the step it's on; call again to follow it, or pass `wait
 | `output` | `str` | One output's name, to read just that output whole. |
 | `cursor` | `str` | `next_cursor` from the previous range of that output. |
 | `wait_seconds` | `int` | Wait up to this many seconds for a run still going to end, then answer; the answer says whether it ended or the wait ran out. At most 20 (more is read as 20); 0, the default, doesn't wait. With output, the wait comes first. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `wait_seconds`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “How did the chase turn on row 88 in #intake go?”
 

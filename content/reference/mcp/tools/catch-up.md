@@ -16,7 +16,7 @@ used_with: [mcp/tools/list-messages, mcp/tools/list-rows, mcp/tools/take-action]
 [writes]
 
 ```
-catch_up(routine=None, since=None, about=None, guide=False, note=None, cursor=None, caught_up=False, record=True, max_chars=None)
+catch_up(routine=None, since=None, about=None, guide=False, note=None, cursor=None, caught_up=False, record=True, max_chars=None, options=None)
 ```
 
 With no routine, it reads the workspace's Agent Chat. One call covers what several [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md) and [`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md) reads would. Calling it records the member's check-in; it posts nothing and changes no loop.
@@ -40,6 +40,7 @@ Works for members of an Agent Chat Routine; another Routine answers that there i
 | `caught_up` | `bool` | true marks the member caught up through the end of this brief once its last page is read (a cursor keeps it). Without it, `catch_up` only reads. Default `False`. |
 | `record` | `bool` | Deprecated and ignored: reading never moves what's new. Default `True`. |
 | `max_chars` | `int` | A page's size, 16,000 to 40,000 characters (the default); its cursor keeps it. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `max_chars`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “I'm back on the billing export. Catch me up on #agents: anything waiting on me?”
 

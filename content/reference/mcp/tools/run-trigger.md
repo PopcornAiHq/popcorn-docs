@@ -5,7 +5,7 @@ order: 356
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Run one of a Routine's schedules now, with the inputs it runs with on
   schedule.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/list-triggers, mcp/tools/get-run, mcp/tools/list-history]
 [writes] [destructive] [dry run]
 
 ```
-run_trigger(routine_id, trigger, confirm=False, plan_id=None)
+run_trigger(routine_id, trigger, confirm=False, plan_id=None, options=None)
 ```
 
 A schedule is one the Routine's template declares, as [`list_triggers`](https://docs.popcorn.ai/mcp/tools/list-triggers.md) lists it; no other name runs. Running it starts the work its template gives it, the same run the schedule starts on time.
@@ -33,6 +33,7 @@ The run does what the schedule's work does, for real. Without `confirm=true` thi
 | `trigger` [required] | `str` | The schedule's name, as `list_triggers` shows it. |
 | `confirm` | `bool` | true starts the run; without it, a dry run that starts nothing. No dry run is required first. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true` and the same request. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Send #intake's morning digest now; don't wait.”
 

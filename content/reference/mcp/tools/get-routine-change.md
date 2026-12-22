@@ -5,7 +5,7 @@ order: 322
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Show where a change to a Routine's Steps stands: still drafting, the
   proposal as Steps before and after, refused, failed or installed.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/change-routine]
 [read-only]
 
 ```
-get_routine_change(routine, change_id, wait_seconds=0, detail=None)
+get_routine_change(routine, change_id, wait_seconds=0, detail=None, options=None)
 ```
 
 A proposal shows the Steps that change, what it would set on each Step (saying which part is a Routine Setting the person could change directly), the author's assumptions and open questions, and the checks it passed. An installed change names the version before it, which [`change_routine`](https://docs.popcorn.ai/mcp/tools/change-routine.md)'s `revert_to` puts back. A revert's `change_id` shows its check and, once it passes, the `run_key` and `plan_id` to confirm it.
@@ -29,6 +29,7 @@ A proposal shows the Steps that change, what it would set on each Step (saying w
 | `change_id` [required] | `str` | The `change_id` `change_routine` returned. |
 | `wait_seconds` | `int` | Wait up to this many seconds for a change that is drafting or installing to move on, then answer. At most 20 (more is read as 20); 0, the default, doesn't wait. |
 | `detail` | `str` | "recipe" adds the recipe's own text diff to a proposal, for people who author templates. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `wait_seconds`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Did the change to #intake's Steps go in?”
 

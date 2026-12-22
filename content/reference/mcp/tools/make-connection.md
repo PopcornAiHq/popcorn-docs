@@ -16,7 +16,7 @@ used_with: [mcp/tools/get-run, mcp/tools/list-connections]
 [writes] [destructive] [dry run]
 
 ```
-make_connection(routine_id, connection, account=None, confirm=False, plan_id=None, only=False)
+make_connection(routine_id, connection, account=None, confirm=False, plan_id=None, only=False, options=None)
 ```
 
 **Accounts.** For an email, calendar, files, documents (Notion, Google Docs) or tasks (Trello) Connection, call it without account first. When you have exactly one account it accepts, still signed in and allowing everything the Connection needs, that call goes on with that account: it answers with the dry run for it (or, with `confirm=true`, connects it). Otherwise it lists your accounts that can serve it, each with whether its sign-in allows everything the Connection needs; then call it with account, an address or ID from that list, for the dry run of what it will connect, what it replaces and what runs after. With `confirm=true` it connects the account, gives the Routine the access it needs, and starts the Routine's own follow-up to a Connection changing if its template has one, all in one call. The answer is each Connection made, and a run reference for that follow-up, which [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md) follows. Only your own accounts can be connected; a teammate connects theirs.
@@ -43,6 +43,7 @@ make_connection(routine_id, connection, account=None, confirm=False, plan_id=Non
 | `confirm` | `bool` | true makes it; without it, a dry run that changes nothing. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true` and the same request. Required to replace an account a Connection already uses, or its webhook. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't, except for a replace. |
 | `only` | `bool` | true to connect the account to this Connection alone, not to the Routine's other unconnected ones it can serve. Default `False`. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Connect the adjusters' calendar account to #intake so it can book inspections.”
 

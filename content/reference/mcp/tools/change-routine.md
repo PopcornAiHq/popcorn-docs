@@ -5,7 +5,7 @@ order: 304
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-24
+updated: 2026-12-22
 summary: >
   Change a Routine's Steps by describing the change in words, previewed before
   anything is installed, or put back an earlier version of its Steps.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/update-routine-setting, mcp/tools/get-routine-change]
 [writes] [destructive] [dry run]
 
 ```
-change_routine(routine_id, request=None, change_id=None, confirm=False, revert_to=None, run_key=None, plan_id=None)
+change_routine(routine_id, request=None, change_id=None, confirm=False, revert_to=None, run_key=None, plan_id=None, options=None)
 ```
 
 Only a Routine whose template keeps its Steps with the Routine can be changed this way; any other is refused with what changes it instead (a Routine Setting, or its own copy of its template). For a change that is only a Routine Setting, [`update_routine_setting`](https://docs.popcorn.ai/mcp/tools/update-routine-setting.md) is quicker.
@@ -38,6 +38,7 @@ Three calls:
 | `revert_to` | `str` | "previous", "template", or a version (sha) to go back to. |
 | `run_key` | `str` | The `run_key` a revert's check gave, with `confirm=true`. |
 | `plan_id` | `str` | The `plan_id` `get_routine_change` or the revert's check gave, with `confirm=true`; it stands in for the `run_key`. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “In #intake, once a claimant signs the retainer, have them book the interview straight away.”
 

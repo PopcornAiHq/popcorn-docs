@@ -5,7 +5,7 @@ order: 312
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-13
+updated: 2026-12-22
 summary: >
   Save changes as the next version of the Routine's own copy of its Routine
   Template.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/list-routine-settings, mcp/tools/copy-routine-template, mc
 [writes] [destructive] [dry run]
 
 ```
-create_routine_version(routine_id, base_version=None, changes=None, changelog=None, confirm=False, plan_id=None, diff="full")
+create_routine_version(routine_id, base_version=None, changes=None, changelog=None, confirm=False, plan_id=None, diff="full", options=None)
 ```
 
 **Reach and dry run.** A new version reaches every Routine on that copy: this Routine installs it now (unless its template updates are locked or another install is running), and every other Routine on the copy updates at its daily check. Workspace admins only. To change how one Routine behaves, check [`list_routine_settings`](https://docs.popcorn.ai/mcp/tools/list-routine-settings.md) first, and make a version only for what settings can't express. Without `confirm=true` it's a dry run that changes nothing: the version it would create, each file's diff, every check it would fail, warnings and the reach, and, when every check passes on a copy, a `plan_id` that lasts 30 minutes. To create it, call again with `routine_id`, `confirm=true` and that `plan_id` alone: the changes needn't be sent again, and every check runs again. A Routine on Popcorn's template can dry-run changes, but needs its own copy ([`copy_routine_template`](https://docs.popcorn.ai/mcp/tools/copy-routine-template.md)) before they can be made.
@@ -53,6 +53,7 @@ Ops apply in order. To rewrite a whole file, delete it and create it again. Bump
 | `confirm` | `bool` | true to create the version. With a person there, show them the dry run first. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true`, in place of `base_version`, changes and changelog. |
 | `diff` | `DiffLevel` | How much of each file's diff the dry run shows: "full" (the default), "summary" (line counts) or "none". A deleted file is always one line. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “On #intake, chase estimates at 8 instead of 9, and publish it.”
 

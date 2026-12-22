@@ -5,7 +5,7 @@ order: 305
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Complete one step of a Routine's setup that asks for a value, as its card on
   the Today tab in Popcorn does.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/open-setup, mcp/tools/make-connection, mcp/tools/add-refer
 [writes] [destructive] [dry run]
 
 ```
-complete_setup_step(routine_id, step, value, confirm=False, run_key=None, plan_id=None)
+complete_setup_step(routine_id, step, value, confirm=False, run_key=None, plan_id=None, options=None)
 ```
 
 **Values.** The value is a setting its work needs (a reply-by date, a waiting period) or a booking page's link. [`open_setup`](https://docs.popcorn.ai/mcp/tools/open-setup.md) lists the steps and what each asks for. Giving a step another value later replaces the first.
@@ -35,6 +35,7 @@ complete_setup_step(routine_id, step, value, confirm=False, run_key=None, plan_i
 | `confirm` | `bool` | true completes it; without it, a dry run that saves nothing. Default `False`. |
 | `run_key` | `str` | The `run_key` the dry run gave, with `confirm=true`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true` and the same step and value. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Set #intake's wait for a reply to 5 days.”
 

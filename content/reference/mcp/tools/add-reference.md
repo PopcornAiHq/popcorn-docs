@@ -5,7 +5,7 @@ order: 302
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Add one of a Routine's References, or replace the one it has, as Replace on
   the Reference's card in Popcorn does.
@@ -16,7 +16,7 @@ used_with: [mcp/tools/create-reference-upload, mcp/tools/change-routine, mcp/too
 [writes] [destructive] [dry run]
 
 ```
-add_reference(routine_id, reference, text=None, upload_id=None, confirm=False, plan_id=None)
+add_reference(routine_id, reference, text=None, upload_id=None, confirm=False, plan_id=None, options=None)
 ```
 
 Pass exactly one of `text`, the Reference's whole text, or `upload_id`, a file uploaded with [`create_reference_upload`](https://docs.popcorn.ai/mcp/tools/create-reference-upload.md). Only the References the Routine's template expects can be added, and only with a file of a kind each takes. A Reference picked from Google Drive is picked in Popcorn instead, and one holding the Routine's Steps is changed with [`change_routine`](https://docs.popcorn.ai/mcp/tools/change-routine.md); [`list_references`](https://docs.popcorn.ai/mcp/tools/list-references.md) marks both.
@@ -33,6 +33,7 @@ Without `confirm=true` this is a dry run that changes nothing: it says whether t
 | `upload_id` | `str` | The `upload_id` `create_reference_upload` gave, once the file is uploaded. |
 | `confirm` | `bool` | true adds it; without it, a dry run that changes nothing. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true` and the same request. Required to replace a document the Reference already has (that dry run gives every caller one). A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none for a first add and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Add a fourth question to #intake's questions: the claim number.”
 

@@ -5,7 +5,7 @@ order: 315
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Delete a Routine message, for everyone.
 concepts: []
@@ -14,7 +14,7 @@ concepts: []
 [writes] [destructive] [idempotent] [dry run]
 
 ```
-delete_message(message_id, confirm=False, plan_id=None)
+delete_message(message_id, confirm=False, plan_id=None, options=None)
 ```
 
 Removes one message, named by its `message_id`; there is no undo. Replies under a deleted message stay. Popcorn has no bulk delete and no way to clear a Routine's chat or history: this tool is for a single message the person has identified.
@@ -30,6 +30,7 @@ Refused: someone else's message when you're no admin, an answer to an agent's qu
 | `message_id` [required] | `str` | The message's ID. |
 | `confirm` | `bool` | true to delete someone else's message. Not needed for your own. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true` and the same `message_id`. An assistant connected from outside Popcorn is given none and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Take down the message Sam posted in #intake with a customer's card number in it.”
 

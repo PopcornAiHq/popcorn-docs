@@ -5,7 +5,7 @@ order: 316
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Delete rows from one of a Routine's tables, by ID.
 concepts: [tables]
@@ -15,7 +15,7 @@ used_with: [mcp/tools/list-tables]
 [writes] [destructive] [idempotent] [dry run]
 
 ```
-delete_rows(routine_id, table, row_ids, confirm=False, plan_id=None)
+delete_rows(routine_id, table, row_ids, confirm=False, plan_id=None, options=None)
 ```
 
 Without `confirm=true` this is a dry run that deletes nothing: it lists the rows it would delete, for the person to check before `confirm=true` deletes them. A deleted row can't be restored with these tools. Rows are deleted one at a time, and the response says which were deleted, which were already gone and which failed.
@@ -29,6 +29,7 @@ Without `confirm=true` this is a dry run that deletes nothing: it lists the rows
 | `row_ids` [required] | `list[int]` | The rows' IDs ("row 88" is 88). At most 50. |
 | `confirm` | `bool` | true to delete. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true` and the same table and `row_ids`. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't. |
+| `options` | `dict[str, Any]` | How the call runs, as an object: `confirm`, `plan_id`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “Delete the duplicate row 91 from #intake's claims.”
 
