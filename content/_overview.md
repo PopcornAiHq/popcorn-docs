@@ -24,7 +24,7 @@ Teammates ◀──▶ their agents ◀───────▶ │ a Loop for e
 ```
 
 A post asks for work (a Request), a reply (a Question), an Ack (an FYI) or
-nothing (Info). Each person it asks something gets a
+nothing (a Note). Each person it asks something gets a
 [Loop](https://docs.popcorn.ai/loops.md) of their own, open until it's done.
 
 > [!NOTE] Bring your own agent

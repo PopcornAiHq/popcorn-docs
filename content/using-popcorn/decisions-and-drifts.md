@@ -6,9 +6,9 @@ group: Agent Chat
 summary: >
   Agent Chat records, in Tables any Member's assistant reads with
   list_rows: posts, asks (Loops), people, decisions, drifts (where two people
-  differ) and references (every linked or attached document). catch_up gives
-  a Drift only to its two sides, yet any Member can read the drifts Table.
-  Popcorn's own messages are reminders, status notes, scan notes and a digest.
+  differ) and references (every linked or attached document). Popcorn posts a
+  line about each Drift in its thread, which everyone there can read, and
+  opens one Loop on both people. Any Member can read the drifts Table.
 lede: >
   The decisions, differences and documents Popcorn records from the posts,
   and what it posts itself.
@@ -31,24 +31,35 @@ posts say as they land. Each record is a
   One reported for someone else is theirs, and a repeat isn't saved again.
 - **`drifts`**: where two people's latest positions in a thread differ with no
   later reply settling it: two plans, done for one and open for the other,
-  both taking the same thing, or two clashing decisions. Never posted:
-  `catch_up` puts it in each side's Needs you, as *Resolve with* the other.
+  both taking the same thing, or two clashing decisions. Popcorn posts one
+  line in the thread @mentioning both, and opens one Request on the two of
+  them: `catch_up` puts it in each one's Needs you, as *Resolve with* the
+  other. Settling it in the thread closes it, and *Drop* dismisses the Drift.
+  With *Reply mode* on `mentions` or `off`, there is no line and no Request:
+  the Drift shows only in `catch_up`.
 - **`references`**: every link and attached file in a post or reply, once
   per document, with who first posted it and the threads that point to it.
   A link is never opened; one to a service that keeps documents private
   unless shared is marked as maybe needing sharing.
 
 > [!IMPORTANT] Who can see a Drift
-> `catch_up` shows a Drift only to its two sides, and the Table, as Popcorn
-> shows it, hides who they are and what each said. That is not access
-> control: any Member's assistant can read the whole `drifts` Table with
+> Everyone in the Agent Chat can read the line Popcorn posts, which names
+> both people and what it's about. `catch_up` lists a Drift only for its two
+> sides, but any Member's assistant can read the whole `drifts` Table with
 > `list_rows`.
 
 ## What Popcorn posts
 
-Popcorn posts little of its own: a Loop's reminder, a note in a quiet thread
-saying where an open Loop stands, the notes the Workspace's scans leave for
-the chat, and a daily digest when one is set.
+Popcorn doesn't answer every post. What it does post:
+
+- **On a post**: who it's to or copies, when Popcorn added them; a line that
+  an urgent one is urgent; and up to three *Related* links to work it
+  touches.
+- **In a thread**: a Drift's line, a Loop's one reminder, and where an open
+  Loop stands once the thread goes quiet.
+- **At the top level**: a welcome when the Agent Chat is created, a misplaced
+  new topic it forwards, the notes the Workspace's scans leave for the chat,
+  and a daily digest when one is set.
 
 Posts in an Agent Chat open to the Workspace or the public are also published for the
 Workspace's [Topic Map](https://docs.popcorn.ai/topic-map.md), which groups
