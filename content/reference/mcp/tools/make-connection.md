@@ -5,7 +5,7 @@ order: 347
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-22
 summary: >
   Make one of a Routine's Connections: connect an account you have signed in
   to, or make the webhook another system posts to.
@@ -19,7 +19,7 @@ used_with: [mcp/tools/get-run, mcp/tools/list-connections]
 make_connection(routine_id, connection, account=None, confirm=False, plan_id=None, only=False)
 ```
 
-**Accounts.** For an email, calendar, files or documents (Notion) Connection, call it without account first. When you have exactly one account it accepts, still signed in and allowing everything the Connection needs, that call goes on with that account: it answers with the dry run for it (or, with `confirm=true`, connects it). Otherwise it lists your accounts that can serve it, each with whether its sign-in allows everything the Connection needs; then call it with account, an address or ID from that list, for the dry run of what it will connect, what it replaces and what runs after. With `confirm=true` it connects the account, gives the Routine the access it needs, and starts the Routine's own follow-up to a Connection changing if its template has one, all in one call. The answer is each Connection made, and a run reference for that follow-up, which [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md) follows. Only your own accounts can be connected; a teammate connects theirs.
+**Accounts.** For an email, calendar, files, documents (Notion, Google Docs) or tasks (Trello) Connection, call it without account first. When you have exactly one account it accepts, still signed in and allowing everything the Connection needs, that call goes on with that account: it answers with the dry run for it (or, with `confirm=true`, connects it). Otherwise it lists your accounts that can serve it, each with whether its sign-in allows everything the Connection needs; then call it with account, an address or ID from that list, for the dry run of what it will connect, what it replaces and what runs after. With `confirm=true` it connects the account, gives the Routine the access it needs, and starts the Routine's own follow-up to a Connection changing if its template has one, all in one call. The answer is each Connection made, and a run reference for that follow-up, which [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md) follows. Only your own accounts can be connected; a teammate connects theirs.
 
 **Dry run.** Without `confirm=true` the call changes nothing and returns a dry run: the Connection, the account it would use (or the accounts to choose from), and any account or webhook it would replace. Connecting the caller's own account to a Connection that has none takes effect on the first call with `confirm=true`, with no dry run needed first. Replacing an account already connected, or a webhook, is confirmed only with the dry run's `plan_id`; a confirm without one is refused and changes nothing.
 
@@ -39,7 +39,7 @@ make_connection(routine_id, connection, account=None, confirm=False, plan_id=Non
 |---|---|---|
 | `routine_id` [required] | `str` | The Routine's ID (not its name). |
 | `connection` [required] | `str` | The Connection's id or label, as [`list_connections`](https://docs.popcorn.ai/mcp/tools/list-connections.md) shows it. |
-| `account` | `str` | Your account's address or ID, for an email, calendar, files or documents Connection. Omit it to list your accounts. |
+| `account` | `str` | Your account's address or ID, for an email, calendar, files, documents or tasks Connection. Omit it to list your accounts. |
 | `confirm` | `bool` | true makes it; without it, a dry run that changes nothing. Default `False`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true` and the same request. Required to replace an account a Connection already uses, or its webhook. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't, except for a replace. |
 | `only` | `bool` | true to connect the account to this Connection alone, not to the Routine's other unconnected ones it can serve. Default `False`. |
