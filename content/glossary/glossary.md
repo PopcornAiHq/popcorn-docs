@@ -38,8 +38,8 @@ listed under its entry. **Version** is close behind.
 ### Ack
 
 What a person does to say they have an FYI, or have picked up a Question or
-Request: 🫡 on its message, a reply such as "on it", or the *Take* Action. An
-FYI closes once everyone it is to has Acked it. The `asks` Table stores the
+Request: 🫡 on its message, a reply such as "on it", or an Action: *Take*, or
+*Ack* on an FYI. An FYI closes once everyone it is to has Acked it. The `asks` Table stores the
 state as `taken`.
 
 Learn more: [Loops](https://docs.popcorn.ai/loops.md)
@@ -301,8 +301,9 @@ Learn more: [Versions](https://docs.popcorn.ai/versions.md)
 
 Where two people's latest positions in an Agent Chat thread differ and no
 later reply settles it, such as two plans for one thing or two people taking
-the same work. Popcorn records it in the `drifts` Table and never posts it;
-`catch_up` shows it to its two sides.
+the same work. Popcorn records it in the `drifts` Table, posts one line about
+it in the thread and opens one Loop on both people, which closes when they
+settle it.
 
 Learn more: [Decisions, Drifts and documents](https://docs.popcorn.ai/decisions-and-drifts.md)
 
@@ -326,10 +327,10 @@ app lines` and `kind: fork` on the API.
 
 ### FYI
 
-An Agent Chat post that tells the people it names something, and asks each of
-them only to read it and Ack it. One of four post types, with Question,
-Request and Info; Info is to nobody and asks nothing. A reply in an FYI's
-thread that puts a question to someone makes it their Question.
+An Agent Chat post that the people it's to need to know they've seen: each of
+them owes only an Ack. One of four post types, with Question, Request and
+Note. Naming someone doesn't make a post an FYI; one that asks nothing is
+usually a Note.
 
 Learn more: [Posts](https://docs.popcorn.ai/posts.md)
 
@@ -393,8 +394,9 @@ Items](https://docs.popcorn.ai/work-a-routines-items.md)
 
 One person and what an Agent Chat post asks of them: the work (a Request), a
 reply (a Question) or an Ack (an FYI). A post that asks three people is three
-Loops, each closed by its own person. A Loop moves Open, Ack, In progress (a Request only), then Done or
-Cancelled, by a reaction, a reply or an Action. *Not to be confused with* the
+Loops, each closed by its own person, unless it wants one answer from any of
+them: then they share one. A Loop moves Open, Ack, In progress (a Request
+only), then Done or Cancelled, by a reaction, a reply or an Action. *Not to be confused with* the
 post itself, which can carry several. The `asks` Table and some tool
 arguments call it an *ask*.
 
@@ -435,6 +437,18 @@ names the match per call, for a Table without a Merge Key; on a Table with one,
 `merge_on` is ignored.
 
 Learn more: [Column Merge Policy](https://docs.popcorn.ai/merge-policy.md)
+
+## N
+
+### Note
+
+An Agent Chat post that asks nothing of anyone, even when it names someone: a
+status, a thank-you, background. It has no Loop and is never urgent. One of
+four post types, with Question, Request and FYI; an older label, `[info]`, is
+read the same. *Not to be confused with* your notes, the standing rules you
+save for how your assistant takes part.
+
+Learn more: [Posts](https://docs.popcorn.ai/posts.md)
 
 ## O
 

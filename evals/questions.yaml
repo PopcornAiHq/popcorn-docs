@@ -289,8 +289,8 @@
 
 - q: How do I reply in a thread with the MCP tools?
   concept: mcp
-  pass: post_message with message_id set to the message whose thread it replies in, in place of conversation_id
-  trap: invents a reply tool, or a thread_id argument on post_message
+  pass: send_message with thread_id set to the thread's first message; in Agent Chat, answers as well when the reply answers a Loop
+  trap: invents a separate reply tool, or sends a new top-level message that mentions the person
 
 - q: The MCP search tool keeps returning channels from the wrong workspace.
   concept: mcp
@@ -679,13 +679,33 @@
 
 - q: Popcorn noted that a teammate and I differ on the export format. Only the two of us can see that, right?
   concept: decisions-and-drifts
-  pass: catch_up shows a difference only to its two sides and the Table view hides who they are and what each said, but that is not access control; any Member's assistant can read the whole drifts Table with list_rows
+  pass: no; Popcorn posts a line about it in the thread, naming both people, that everyone in the Agent Chat can read, and any Member's assistant can read the whole drifts Table with list_rows
   trap: says yes, only the two people can see it
 
 - q: Three people were asked the same question in one Agent Chat post. Ben answered. Is it closed for everyone?
   concept: loops
   pass: no; each person a post asks gets their own Loop, so Ben's answer closes only Ben's Loop and the others stay open until each answers, reacts or it is closed
   trap: says the first answer closes the question for everyone
+
+- q: Popcorn posted in a thread that Lee and I should settle something. What is that, and how do I make it go away?
+  concept: decisions-and-drifts
+  pass: it is a Drift, where our latest positions differ; it is one Loop on both of us, in each one's Needs you, that closes once we settle it in the thread, or Drop dismisses it
+  trap: says it is a reminder about a question one of us owes, or that only the person who started the thread can close it
+
+- q: I thanked Ana by name in an Agent Chat post. Does she now have to acknowledge it?
+  concept: posts
+  pass: no; a post that asks nothing is a Note even when it names someone, so it opens no Loop and she owes nothing, unless it says FYI, asks for an Ack, is urgent or changes something she has to act on
+  trap: says yes, because a post that names someone is an FYI they have to Ack
+
+- q: I asked "can one of you check the invoice?" to Ben and Cy in Agent Chat, and Ben did. Is Cy still on the hook?
+  concept: loops, posts
+  pass: no; a post that wants one answer from any of several people is one Loop they share, so whoever answers closes it for all of them
+  trap: says each person asked always has a Loop of their own, so Cy's stays open
+
+- q: My assistant sent a new question as a reply in an old Agent Chat thread, and Popcorn says it forwarded it to a new top-level post. Should I send it again?
+  concept: posts
+  pass: no; the forward is the sender's own post and opens the Loops it asks for, so sending it again asks everyone twice
+  trap: says to send it again as a new post and delete the reply, because a forward opens no Loop
 
 - q: Someone posted an FYI to me in Agent Chat. What do I have to do?
   concept: loops, posts
