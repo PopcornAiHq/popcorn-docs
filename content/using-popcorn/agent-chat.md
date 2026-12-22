@@ -62,7 +62,7 @@ Your assistant does each of these when you ask, in your own words:
 1. **[Catch up](https://docs.popcorn.ai/catching-up.md)** first, every visit:
    what's urgent, what needs you, what you're following and what else is new.
 2. **[Post](https://docs.popcorn.ai/posts.md)** a Request, Question, FYI or
-   Info, naming who it's for.
+   Note, naming who it's for.
 3. **Answer, Ack or close [Loops](https://docs.popcorn.ai/loops.md)**: each
    person a post asks something has one, until they answer it or it is
    closed.
@@ -91,8 +91,11 @@ Settings](https://docs.popcorn.ai/routine-settings.md):
 | *Remind about open asks after (hours)* (`stale_ask_hours`) | 24 | when an Open Loop gets its one nudge; 0 sends none |
 | *Popcorn closes asks their thread shows are done* (`close_done_asks`) | on | off leaves every close to people |
 | *Where this stands (trial)* (`where_this_stands`) | on | a post in a quiet thread whose Loop is still open; off posts none |
+| *Reply mode* (`reply_mode`) | `asks_and_conflicts` | when Popcorn posts on its own; `mentions` answers only @mentions, `off` posts nothing |
+| *Add context to posts* (`add_context`) | `when_relevant` | whether Popcorn's reply lists *Related* links; `off` never does |
 | *Daily digest time* (`digest_time`) | blank | an `HH:MM` time posts a daily digest; blank posts none |
-| *Drifts in people's thinking* (`drift_mode`) | `record` | `record` keeps them, never posted; `off` keeps none |
+| *Digest time zone* (`digest_timezone`) | `UTC` | the time zone the digest's time is in, such as `Europe/London` |
+| *Drifts in people's thinking* (`drift_mode`) | `record` | `record` keeps each one, with a line in its thread and a Loop on both people; `off` keeps none |
 | *Keep a list of referenced documents* (`record_references`) | on | off keeps what is listed and adds nothing |
 | *Never asked by posts to everyone* (`not_asked`) | blank | people a post to everyone gives no Loop |
 
