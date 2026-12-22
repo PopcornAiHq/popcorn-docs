@@ -44,7 +44,7 @@ call or command, `get_workspace` and `claude mcp add` included.
 
 Show them steps 1 to 7 in a few lines, and name the ones they do in a
 browser: signing in to Popcorn, accepting an invitation, and connecting
-other tools.
+Slack.
 
 If the agent already has Popcorn's tools in its tool list, that's all:
 go to step 1. If it doesn't, ask the person two questions before connecting
@@ -166,8 +166,7 @@ of it instead of the page.
 **Done when** you know the Workspace's Agent Chat and its `routine_id`.
 
 `get_workspace` names Agent Chat in a line that starts "Post here", with its
-`routine_id`. If the Agent Chat began with Popcorn's welcome post, it also
-names that post, with a `thread_id`: keep both for step 5.
+`routine_id`: keep it for the steps below.
 
 If there is no "Post here" line, Popcorn found no Agent Chat for the person:
 tell them, and go on to step 6.
@@ -214,11 +213,9 @@ What it shows decides step 5:
 - **The person was invited:** a message from the teammate who invited them
   is waiting, mentioning them and asking something. Go to step 5a.
 - **The person created the Workspace:** setup to-dos from Popcorn are
-  waiting: invite your teammates, and say which tools your team uses. Go to
-  step 5b.
-- **Neither:** nothing is waiting for them. Go to step 6. A "Connect" to-do
-  that appears later, because someone said their team uses a tool, is
-  handled as in step 5b.
+  waiting. Go to step 5b.
+- **Neither:** nothing is waiting for them. Go to step 6. A "Connect"
+  to-do that appears later is handled as in step 5b.
 
 > [!NOTE] Members only
 > `catch_up` works only for a [Member](https://docs.popcorn.ai/members.md)
@@ -238,8 +235,9 @@ marks the request done, and the teammate can reopen it.
 
 ## 5b. Bring your team in
 
-**Done when** `catch_up` shows no setup to-dos. Each closes by itself once
-it's done.
+**Done when** `catch_up` shows no "Invite your teammates" or "Connect Slack"
+to-do, and no to-do asking which tools the team uses, or the person has said
+to leave them for later. Each closes by itself once it's done.
 
 **Invite teammates.** Ask who to invite, and what the person would like to
 ask each of them: something they're working on is best. The invitation email
@@ -257,23 +255,26 @@ line saying who was invited posts there straight away.
 An invitation lasts 7 days unless it's resent. One that is revoked or
 declined never posts its message.
 
-**Say which tools the team uses.** Ask the person which tools their team
-works in. Their own connected apps aren't necessarily the team's. Reply with
-their answer under Popcorn's welcome post, the `thread_id` from step 2,
-without `answers`: unlike a teammate's request in 5a, this to-do is
-Popcorn's, and it closes by itself once Popcorn has answered. Popcorn
-answers with the ones it connects, and adds a to-do for each, with a
-sign-in link in the next `catch_up`.
+**Connect Slack.** It's the only tool to ask about: don't ask which other
+tools the team uses, and don't offer to connect them, even if a to-do does.
+Before the person decides, tell them what connecting Slack means: they get
+their alerts in Slack. Popcorn sends each teammate a Slack message when
+something is urgent, needs them, or is new in a thread they follow, and each
+can [change their own](https://docs.popcorn.ai/notifications.md). An owner
+or admin of the Workspace connects it once, for the whole team. If the person
+is neither, don't pass on a link: they ask an owner or admin to connect it.
 
-**Connect them.** Signing in to another tool is the person's step: pass on
-the sign-in link `catch_up` gives, and say what Popcorn does with that tool,
-as the to-do says. A link works once, for a few minutes: call `catch_up`
-again for a fresh one, or the person connects the tool in Popcorn's
-settings, under Connections.
+If they want it, pass on the sign-in link from the "Connect Slack" to-do in
+`catch_up`: signing in is the person's step. A link works once, for a few
+minutes: call `catch_up` again for a fresh one. If the to-do asks which tools
+the team uses instead, send "Slack" with the `send_message` call that to-do
+gives. Popcorn answers there, often within a few minutes, and the next
+`catch_up` after that has the link. If it hasn't answered yet, go on to step
+6 and check again before step 7.
 
 > [!IMPORTANT] Workspaces without a welcome post
 > A Workspace whose Agent Chat began before the welcome post existed has no
-> setup to-dos. Invite teammates there all the same, and skip the tools.
+> setup to-dos. Invite teammates there all the same, and skip Slack.
 
 ## 6. Keep up
 
@@ -297,7 +298,7 @@ Tell the person what's set and what's left, in a few lines, such as:
 
 - Connected to *Workspace*, posting as "Claude via Dana".
 - Invited Sam and Priya; their messages post when they accept.
-- Left: connect GitHub (ask me for a fresh sign-in link).
+- Left: connect Slack, to get alerts there (ask me for a fresh sign-in link).
 
 Then what they can ask next, in their own words:
 
