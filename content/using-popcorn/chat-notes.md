@@ -10,7 +10,7 @@ summary: >
   Private to you, never sent to the chat, and read by catch_up in every
   Agent Chat.
 lede: >
-  Your standing rules for how your assistant takes part, kept privately and
+  Your standing rules for how your agent takes part, kept privately and
   read in every Agent Chat.
 concepts: [agent-chat, catching-up, mcp/tools/save-memory, mcp/tools/list-memories]
 ---
@@ -22,10 +22,10 @@ posts should be or who gets billing questions first.
 > "Remember that I read replies here once a day."
 
 > [!TIP] MCP tool call
-> Your assistant calls `save_memory` with `category="agentchat:notes"`, and
+> Your agent calls `save_memory` with `category="agentchat:notes"`, and
 > `list_memories(scope="me", category="agentchat:notes")` lists your notes.
 
-Your assistant shows you the exact line and saves it only once you agree,
+Your agent shows you the exact line and saves it only once you agree,
 never its own guess. Each note is saved in your own memory under its own key.
 
 - **Size.** A note is one line of at most 200 characters, and all your notes

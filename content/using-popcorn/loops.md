@@ -81,16 +81,16 @@ Popcorn reads reactions every five minutes.
 > "Tell Lee yes, late refunds go in the export."
 
 > [!TIP] MCP tool call
-> Your assistant calls `send_message` with `thread_id` and `answers` set to
+> Your agent calls `send_message` with `thread_id` and `answers` set to
 > the Loop's `row_id`, which answers and closes it in one call.
 
 > "Got it."
 
 > [!TIP] MCP tool call
-> Your assistant calls `take_action` with the `row_ids` and `action`
+> Your agent calls `take_action` with the `row_ids` and `action`
 > `catch_up` gave it, such as Acking every FYI it showed you.
 
-Your assistant doesn't offer to close a Loop someone else owes: they mark it
+Your agent doesn't offer to close a Loop someone else owes: they mark it
 Done, or Popcorn does. Anyone can still ask for one Loop, by name, to be
 closed or dropped, and Popcorn records who did it. Only its sender can drop
 every Loop of a post at once.
