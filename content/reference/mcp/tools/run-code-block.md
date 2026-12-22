@@ -17,7 +17,7 @@ used_with: [mcp/tools/list-routine-files, mcp/tools/create-routine-version, mcp/
 [writes]
 
 ```
-run_code_block(routine_id, block=None, inputs=None, changes=None, base_version=None, tests=False, timeout_seconds="DEFAULT_TIMEOUT_SECONDS", run=None)
+run_code_block(routine_id, block=None, inputs=None, changes=None, base_version=None, tests=False, timeout_seconds=30, run=None)
 ```
 
 What runs: the block at code/<block>/ (main.py or index.js) of the version edits are based on, the one [`list_routine_files`](https://docs.popcorn.ai/mcp/tools/list-routine-files.md) lists, with your changes applied for this run only. It runs on the same runner, in the same sandbox, as a Flow step that calls it with code.execute, so its output is what that step's output would be. With `tests=true` it runs the block's tests/ under pytest instead (Python blocks only), and inputs is their `step_inputs` fixture.
@@ -38,7 +38,7 @@ A run waits up to 20 seconds. One still going answers with a run id: call again 
 | `changes` | `list[dict[str, Any]]` | Unpublished changes to the block's files, in `create_routine_version`'s format: each to a path under code/<block>/, with the sha256 it was read at for a file that exists. ops, create, delete and rename only. |
 | `base_version` | `int \| str` | The version to read the block from, as `list_routine_files`' header shows it. Omit for the version edits are based on. |
 | `tests` | `bool` | true to run the block's tests/ instead of run(). Default `False`. |
-| `timeout_seconds` | `int` | Seconds the runner gives run() (and, separately, installing requirements.txt), at most 120. Default `DEFAULT_TIMEOUT_SECONDS`. |
+| `timeout_seconds` | `int` | Seconds the runner gives run() (and, separately, installing requirements.txt), at most 120. Default `30`. |
 | `run` | `str` | A run id an earlier call answered with, to wait for that run. Goes alone with `routine_id`. |
 
 **Example** — “Before I publish, check that #supplier-survey's questionnaire block reads "14 November" as a reply-by date.”
