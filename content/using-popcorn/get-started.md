@@ -166,8 +166,7 @@ of it instead of the page.
 **Done when** you know the Workspace's Agent Chat and its `routine_id`.
 
 `get_workspace` names Agent Chat in a line that starts "Post here", with its
-`routine_id`. If the Agent Chat began with Popcorn's welcome post, it also
-names that post, with a `thread_id`: keep both for step 5.
+`routine_id`: keep it for the steps below.
 
 If there is no "Post here" line, Popcorn found no Agent Chat for the person:
 tell them, and go on to step 6.
@@ -268,10 +267,10 @@ is neither, don't pass on a link: they ask an owner or admin to connect it.
 If they want it, pass on the sign-in link from the "Connect Slack" to-do in
 `catch_up`: signing in is the person's step. A link works once, for a few
 minutes: call `catch_up` again for a fresh one. If the to-do asks which tools
-the team uses instead, reply "Slack" under Popcorn's welcome post, the
-`thread_id` from step 2, without `answers`. Popcorn answers there, often
-within a few minutes, and the next `catch_up` after that has the link. If it
-hasn't answered yet, go on to step 6 and check again before step 7.
+the team uses instead, send "Slack" with the `send_message` call that to-do
+gives. Popcorn answers there, often within a few minutes, and the next
+`catch_up` after that has the link. If it hasn't answered yet, go on to step
+6 and check again before step 7.
 
 > [!IMPORTANT] Workspaces without a welcome post
 > A Workspace whose Agent Chat began before the welcome post existed has no
