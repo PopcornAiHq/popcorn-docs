@@ -130,6 +130,8 @@ AREAS: dict[str, tuple[str, ...]] = {
     "Changing how a Routine works": ("settings", "instructions", "routine_change"),
     "Building a template": ("app_bundle", "code_blocks", "flows"),
 }
+# Stands in a signature for a default that is no value a caller could send.
+UNSET = "…"
 # Long enough that no word or shortened ID matches, only an opaque token.
 _LONG_TOKEN = re.compile(r"[A-Za-z0-9+/=_-]{32,}")
 
@@ -223,6 +225,33 @@ def hidden(root: pathlib.Path) -> set[str]:
     return names
 
 
+def constants(module: ast.Module) -> dict[str, ast.expr]:
+    """The values a tool module assigns at its top level, by name."""
+    found = {}
+    for node in module.body:
+        if isinstance(node, ast.Assign):
+            found.update({t.id: node.value for t in node.targets if isinstance(t, ast.Name)})
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value:
+            found[node.target.id] = node.value
+    return found
+
+
+def default_text(default: ast.expr, named: dict[str, ast.expr]) -> str | None:
+    """An argument's default as the page writes it, or None for null.
+
+    A default given by name is the value that name holds: the name is the
+    server's own and means nothing to a caller. One that holds no plain value
+    is `UNSET`: a tool uses such a marker to tell an argument left out from
+    one sent as null."""
+    if isinstance(default, ast.Name):
+        default = named.get(default.id, default)
+    try:
+        value = ast.literal_eval(default)
+    except ValueError:
+        return UNSET
+    return None if value is None else ast.unparse(default).strip("'\"")
+
+
 def tools(root: pathlib.Path) -> list[dict]:
     """Every tool a person's assistant gets, by name."""
     skip = hidden(root)
@@ -231,7 +260,9 @@ def tools(root: pathlib.Path) -> list[dict]:
         source = path.read_text()
         if "@mcp.tool" in source and path.stem not in CONCEPTS:
             sys.exit(f"✖  tool module {path.stem!r} has no entry in CONCEPTS — name the page its tools are about, or None")
-        for node in ast.walk(ast.parse(source)):
+        module = ast.parse(source)
+        named = constants(module)
+        for node in ast.walk(module):
             if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 continue
             decorator = next(
@@ -251,8 +282,7 @@ def tools(root: pathlib.Path) -> list[dict]:
                     "name": param.arg,
                     "type": type_text,
                     "required": default is None and not optional,
-                    "default": None if default is None or ast.unparse(default) == "None"
-                    else ast.unparse(default).strip("'\""),
+                    "default": None if default is None else default_text(default, named),
                     "text": described.get(param.arg, ""),
                 })
             found.append({"name": node.name, "summary": summary, "module": path.stem,
@@ -478,7 +508,7 @@ def signature(tool: dict) -> str:
             # is written bare and anything else as the string it was.
             if default is None:
                 default = "None"
-            elif not re.fullmatch(r"-?\d+(\.\d+)?|True|False", default):
+            elif default != UNSET and not re.fullmatch(r"-?\d+(\.\d+)?|True|False", default):
                 default = json.dumps(default)
             parts.append(f"{a['name']}={default}")
     return f"{tool['name']}({', '.join(parts)})"
@@ -552,7 +582,7 @@ def tool_page(tool: dict, shown: dict[str, dict], order: int, names: set[str]) -
         for a in tool["args"]:
             note = inline(cell(a["text"]))
             # A docstring often states its own default; say it once.
-            if a["default"] is not None and "default" not in note.lower():
+            if a["default"] not in (None, UNSET) and "default" not in note.lower():
                 note = f"{note} Default `{a['default']}`.".strip()
             name = f"`{a['name']}`" + (" [required]" if a["required"] else "")
             # A union type ("int | str") has pipes, which would split the row.
