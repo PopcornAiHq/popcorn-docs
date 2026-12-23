@@ -5,7 +5,7 @@ order: 353
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-11-17
+updated: 2026-12-23
 summary: >
   Read one of a Routine's References: its text, or a download link for a file
   that isn't text, such as a PDF.
@@ -36,7 +36,7 @@ A long text is cut, and the download link gives the whole file. A link works for
 Routine: #intake (c7d2…5b)
 Reference: Questions and first email (questions)
 Used for: The questions, validation instructions and email wording for intake.
-Added 2026-10-02 12:05 by Dana Reyes · file Intake questions.txt · text
+Added 2026-10-02 12:05 by <teammate> · file Intake questions.txt · text
 Text:
 Subject: Your claim with Acme
 

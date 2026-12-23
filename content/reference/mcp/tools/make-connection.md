@@ -5,7 +5,7 @@ order: 347
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-23
 summary: >
   Make one of a Routine's Connections: connect an account you have signed in
   to, or make the webhook another system posts to.
@@ -56,7 +56,7 @@ Routine: #intake (c7d2…5b)
 It needs an account that allows seeing and changing calendar events.
 Your accounts that can serve it:
 - adjusters@acme.example (google), id 9a3e…71: allows everything it needs
-- dana.smith@gmail.com (google), id 1c7d…94: its sign-in doesn't allow seeing and changing calendar events; a person reconnects it in Popcorn to add that
+- <their address> (google), id 1c7d…94: its sign-in doesn't allow seeing and changing calendar events; a person reconnects it in Popcorn to add that
 To connect one, call make_connection again with account set to its address or id, for a dry run.
 To connect an account not listed, a person signs in to it in Popcorn, in the browser: open #intake (https://app.popcorn.ai/ws/acme/conversation/c7d2…5b), then its settings, then Automations, then Connect on the Adjuster calendar card. That can't be done from here. Only your own accounts are listed; a teammate connects theirs.
 
@@ -80,6 +80,6 @@ Connected adjusters@acme.example (google) as Adjuster calendar.
 - Bound: gcal
 - Started the Routine's own follow-up to a Connection changing. Run: run_WzEs…; get_run with it shows how it went.
 - Adjuster calendar (calendar): connected
-  Uses: adjusters@acme.example (google), connected by Dana Smith
+  Uses: adjusters@acme.example (google), connected by <first and last name>
   Without it: the automations that use it can't run; the rest of the Routine keeps working.
 ```

@@ -5,7 +5,7 @@ order: 335
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-23
 summary: >
   List the memories kept for a Routine, the workspace or you, most recently
   changed first: what people told an agent and what templates keep.
@@ -44,7 +44,7 @@ Categories (4):
 - decisions  1 memory, last changed 2026-11-02 09:00
 - preferences  1 memory, last changed 2026-11-04 09:00
 4 of 4 memories, newest first:
-- autochat:channel/picture  2026-11-05 03:00: #intake is where Acme's claims team takes in new water-damage claims. Dana answers most of them; adjusters step in for anything over $2,000.
+- autochat:channel/picture  2026-11-05 03:00: #intake is where Acme's claims team takes in new water-damage claims. <teammate> answers most of them; adjusters step in for anything over $2,000.
 - autochat:day/2026-11-04  2026-11-05 02:00: Six new claims; two waiting on photos.
 - preferences/00000003  2026-11-04 09:00: Mrs. Ortiz prefers a call after 5pm.
 - decisions/00000004  2026-11-02 09:00: Water damage under $2,000 skips the adjuster call.

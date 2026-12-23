@@ -5,7 +5,7 @@ order: 360
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-19
+updated: 2026-12-23
 summary: >
   Posts a message in a Routine, visible to its members.
 concepts: []
@@ -62,5 +62,5 @@ Replies arrive asynchronously: the Routine's agent typically answers within seco
 
 Routine: #intake (c7d2…5b) · thread: 7e1a…47
 1 of 1 replies, newest first:
-[2026-09-29 14:03:00] (id: 9a3c…19) Intake agent: Two things are open on claim 4471: the repair estimate from Northside Auto, requested on Sept 24, and Dana's sign-off on the rental extension. Everything else is closed.
+[2026-09-29 14:03:00] (id: 9a3c…19) Intake agent: Two things are open on claim 4471: the repair estimate from Northside Auto, requested on Sept 24, and <teammate>'s sign-off on the rental extension. Everything else is closed.
 ```

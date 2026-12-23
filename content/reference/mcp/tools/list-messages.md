@@ -5,7 +5,7 @@ order: 336
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-23
 summary: >
   A Routine's top-level messages, newest first, or one thread's replies, for
   reading history.
@@ -46,7 +46,7 @@ To read the Routine's agent's answer to a top-level message you sent, use the `l
 Routine: #intake (c7d2…5b)
 3 of 3 messages, newest first:
 [2026-09-29 16:40:00] (id: 9400…a5) Intake agent: New claim 4480 from the web form: water damage, Riverside Ave. Assigned to Jordan.
-[2026-09-29 14:01:00] (id: 7e1a…47) Dana Smith: What's still open on claim 4471?
+[2026-09-29 14:01:00] (id: 7e1a…47) <teammate>: What's still open on claim 4471?
   ↳ 1 reply, last 2026-09-29 14:03:12 (thread_id: 7e1a…47)
 [2026-09-29 09:00:00] (id: e769…47) Intake agent: Morning summary: 3 new claims overnight, 2 waiting on a repair estimate.
 

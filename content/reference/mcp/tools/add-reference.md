@@ -5,7 +5,7 @@ order: 302
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-23
 summary: >
   Add one of a Routine's References, or replace the one it has, as Replace on
   the Reference's card in Popcorn does.
@@ -45,7 +45,7 @@ Routine: #intake (c7d2…5b)
 
 Add: Questions and first email (reference "questions") on #intake.
 - From the text given: 236 characters, added as a plain text file (questions.txt).
-- Replaces the one in now. Added 2026-10-02 12:05 by Dana Reyes · file Intake questions.txt · text
+- Replaces the one in now. Added 2026-10-02 12:05 by <teammate> · file Intake questions.txt · text
 - Used for: The questions, validation instructions and email wording for intake.
 - Required: the template counts on it, and what it is used for starts working once it's in.
 - Popcorn reads the file in the background, and the Routine works from it from then on.

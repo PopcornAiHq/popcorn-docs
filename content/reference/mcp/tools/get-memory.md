@@ -5,7 +5,7 @@ order: 320
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-23
 summary: >
   One memory in full: its text, its category and name, when it was saved and
   last changed, and its metadata.
@@ -42,5 +42,5 @@ Created: 2026-11-05 03:00
 Last changed: 2026-11-05 03:00
 Metadata: {"date": "2026-11-05", "key": "picture"}
 Text, 140 characters:
-#intake is where Acme's claims team takes in new water-damage claims. Dana answers most of them; adjusters step in for anything over $2,000.
+#intake is where Acme's claims team takes in new water-damage claims. <teammate> answers most of them; adjusters step in for anything over $2,000.
 ```
