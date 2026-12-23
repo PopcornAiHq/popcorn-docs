@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-12-20
+updated: 2026-12-23
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -413,12 +413,12 @@ same token the channel-config endpoints hand out.
 Show the flow's bot typing in the threads it is about to post in
 (`start`), or end what this run started (`stop`).
 
-Start right after the step that makes a post certain, never before:
-the dots must not appear and vanish with nothing posted. A post in the
-thread (`foundation.channel.post` / `post_file`) ends that thread's
-dots as it lands; a `stop` step after the posts, and the same `stop`
-as the flow's `on_failure`, end the rest. Dots end on their own 45 s
-after the start. Never fails the step; only threads, never a
+Start once the flow has decided to post, never while it may still
+choose silence: dots that end with nothing posted must stay rare. A
+post in the thread (`foundation.channel.post` / `post_file`) ends that
+thread's dots as it lands; a `stop` step after the posts, and the same
+`stop` as the flow's `on_failure`, end the rest. Dots end on their own
+45 s after the start. Never fails the step; only threads, never a
 top-level post.
 
 ```yaml
