@@ -5,7 +5,7 @@ order: 334
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-23
 summary: >
   What happened to one item: each change with who or what made it and why, the
   runs that changed it and how they ended, and its email turns.
@@ -47,7 +47,7 @@ Item: row 88
 - 2026-10-18 10:20 · Popcorn (signing webhook): Retainer signed (entry_id 9)
   Status: Retainer sent → Signed
   1 other field changed: Why: Retainer sent; waiting for the signature. → —
-- 2026-10-17 16:10 · Dana Smith: Matter updated (entry_id 7)
+- 2026-10-17 16:10 · <teammate>: Matter updated (entry_id 7)
   1 field changed: Matter: Car accident → Car accident, rear-ended
 - 2026-10-17 15:00 · Popcorn, for a person (cta apply): Send retainer (entry_id 6)
   Status: Needs review → Retainer sent

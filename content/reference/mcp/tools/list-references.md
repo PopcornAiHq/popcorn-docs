@@ -5,7 +5,7 @@ order: 337
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-23
 summary: >
   List the documents a Routine works from (its References): what each is for,
   when it was added and by whom, and which are still waiting.
@@ -36,7 +36,7 @@ Routine: #intake (c7d2…5b)
 3 References: 2 added, 1 still waiting.
 - Questions and first email  reference "questions"  [required]
   Used for: The questions, validation instructions and email wording for intake.
-  Added 2026-10-02 12:05 by Dana Reyes · file Intake questions.txt · text
+  Added 2026-10-02 12:05 by <teammate> · file Intake questions.txt · text
 - Standard retainer agreement  reference "standard_retainer"  [required]
   Used for: The retainer every retained claimant signs.
   Added 2026-10-09 08:53, picked from Google Drive; who picked it isn't recorded · file Retainer 2026.pdf · pdf

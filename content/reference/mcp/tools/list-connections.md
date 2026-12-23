@@ -5,7 +5,7 @@ order: 333
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-23
 summary: >
   List the Connections a Routine needs: the accounts and other services its
   template works through.
@@ -41,7 +41,7 @@ Seeing a Routine's Connections needs workspace admin, or membership of the Routi
 Routine: #intake (c7d2…5b)
 3 Connections, 1 not connected:
 - Claims inbox (email): connected
-  Uses: claims@acme.example (google), connected by Dana Smith
+  Uses: claims@acme.example (google), connected by <teammate>
   Without it: the Routine's automations are paused, and claim intake can't run.
 - Adjuster calendar (calendar): NOT CONNECTED
   Without it: book inspection can't run; the rest of the Routine keeps working.

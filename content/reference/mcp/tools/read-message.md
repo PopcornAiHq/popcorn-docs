@@ -5,7 +5,7 @@ order: 352
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-23
 summary: >
   One message in a Routine, in full: its whole text, a line per attachment or
   other part, its reply count and its reactions.
@@ -33,14 +33,14 @@ Agent context files are linked, not read in: pass `context=true` only when the a
 | `cursor` | `str` | `next_cursor` from the previous page of parts. A later page holds only the parts, not the message text again. |
 | `context` | `bool` | Also read in its agent context files' text. |
 
-**Example** — “Show me Dana's question about claim 4471 in full.”
+**Example** — “Show me the question about claim 4471 in full.”
 
 ```text
 → read_message(message_id="7e1a…47")
 
 Routine: #intake (c7d2…5b)
 Message: 7e1a…47
-Author: Dana Smith
+Author: <teammate>
 Sent: 2026-09-29 14:01:00 UTC
 Replies: ↳ 1 reply, last 2026-09-29 14:03:12 (thread_id: 7e1a…47)
 Reactions: 👀 1
