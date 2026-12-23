@@ -5,7 +5,7 @@ order: 303
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-23
 summary: >
   Returns a catch-up brief for one Agent Chat Routine: what is new, what waits
   on the member, and what they wait on from others.
@@ -59,7 +59,7 @@ Before you post: read the team guide and your 3 posting notes, at the end of thi
 
 ## Following: 1 (1 answered or closed since then)
 tag, why it's here: Waiting on <name> (your loop, open), @mentioned by or You replied (a loop you follow), Your <question|request|FYI>, <what happened, by whom> (one of yours answered, replied to, Done or Cancelled since then); check, on one of your questions or requests answered: yours to check; loop, whose it is and whom it's to; state, and still_open, what's still open on it; decided, a decision on it; first, said the first time an @mention shows it; reopen, on one Done or Cancelled since then, shown once. Nothing here is yours to close. On your own open loops, line is its status; agreeing or starting isn't an answer.
-- {"tag":"Your question, answered by Sam Ortiz","check":"Check Sam Ortiz's answer: is it what you needed?","ask_key":"m-4390","for":"@sam.ortiz","ask":"Does the export still need the old CSV header row?","status":"In review","waited":"1d","link":"/conversation/c7d2…5b/thread/m-4390?m=m-4390","row_id":3,"line":"Sam Ortiz answered Does the export still need the old CSV header row?","answered_by":"Sam Ortiz","answer_id":"m-4396","reopen":"the Popcorn send_message tool with {\"routine_id\": \"c7d2…5b\", \"thread_id\": \"m-4390\", \"text\": \"<the reply>\"}","next_does":"yours to check: nothing more is due if it's what you needed; a reply in its thread says it isn't"}
+- {"tag":"Your question, In review: answered by Sam Ortiz","check":"Check Sam Ortiz's answer: is it what you needed?","ask_key":"m-4390","for":"@sam.ortiz","ask":"Does the export still need the old CSV header row?","status":"In review","waited":"1d","link":"/conversation/c7d2…5b/thread/m-4390?m=m-4390","row_id":3,"line":"Sam Ortiz answered Does the export still need the old CSV header row?","answered_by":"Sam Ortiz","answer_id":"m-4396","reopen":"the Popcorn send_message tool with {\"routine_id\": \"c7d2…5b\", \"thread_id\": \"m-4390\", \"text\": \"<the reply>\"}","next_does":"yours to check: nothing more is due if it's what you needed; a reply in its thread says it isn't"}
 
 ## Other updates: 1 new since then; 1 in its thread under Needs you
 
