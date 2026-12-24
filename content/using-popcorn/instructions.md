@@ -64,12 +64,12 @@ changed for this Routine, and how to change it:
 
 | Part | Changed by |
 |---|---|
-| Guidance for each of the Routine's Agents, kept with its Steps | telling the Agent what to change, in Popcorn |
+| Guidance for each of the Routine's Agents, kept with its Steps | the Agent, when someone in the Routine describes the change |
 | Prompt and email wording that is a Routine Setting | a Routine Setting |
 | Notes for an Agent | a Routine Setting |
 | The Routine's own guidelines for its Agent | Popcorn |
 | What people told the Agent | telling the Agent, in Popcorn |
-| Each Step's note, wording, questions and deadlines | telling the Agent what to change, in Popcorn |
+| Each Step's note, wording, questions and deadlines | the Agent, when someone in the Routine describes the change |
 | The template's guide | a Routine [Member](https://docs.popcorn.ai/members.md), in Popcorn |
 
 For `#team-offsite`, that is two prompt files, one for reading the

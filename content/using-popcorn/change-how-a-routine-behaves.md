@@ -126,8 +126,8 @@ Three other kinds of change remain:
 
 ## Change its Steps
 
-You change a Routine's Steps in Popcorn, by telling the Routine's
-[Agent](https://docs.popcorn.ai/agent.md) what should be different: "once a
+The Routine's [Agent](https://docs.popcorn.ai/agent.md) changes its Steps,
+when someone in the Routine describes the change to it in Popcorn: "once a
 claimant signs, ask them to book the interview straight away".
 
 1. **The Agent drafts the change.** It takes a few minutes, and checks the

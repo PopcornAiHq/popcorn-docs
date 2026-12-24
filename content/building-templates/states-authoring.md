@@ -892,9 +892,9 @@ Version runs the same one, and changing it is a Publish. A
 holds the same keys in `recipe.yaml` at the Bundle's root, declared by
 `recipe:` in the Manifest, and each Routine can install a revision of its
 own. That is what lets the Routine's Agent change its
-[Steps](https://docs.popcorn.ai/steps.md) when someone describes the change
-in Popcorn. In a Routine whose template declares no `recipe:`, they change
-only with a new Version.
+[Steps](https://docs.popcorn.ai/steps.md) when someone in the Routine
+describes the change. In a Routine whose template declares no `recipe:`,
+they change only with a new Version.
 
 A template declares one or the other. A Recipe adds checks of its own:
 
