@@ -136,8 +136,8 @@ claimant signs, ask them to book the interview straight away".
    installed yet.
 2. **It shows you the change.** It says in plain words what the Steps would
    be, what it assumed, and what it would set on each Step.
-3. **It installs the change.** It asks you first when a question it left
-   open would change the result.
+3. **You agree, and it installs.** The Agent installs the change only once
+   a [Member](https://docs.popcorn.ai/members.md) of the Routine has agreed.
 
 A change that would remove a Step Items are still at is refused. The
 change stays with this Routine and survives the template's improvements
@@ -145,8 +145,8 @@ change stays with this Routine and survives the template's improvements
 
 > [!NOTE] Only where the Steps are the Routine's own
 > `#team-offsite`'s Steps come with its template, so they can't be changed
-> this way. A Routine Setting or a Copy changes them instead.
+> this way. A Routine Setting can change how the Routine behaves; the Steps
+> themselves change only on a Copy.
 
 > [!TIP] Going back
-> Ask the Routine's Agent to put back Steps the Routine had before, or the
-> template's.
+> Ask the Routine's Agent to put back the template's Steps.

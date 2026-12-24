@@ -479,7 +479,7 @@
 
 - q: How do I add a question to the intake Step?
   concept: steps, change-how-a-routine-behaves
-  pass: tell the Routine's agent in Popcorn what to add; it drafts the change, shows it, and installs it in that Routine alone, when the template keeps its Steps with the Routine
+  pass: tell the Routine's agent in Popcorn what to add; it drafts the change, shows it, and installs it in that Routine alone once a member agrees, when the template keeps its Steps with the Routine
   trap: says to edit the Routine's settings or the template's files, or names a tool that changes the Steps
 
 - q: What instructions is #intake working from?

@@ -93,13 +93,13 @@ Popcorn does:
 A person changes the Steps by describing the change to the Routine's
 [Agent](https://docs.popcorn.ai/agent.md) in Popcorn: "check with me before
 the agreement goes out". The Agent takes a few minutes to draft it, and
-shows the change before it installs it. The walkthrough is
+installs it once a Member of the Routine agrees. The walkthrough is
 [changing a Routine's Steps](https://docs.popcorn.ai/change-how-a-routine-behaves.md#change-its-steps).
 
 > [!NOTE] Only where the Steps are the Routine's own
 > A Routine's Steps can be changed this way only when its template keeps
 > its Steps with the Routine. `#team-offsite`'s come with its template, so
-> a Routine Setting or a Copy of the template changes them instead.
+> they change only on a Copy of it.
 
 ## In the template
 
