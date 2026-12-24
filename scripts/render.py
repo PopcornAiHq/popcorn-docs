@@ -1105,10 +1105,37 @@ blockquote p:last-child { margin-bottom: 0; }
 """
 
 
-# An emoji favicon, inline: no file to publish, advertise or keep in sync.
+# The black Popcorn kernel, the popcorn.ai site's icon, inline: no file to
+# publish, advertise or keep in sync.
 _ICON = (
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
-    "%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BF%3C/text%3E%3C/svg%3E"
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='52 54 1152 1152' "
+    "width='32' height='32' stroke='none'%3E%3Cdefs%3E"
+    "%3CradialGradient id='kernel' gradientUnits='userSpaceOnUse' cx='573' cy='520' r='661'%3E"
+    "%3Cstop stop-color='%2335353e'/%3E%3Cstop offset='.58' stop-color='%2315151b'/%3E"
+    "%3Cstop offset='.86' stop-color='%230c0c11'/%3E%3Cstop offset='1' stop-color='%23262631'/%3E"
+    "%3C/radialGradient%3E"
+    "%3CradialGradient id='butter' gradientUnits='userSpaceOnUse' cx='335' cy='690' r='490'%3E"
+    "%3Cstop stop-color='%23fff8c1'/%3E%3Cstop offset='.61' stop-color='%23ffe272'/%3E"
+    "%3Cstop offset='.92' stop-color='%23f2be21'/%3E%3Cstop offset='1' stop-color='%23f8ca37'/%3E"
+    "%3C/radialGradient%3E"
+    "%3ClinearGradient id='glint' gradientUnits='userSpaceOnUse' x1='454' y1='205' x2='495' y2='342'%3E"
+    "%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.84' stop-color='%23878796'/%3E"
+    "%3Cstop offset='1' stop-color='%2362626b'/%3E"
+    "%3C/linearGradient%3E%3C/defs%3E"
+    "%3Cpath d='M157 557 C130.51 515.23 117.62 472.11 120.49 431.09 C125.96 353.08 182.86 278.32 "
+    "269.28 245.46 C257.21 176.36 304.36 135.91 371.67 135.97 C467.11 136.09 486.22 137.88 564.43 "
+    "109.86 C604.3 95.58 636.21 89.14 668.05 89.79 C766.61 91.85 860.98 151.16 888.84 263.22 "
+    "C1032.35 271.46 1125.52 391.9 1098.53 516.52 C1143.31 532.31 1161.86 563.34 1161.56 600.88 "
+    "C1161.16 651.06 1121.45 689.57 1094.8 760.56 C1070.4 825.51 1074.84 888.28 1037.49 949.67 "
+    "C990.69 1026.56 899.93 1083.54 781 1059 C594 1059 169 910 157 557 Z' fill='url(%23kernel)'/%3E"
+    "%3Cpath d='M157 557 C456.75 564.7 701.13 782.45 781 1059 C725.01 1135.28 658.13 1168.27 "
+    "596.85 1169.1 C544.63 1169.8 497.55 1148.85 457.37 1110.81 C409.32 1156.64 352.28 1151.66 "
+    "312.31 1079.36 C266.27 996.07 244.26 973.98 168.04 906.15 C118.4 861.89 87.79 790.98 85.45 "
+    "733.89 C82.45 660.77 110.34 612.36 157 557 Z' fill='url(%23butter)'/%3E"
+    "%3Cpath d='M384 238 C463 210 503 234 598 189 C648 165 722 184 723 211 C725 244 642 206 476 "
+    "309 C396 363 319 329 346 266 C353 251 367 245 384 238Z' fill='url(%23glint)' opacity='.94'/%3E"
+    "%3Cpath d='M191 680 C217 638 304 657 361 708 C271 697 246 735 247 792 C218 781 161 731 191 "
+    "680Z' fill='%23fff'/%3E%3C/svg%3E"
 )
 
 
