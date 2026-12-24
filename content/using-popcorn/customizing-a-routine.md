@@ -34,7 +34,8 @@ leave them in place:
 | [References](https://docs.popcorn.ai/reference-documents.md) | the documents it works from |
 | [Steps](https://docs.popcorn.ai/steps.md), where its template keeps them with the Routine | what each Step asks for, their order, their wording, and where the Routine stops for a person's [Review](https://docs.popcorn.ai/reviews.md) |
 
-A person changes the Steps by describing the change: see
+A person changes the Steps by describing the change to the Routine's Agent
+in Popcorn: see
 [Change its Steps](https://docs.popcorn.ai/change-how-a-routine-behaves.md#change-its-steps).
 
 > [!TIP] Check the settings first

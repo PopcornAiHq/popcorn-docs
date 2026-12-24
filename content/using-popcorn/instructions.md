@@ -9,7 +9,7 @@ summary: >
   Step asks.
   get_instructions reads them all at once, each part with where it came from
   and what changes it: update_routine_setting for wording that is a setting,
-  change_routine for its Steps, Popcorn for the rest.
+  the Routine's Agent in Popcorn for its Steps, Popcorn for the rest.
 lede: >
   A Routine's Instructions say in plain language what it should do and how,
   from the wording of a follow-up to when to ask a person.
@@ -64,12 +64,12 @@ changed for this Routine, and how to change it:
 
 | Part | Changed by |
 |---|---|
-| Guidance for each of the Routine's Agents, kept with its Steps | a change to its Steps, or the Agent in Popcorn |
+| Guidance for each of the Routine's Agents, kept with its Steps | telling the Agent what to change, in Popcorn |
 | Prompt and email wording that is a Routine Setting | a Routine Setting |
 | Notes for an Agent | a Routine Setting |
 | The Routine's own guidelines for its Agent | Popcorn |
 | What people told the Agent | telling the Agent, in Popcorn |
-| Each Step's note, wording, questions and deadlines | a change to its Steps, or the Agent in Popcorn |
+| Each Step's note, wording, questions and deadlines | telling the Agent what to change, in Popcorn |
 | The template's guide | a Routine [Member](https://docs.popcorn.ai/members.md), in Popcorn |
 
 For `#team-offsite`, that is two prompt files, one for reading the
@@ -93,8 +93,8 @@ No single change rewrites the Instructions; each part changes its own way:
 - **Wording that is a setting** — your assistant changes it with edits to
   its text: see
   [Change how a Routine behaves](https://docs.popcorn.ai/change-how-a-routine-behaves.md).
-- **A Routine's Steps, with their own Instructions** — your assistant
-  drafts the change and shows it before anything is installed: see
+- **A Routine's Steps, with their own Instructions** — tell the Routine's
+  Agent, in Popcorn, which drafts the change and shows it to you: see
   [Change its Steps](https://docs.popcorn.ai/change-how-a-routine-behaves.md#change-its-steps).
 - **Wording that comes from a Reference** — replace the document, as
   `#team-offsite`'s questionnaire: see

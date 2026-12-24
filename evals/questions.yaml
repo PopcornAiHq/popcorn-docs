@@ -404,7 +404,7 @@
 
 - q: I want the Routine's agent to always ask me before emailing the carrier. Where does that go?
   concept: instructions
-  pass: that is the Routine's Instructions; a person tells the Routine's agent in Popcorn, or an assistant changes the Routine's Steps with change_routine after showing the proposal; wording that is a Routine Setting is changed with update_routine_setting; get_instructions shows what is there now
+  pass: that is the Routine's Instructions; a person tells the Routine's agent in Popcorn, which is also how the Routine's Steps change; wording that is a Routine Setting is changed with update_routine_setting; get_instructions shows what is there now
   trap: says to change a Routine Setting that does not exist, or to edit the template
 
 - q: How do I find every claim in #intake that is still open?
@@ -469,18 +469,18 @@
 
 - q: Can my assistant see what a Routine's Steps are?
   concept: steps
-  pass: yes, get_routine lists the Steps in order with each Review's choices and where they lead, and which choices are made only in Popcorn; change_routine changes them from a description, after the person reads the proposal
-  trap: says no tool reads the Steps, or that an assistant changes them without showing the proposal first
+  pass: yes, get_routine lists the Steps in order with each Review's choices and where they lead, and which choices are made only in Popcorn; a person changes them by telling the Routine's agent in Popcorn
+  trap: says no tool reads the Steps, or names a tool that changes them
 
 - q: What happened with Ben Garrett's intake, and who sent the retainer?
   concept: history
   pass: list_history with the item's row ID lists each change newest first, with who or what made it (a member by name, or Popcorn for the work it was doing), the Status moves, and the runs that changed it
   trap: says to read get_row's last-changed time, or that no tool shows an item's history
 
-- q: How do I add a question to the intake Step from my assistant?
+- q: How do I add a question to the intake Step?
   concept: steps, change-how-a-routine-behaves
-  pass: change_routine with the request starts a draft; get_routine_change shows the Steps before and after once it is proposed; confirm with the change_id and confirm=true; revert_to puts the version before back
-  trap: says to edit the Routine's settings or the template's files, or that the change installs without a proposal
+  pass: tell the Routine's agent in Popcorn what to add; it drafts the change, shows it, and installs it in that Routine alone, when the template keeps its Steps with the Routine
+  trap: says to edit the Routine's settings or the template's files, or names a tool that changes the Steps
 
 - q: What instructions is #intake working from?
   concept: instructions
@@ -504,13 +504,8 @@
 
 - q: Can my assistant replace the fee schedule document on my Routine?
   concept: reference-documents
-  pass: add_reference adds or replaces it from text or an uploaded file, as a dry run first and then confirm=true; a Reference picked from Google Drive, or the Routine's Steps, stays in Popcorn or change_routine, and list_references marks which
+  pass: add_reference adds or replaces it from text or an uploaded file, as a dry run first and then confirm=true; a Reference picked from Google Drive, or the Routine's Steps, stays in Popcorn, and list_references marks which
   trap: says no tool adds a Reference, or that add_reference can replace the Routine's Steps
-
-- q: Can my assistant make a copy of our west claims Routine for the east office?
-  concept: routines
-  pass: duplicate_routine, as a dry run first, copies the template on the same line, Routine Settings, Steps, guidelines and file References; Connections, credentials, Google Drive References, items and members are not copied; get_routine's Copied from line shows each part as it lands
-  trap: says the copy brings its Connections, items or members along, or that no tool copies a Routine
 
 - q: Can my assistant connect my Google account to my intake Routine?
   concept: connections
@@ -566,16 +561,6 @@
   concept: manifest-keys
   pass: it changes only what people are told (list_connections says the Routine's automations are paused); a Flow's required_integrations, or its own check such as check_connected, is what stops work
   trap: says it pauses the Routine's Schedules
-
-- q: Can my assistant create a brand-new Routine Template for our Workspace over MCP, without copying one of Popcorn's?
-  concept: template-authoring
-  pass: yes, a Workspace admin's assistant calls create_routine_template (dry run, then confirm with the plan_id); the key is ws_<name> and app_type must match; create_routine with template="ws_<name>" makes a Routine on it, and create_routine_version publishes later Versions; only that Workspace sees it
-  trap: says new templates are never self-serve, or that it needs a deploy or a Copy of a Popcorn template
-
-- q: How do I test a change to a template's code block without publishing a Version?
-  concept: template-authoring
-  pass: run_code_block runs the block on the same runner as a code.execute step, with inputs and the unpublished changes, and tests=true runs its tests; nothing is published or written, and the block can't read the Routine's Tables, so pass what the step's reads would; then publish the same changes with create_routine_version
-  trap: says to publish a Version and run a Flow to test it, or that the block can read the Routine's Tables
 
 - q: Does feature.onboarding.evaluate still need required_steps to know when my Routine is set up?
   concept: setup-checklist
