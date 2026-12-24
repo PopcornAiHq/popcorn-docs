@@ -149,4 +149,5 @@ change stays with this Routine and survives the template's improvements
 > themselves change only on a Copy.
 
 > [!TIP] Going back
-> Ask the Routine's Agent to put back the template's Steps.
+> Ask the Routine's Agent to put back the previous version of its Steps, or
+> the template's. It shows you the change before you agree.
