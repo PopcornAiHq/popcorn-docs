@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/react-to-message
 title: react_to_message
-order: 349
+order: 345
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-25
 summary: >
   Add an emoji reaction to a Routine message, or take yours off.
 concepts: []

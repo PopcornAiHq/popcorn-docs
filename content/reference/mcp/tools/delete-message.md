@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/delete-message
 title: delete_message
-order: 315
+order: 313
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-25
 summary: >
   Delete a Routine message, for everyone.
 concepts: []

@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/get-row
 title: get_row
-order: 324
+order: 320
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-25
 summary: >
   Show one row in full: every column, its rev, when it was created and last
   changed, and its state if the table has a state machine.

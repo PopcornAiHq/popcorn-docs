@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/get-run
 title: get_run
-order: 325
+order: 321
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-25
 summary: >
   One of a Routine's runs, by its reference: how it is going or how it ended,
   what started it, and its inputs and outputs.

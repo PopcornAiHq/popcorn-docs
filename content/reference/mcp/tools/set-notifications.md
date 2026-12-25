@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/set-notifications
 title: set_notifications
-order: 362
+order: 357
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-25
 summary: >
   Read or change when and how Popcorn's notifications reach the person you
   work for.

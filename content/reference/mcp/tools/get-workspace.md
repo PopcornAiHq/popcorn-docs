@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/get-workspace
 title: get_workspace
-order: 329
+order: 325
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-25
 summary: >
   Show the Popcorn workspace this connection is bound to, and your role in it.
 concepts: []

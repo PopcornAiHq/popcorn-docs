@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-tables
 title: list_tables
-order: 344
+order: 340
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-25
 summary: >
   List the tables in a Routine, with each one's row count.
 concepts: [tables]

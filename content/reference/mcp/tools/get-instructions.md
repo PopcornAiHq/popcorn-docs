@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-instructions
 title: get_instructions
-order: 319
+order: 316
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
@@ -43,7 +43,7 @@ Routine: #intake (c7d2…5b) · template: chase 0.84.0
 The Routine's Instructions, by layer: where each came from, and what changes it.
 
 ## Routine guidance per agent (from this Routine's Steps, "Acme intake", installed 2026-10-12, sha256 1a2b3c4d5e6f)
-Changed by: with change_routine (describe the change), or in Popcorn by telling the Routine's agent.
+Changed by: the Routine's agent, when someone in the Routine describes the change.
 - chasewriter:
   Write as a person on the Acme claims team.
   Never promise when a claim will be paid.
@@ -78,7 +78,7 @@ Changed by: in Popcorn, by telling the agent.
 - decisions/00000009  2026-10-09: Water damage under $2,000 skips the adjuster call.
 
 ## Each Step's note, copy, questions and deadlines
-Changed by: with change_routine (describe the change), or in Popcorn by telling the Routine's agent.
+Changed by: the Routine's agent, when someone in the Routine describes the change.
 1. Answers — Collecting claim details (Status value: intake):
    note "Ask for the policy number before anything else.", set for this Routine, chase.intake.guidance; 3 questions; subject "A few questions about your claim"; deadlines: the recipe's table is in force: 1 period(s) from item q2.
 2. Review — Needs adjuster review (Status value: review): a Review, decided by a person; no instructions of its own.

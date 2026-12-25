@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/update-routine-setting
 title: update_routine_setting
-order: 365
+order: 360
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-25
 summary: >
   Change one of a Routine's settings, on this Routine only.
 concepts: [routine-settings]
