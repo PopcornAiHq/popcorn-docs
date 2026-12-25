@@ -146,8 +146,8 @@ upload runs, `status_kind` the progress its card shows while that Flow
 runs, `accept` the kinds of file it takes and `sources` how the file is
 given: `upload` is a file from the person's computer. Uploading on the
 step's card, or adding the questionnaire
-[Reference](https://docs.popcorn.ai/reference-documents.md) through an
-assistant, runs `questionnaire_load` with the file as its
+[Reference](https://docs.popcorn.ai/reference-documents.md) through the
+Routine's Agent, runs `questionnaire_load` with the file as its
 `conversation_file_key` input.
 
 The Flow reads the questions out of the document before it stores
@@ -340,10 +340,7 @@ Questionnaire's three:
 > [!TIP] MCP tool call
 > Your assistant calls `make_connection`.
 
-> "Add these offsite questions to #team-offsite: …"
-
-> [!TIP] MCP tool call
-> Your assistant calls `add_reference` for the `questionnaire` Reference.
+The questionnaire is a file a person uploads in Popcorn, on the step's card.
 
 > "Set #team-offsite's reply-by date to 14 November."
 

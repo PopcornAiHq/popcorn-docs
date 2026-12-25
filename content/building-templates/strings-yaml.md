@@ -119,19 +119,13 @@ The `<id>` in `documents.<id>` is the id of the Reference's entry under
 
 | Key | Where it shows |
 |---|---|
-| `documents.<id>.title` | The Reference's card in Popcorn, and its name when an assistant lists the Routine's References |
-| `documents.<id>.body` | What the card, and that listing, say the Reference is used for |
-| `documents.<id>.replace_confirm` | The confirmation Popcorn shows before Replace on the card; an assistant replacing it shows its own |
+| `documents.<id>.title` | The Reference's card in Popcorn, and its name when the Routine's Agent lists the References |
+| `documents.<id>.body` | What the card and the Agent say the Reference is used for |
+| `documents.<id>.replace_confirm` | The confirmation Popcorn shows before **Replace** on the card; **Change**, on the one-line form of the card, shows none |
 
-When the file has no `title` or `body` for a Reference, an assistant
-listing the References uses the `title` and `used_for` of its entry in the
-Manifest instead: see
+When the file has no `title` or `body` for a Reference, both use the
+`title` and `used_for` of its entry in the Manifest instead: see
 [Manifest keys](https://docs.popcorn.ai/manifest-keys.md#declaring-references).
-
-> "Which References does #team-offsite use?"
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_references`.
 
 ## Promoted settings
 

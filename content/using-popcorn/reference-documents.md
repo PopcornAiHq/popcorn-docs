@@ -5,11 +5,10 @@ order: 17
 group: How a Routine works
 summary: >
   A Reference is a document a Routine works from: a policy, a price list, a
-  form to fill, an example of good work, not one of its Items.
-  list_references names the ones a Routine has and is waiting for,
-  read_reference returns one's text or a download link, and add_reference
-  adds one, as Popcorn does; adding some starts work, which list_triggers
-  lists.
+  form to fill, an example of good work, not one of its Items. People add a
+  Routine's required References in Popcorn on its setup checklist, and open
+  or replace them under Automations; most Routines' Agents can do it for a
+  plain-text one. Adding some starts work, which list_triggers lists.
 lede: >
   A Reference is a document a Routine works from, such as a policy, a price
   list or an example of good work.
@@ -53,77 +52,69 @@ signature.
 
 ## Which References a Routine has
 
-> "What documents does #team-offsite work from?"
+Once a Routine's setup is finished, open it in Popcorn on the web and choose
+**Automations**. The References the Routine requires are there, with the
+Connections it uses. Until then, they are steps on its setup checklist.
 
-> [!TIP] MCP tool call
-> Your assistant calls `list_references`.
-
-Your assistant lists every Reference the Routine's template expects:
-
-```text
-1 Reference: 1 added, 0 still waiting.
-- Questionnaire  reference "questionnaire"  [required]
-  Used for: The questions every recipient is asked, and the email's subject,
-  opening and closing around them.
-  Added 2026-11-05 19:18 by Jane Doe · file questionnaire.txt · text
-```
-
-Each one says what the Routine uses it for, whether the Routine requires
-it, and, once added, when and by whom, with its file.
+For every Reference the template expects, required or not, ask the Routine's
+[Agent](https://docs.popcorn.ai/agent.md) in the Routine: "which documents
+do you work from?" Most Routines' Agents can tell you what the Routine uses
+each one for, whether it's required and whether it's still waiting, and,
+once added, when and by whom.
 
 > [!NOTE] Drive picks don't say who
-> A Reference picked from Google Drive shows when it was picked, but not who
-> picked it: Popcorn doesn't record that.
+> For a Reference picked from Google Drive, the Agent can say when it was
+> picked, but not who picked it: Popcorn doesn't record that.
 
 ## Reading one
 
-> "Show me #team-offsite's questionnaire."
-
-> [!TIP] MCP tool call
-> Your assistant calls `read_reference`.
-
-A text document comes back as its text; a long one is cut, with a link to
-the whole file. Any other file, such as a PDF, comes back as a download link
-that works for a limited time.
+Choose a required document under **Automations** to open it. For any
+Reference, you can ask the Routine's Agent about it, in the Routine: "what
+does the questionnaire ask?"
 
 ## Adding or replacing one
 
-> "Add a question to #team-offsite's questionnaire: any dietary needs?"
+A Reference that setup asks for is a step on the Routine's setup checklist:
+choose **Upload file** on the step, as
+[Set up your first Routine](https://docs.popcorn.ai/set-up-a-routine.md#add-the-questionnaire-reference)
+does for the questionnaire.
 
-> [!TIP] MCP tool call
-> Your assistant calls `add_reference`, with the text or with a file it
-> sent with `create_reference_upload`.
+Once setup is finished, replace a required one under **Automations**: choose
+**Change** or **Replace**, whichever it shows, and pick the new file. This
+starts the same work as adding it did.
 
-A first add you asked for happens at once. Replacing a document the
-Reference already has shows you first what the Routine uses it for and what
-it replaces; once you agree, it starts the same work Popcorn's **Replace**
-button starts. A file the Reference doesn't take is refused either way.
+> [!NOTE] On iPhone
+> The iPhone app has the setup checklist, under **Finish setting up**, but
+> its Automations don't show References. To replace one later, use Popcorn on
+> the web or ask the Routine's Agent.
 
-> [!TIP] No upload access
-> An assistant whose network access is restricted may not reach the upload,
-> and sends a text document as text instead.
+A Reference takes only the kinds of file its template names, such as plain
+text for the questionnaire.
 
-Two kinds of Reference stay in Popcorn, and the listing marks each one with
-why:
+Most Routines' Agents can add or replace a Reference that takes plain text,
+required or not. Tell it the change in the Routine, such as "add a question
+to the questionnaire: any dietary needs?" It says what it would add or
+replace, and does it once you agree.
 
-- **A Reference picked from Google Drive.** A person picks it in Popcorn.
-- **The Routine's Steps.** The Routine's Agent changes them when someone
-  in the Routine describes the change, with a preview and a way back (see
+Three kinds of Reference the Agent doesn't add this way:
+
+- **A Reference that can only be picked from Google Drive.** A person picks
+  it in Popcorn.
+- **A Reference that takes no plain text**, such as one that must be a PDF
+  or Word file. A person uploads it in Popcorn.
+- **The Routine's Steps.** The Agent changes them when someone in the
+  Routine describes the change, with a preview and a way back (see
   [Change how a Routine behaves](https://docs.popcorn.ai/change-how-a-routine-behaves.md)),
   not by replacing the document wholesale.
 
-Your assistant adds any other Reference, such as the Questionnaire
-template's questionnaire in
-[Set up your first Routine](https://docs.popcorn.ai/set-up-a-routine.md).
-
 > [!NOTE] Who can add one
-> The same people as in Popcorn: a Workspace admin, or a
-> [Member](https://docs.popcorn.ai/members.md) of the
-> Routine who isn't a guest.
+> A [Member](https://docs.popcorn.ai/members.md) of the Routine who isn't a
+> guest, or a Workspace admin, who joins a private Routine first.
 
 ## On a Workspace that guards personal data
 
 A Reference is free text, which no Column marking can vouch for. So on a
-Workspace that guards personal data, the listing leaves out file names, and
-reading a Reference returns neither the text nor a link: it says when the
-Reference was added and by whom, and that Popcorn shows it.
+Workspace that guards personal data, the Routine's Agent isn't given a
+Reference's file name, text or file when it looks one up. It can say when the
+Reference was added and by whom. To change one there, give the Agent the
+whole new text, or replace the file in Popcorn, where people still open it.
