@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/send-message
 title: send_message
-order: 355
+order: 351
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

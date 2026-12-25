@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-actions
 title: list_actions
-order: 328
+order: 326
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

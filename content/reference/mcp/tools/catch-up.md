@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/catch-up
 title: catch_up
-order: 303
+order: 302
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-23
+updated: 2026-12-25
 summary: >
   Returns a catch-up brief for one Agent Chat Routine: what is new, what waits
   on the member, and what they wait on from others.

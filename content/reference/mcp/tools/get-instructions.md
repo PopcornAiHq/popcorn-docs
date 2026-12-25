@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-instructions
 title: get_instructions
-order: 316
+order: 314
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

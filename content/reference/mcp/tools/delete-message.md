@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/delete-message
 title: delete_message
-order: 313
+order: 311
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

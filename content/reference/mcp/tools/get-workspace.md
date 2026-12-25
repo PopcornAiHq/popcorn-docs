@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-workspace
 title: get_workspace
-order: 325
+order: 323
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

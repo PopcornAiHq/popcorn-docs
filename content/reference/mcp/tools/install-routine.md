@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/install-routine
 title: install_routine
-order: 326
+order: 324
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

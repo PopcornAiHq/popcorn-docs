@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/delete-memory
 title: delete_memory
-order: 312
+order: 310
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

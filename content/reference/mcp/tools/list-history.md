@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-history
 title: list_history
-order: 330
+order: 328
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

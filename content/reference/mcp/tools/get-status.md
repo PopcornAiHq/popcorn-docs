@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-status
 title: get_status
-order: 322
+order: 320
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

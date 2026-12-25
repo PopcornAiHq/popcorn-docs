@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-user
 title: get_user
-order: 324
+order: 322
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

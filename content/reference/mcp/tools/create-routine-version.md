@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/create-routine-version
 title: create_routine_version
-order: 310
+order: 308
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
