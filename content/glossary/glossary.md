@@ -260,10 +260,7 @@ a Copy the Workspace already has (`install_routine` with `copy`) is called
 *adoption*, and an Install in a Workspace with exactly one Copy does it
 unasked. A Workspace may own several Copies of one template, and two Copies can
 each hold a `1.0.1`. `popcorn app lines` lists them, and `list_routines` with
-`copy` lists the Routines on one. *Not to be confused with* [copying a
-Routine](https://docs.popcorn.ai/routines.md) (`duplicate_routine`), which
-makes a second Routine running the same template, on the same Copy if the first
-is on one, with its settings and Steps; it makes no new Copy of the template.
+`copy` lists the Routines on one.
 
 Learn more: [Copying a template](https://docs.popcorn.ai/copying-a-template.md)
 

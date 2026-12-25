@@ -84,6 +84,7 @@ DEFAULT_BACKEND = pathlib.Path.home() / "popcorn" / "backend"
 TOOLS_DIR = ("services", "mcp", "tools")
 EXAMPLES_DIR = ("services", "mcp", "examples")
 INTERNAL_TOOLS = ("services", "mcp", "internal_tools.py")
+ROUTINE_TOOLS = ("services", "mcp", "routine_tools.py")
 OPTIONS = ("services", "mcp", "options.py")
 
 _ARG = re.compile(r"^(?P<name>\w+):\s*(?P<text>.*)$")
@@ -207,29 +208,37 @@ def hints(decorator: ast.Call) -> dict[str, bool]:
 
 
 def hidden(root: pathlib.Path) -> set[str]:
-    """The tools the server keeps from a person's assistant: the keys of
-    `EXTERNAL_EXCLUDED_TOOLS` in the server's dispatch module, and the
-    names in its `SWITCHER_TOOLS`, which only Popcorn's employees are
-    served. They stay defined for the server's own use, so the page leaves
-    them out by name. None when the checkout predates both sets."""
-    path = root.joinpath(*INTERNAL_TOOLS)
-    if not path.exists():
-        return set()
+    """The tools the page leaves out by name: the keys of
+    `EXTERNAL_EXCLUDED_TOOLS` in the server's dispatch module, the names in
+    its `SWITCHER_TOOLS`, and those in `ROUTINE_TOOLS`, in a module of its
+    own. They stay defined in the server, so nothing else marks them. A
+    checkout that predates a module or a set hides nothing by it; a set that
+    is there but can't be read stops the sync, since its tools would
+    otherwise be published."""
     names: set[str] = set()
-    for node in ast.walk(ast.parse(path.read_text())):
-        target = getattr(node, "target", None) or next(iter(getattr(node, "targets", [])), None)
-        if not isinstance(node, (ast.Assign, ast.AnnAssign)) or not isinstance(target, ast.Name):
+    for source, wanted in (
+        (INTERNAL_TOOLS, ("EXTERNAL_EXCLUDED_TOOLS", "SWITCHER_TOOLS")),
+        (ROUTINE_TOOLS, ("ROUTINE_TOOLS",)),
+    ):
+        path = root.joinpath(*source)
+        if not path.exists():
             continue
-        value = node.value
-        if target.id == "EXTERNAL_EXCLUDED_TOOLS" and isinstance(value, ast.Dict):
-            names |= {k.value for k in value.keys if isinstance(k, ast.Constant)}
-        elif target.id == "SWITCHER_TOOLS":
-            # frozenset({...}) or a bare set literal.
-            if isinstance(value, ast.Call) and value.args:
-                value = value.args[0]
-            if isinstance(value, ast.Set):
-                names |= {e.value for e in value.elts if isinstance(e, ast.Constant)}
+        named = constants(ast.parse(path.read_text()))
+        for name in wanted:
+            if name in named:
+                names |= tool_names(name, named[name])
     return names
+
+
+def tool_names(name: str, value: ast.expr) -> set[str]:
+    """The strings in a set of tool names: a dict's keys, a set literal, or
+    `frozenset({...})`."""
+    if isinstance(value, ast.Call) and value.args:
+        value = value.args[0]
+    items = value.keys if isinstance(value, ast.Dict) else getattr(value, "elts", None)
+    if items is None or not all(isinstance(i, ast.Constant) for i in items):
+        sys.exit(f"✖  can't read the tool names in the server's `{name}` — hidden() expects them written out")
+    return {i.value for i in items}
 
 
 def constants(module: ast.Module) -> dict[str, ast.expr]:

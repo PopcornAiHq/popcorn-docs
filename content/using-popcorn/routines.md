@@ -7,9 +7,8 @@ summary: >
   A Routine is one piece of ongoing work Popcorn runs for you, such as claims
   intake, made from a Routine Template. An assistant finds Routines with
   list_routines, reads one with get_routine — its template, the Version it
-  runs, whether the latest Install landed, its Connections — starts a new
-  one from a template with create_routine, and makes a copy of one with
-  duplicate_routine.
+  runs, whether the latest Install landed, its Connections — and starts a
+  new one from a template with create_routine.
 lede: >
   A Routine is a piece of ongoing work Popcorn runs for you, such as claims
   intake, made from a Routine Template.
@@ -77,7 +76,6 @@ Your assistant shows one Routine in full:
 | Install | whether the latest Version has finished installing |
 | Connections | each account or Webhook the template needs, and whether it is [connected](https://docs.popcorn.ai/connections.md) |
 | Steps | for a template with [Steps](https://docs.popcorn.ai/steps.md), each in order, and which version of them is installed |
-| Copied from | for a duplicate, the Routine it copies and how far the copy has got |
 
 Only the Routine's [Members](https://docs.popcorn.ai/members.md) and Workspace
 admins see its Connections. A
@@ -101,38 +99,3 @@ each with what it does and the Connections it needs. It creates the Routine
 at once, private or open to the whole Workspace, and names the Version that
 installs and the Connections someone has to set up. The walkthrough is
 [setting up your first Routine](https://docs.popcorn.ai/set-up-a-routine.md).
-
-## Copying one
-
-> "Make a copy of #team-offsite for the spring offsite, called spring-offsite."
-
-> [!TIP] MCP tool call
-> Your assistant calls `duplicate_routine`.
-
-Your assistant makes a new Routine that starts as a copy of an existing one.
-You asked for the copy, so it makes it straight away. Otherwise it first
-shows you what it copies and what it leaves out:
-
-| Copied | Not copied |
-|---|---|
-| its template, from the same place | its Connections, which sign in as a person, so someone sets them up again |
-| its [Routine Settings](https://docs.popcorn.ai/routine-settings.md) changed from the template's | credentials among its Routine Settings |
-| its own Steps, as they are now | [References](https://docs.popcorn.ai/reference-documents.md) picked from Google Drive, picked again once the copy has a Google Drive Connection |
-| its Agent's guidelines | what people told its Agent |
-| References added from a file | its Items, [History](https://docs.popcorn.ai/history.md), messages and Members |
-
-It creates the Routine without the original's Members:
-open to the whole Workspace unless you ask for it private, even when the
-original is private. The template installs in the background, and
-the copy runs once it lands. The Routine's **Copied from** field shows each
-part as it lands, and names any part that didn't, with what to do about it.
-
-> [!CAUTION] A copy of a Copy follows it for good
-> A Routine on this Workspace's own Copy of its template makes a duplicate
-> on that same Copy, and the duplicate can't go back to Popcorn's template.
-
-> [!NOTE] What a copy usually needs
-> The templates Popcorn ships keep most of their References in Google
-> Drive. So a copy usually starts with its settings, Steps and guidelines,
-> and someone connects its accounts and picks its References again in
-> Popcorn.

@@ -384,8 +384,8 @@ checks included. What differs is where the graph lives:
   An installed revision is stored in the Routine's configuration (the
   *channel config*), and the sha256 of its text is its identity. Earlier
   revisions stay readable, so a Routine can go back to one, or to the
-  Bundle's own. An assistant does this with `change_routine`; a Flow, with
-  `feature.recipe.install`.
+  Bundle's own. A Flow does this with `feature.recipe.install`, and the
+  Routine's Agent runs that Flow when someone in the Routine asks it to.
 - **An Install refuses a revision the Rows cannot follow**: one whose graph
   does not declare a value a stored machine Column holds, or that moves a
   machine to another Column or Table. Moving stored State is a migration,

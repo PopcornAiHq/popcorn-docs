@@ -78,9 +78,9 @@ move it past a Step without waiting for it.
 ## Adding or removing a Review
 
 In a Routine whose Steps are its own, a Review is a Step, so you add or
-remove one the way you change any Step: by asking your assistant or
-telling the Routine's [Agent](https://docs.popcorn.ai/agent.md) in Popcorn,
-for example "check with me before booking the meeting" (see
+remove one the way you change any Step: by telling the Routine's
+[Agent](https://docs.popcorn.ai/agent.md), in the Routine, for example "check
+with me before booking the meeting" (see
 [changing its Steps](https://docs.popcorn.ai/change-how-a-routine-behaves.md)).
 The change stays with this Routine and survives the template's
 improvements; it doesn't give the Routine a Copy of its own. Without a

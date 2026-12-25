@@ -107,8 +107,8 @@ Two kinds of Reference stay in Popcorn, and the listing marks each one with
 why:
 
 - **A Reference picked from Google Drive.** A person picks it in Popcorn.
-- **The Routine's Steps.** They change by describing the change, with a
-  preview and a way back (see
+- **The Routine's Steps.** The Routine's Agent changes them when someone
+  in the Routine describes the change, with a preview and a way back (see
   [Change how a Routine behaves](https://docs.popcorn.ai/change-how-a-routine-behaves.md)),
   not by replacing the document wholesale.
 

@@ -891,9 +891,10 @@ Version runs the same one, and changing it is a Publish. A
 [Recipe](https://docs.popcorn.ai/state-machine.md#the-recipe-a-graph-each-routine-can-replace)
 holds the same keys in `recipe.yaml` at the Bundle's root, declared by
 `recipe:` in the Manifest, and each Routine can install a revision of its
-own. That is what lets an assistant change a Routine's
-[Steps](https://docs.popcorn.ai/steps.md) with `change_routine`, which
-refuses a Routine whose template declares no `recipe:`.
+own. That is what lets the Routine's Agent change its
+[Steps](https://docs.popcorn.ai/steps.md) when someone in the Routine
+describes the change. In a Routine whose template declares no `recipe:`,
+they change only with a new Version.
 
 A template declares one or the other. A Recipe adds checks of its own:
 

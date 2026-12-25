@@ -7,9 +7,9 @@ summary: >
   A Routine's Steps are its work on each Item, in order: what each one asks
   for by email, what finishes it, and how it follows up when no reply comes. A
   Review is the kind of Step where a person decides. Where a template has
-  Steps, they stay with the Routine; get_routine lists them, and
-  change_routine changes them from a description, showing the change before it
-  goes in.
+  Steps, they stay with the Routine; get_routine lists them, and the
+  Routine's Agent changes them when someone in the Routine describes the
+  change.
 lede: >
   A Routine's Steps are its work on each Item, in order: what each asks for,
   what finishes it, and how it follows up.
@@ -90,20 +90,17 @@ Popcorn does:
 
 ## Changing them
 
-> "In #intake, check with me before the agreement goes out."
-
-A person changes the Steps by describing the change: to the Routine's
-[Agent](https://docs.popcorn.ai/agent.md)
-in Popcorn, or to their assistant. The Agent takes a few minutes to draft
-it, and the proposal shows the Steps before and after before anything is
-installed. The walkthrough is
+The Routine's [Agent](https://docs.popcorn.ai/agent.md) changes its Steps,
+when someone in the Routine describes the change to it in Popcorn: "check
+with me before the agreement goes out". The Agent takes a few minutes to
+draft it, and installs it once a Member of the Routine agrees. The
+walkthrough is
 [changing a Routine's Steps](https://docs.popcorn.ai/change-how-a-routine-behaves.md#change-its-steps).
 
 > [!NOTE] Only where the Steps are the Routine's own
 > A Routine's Steps can be changed this way only when its template keeps
 > its Steps with the Routine. `#team-offsite`'s come with its template, so
-> your assistant says what changes them instead: a Routine Setting, or a
-> Copy of the template.
+> they change only on a Copy of it.
 
 ## In the template
 
