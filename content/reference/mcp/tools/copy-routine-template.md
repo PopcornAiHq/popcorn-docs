@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/copy-routine-template
 title: copy_routine_template
-order: 305
+order: 304
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

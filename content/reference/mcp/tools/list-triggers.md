@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-triggers
 title: list_triggers
-order: 341
+order: 338
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

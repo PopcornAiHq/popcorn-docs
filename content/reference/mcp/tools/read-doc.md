@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/read-doc
 title: read_doc
-order: 346
+order: 343
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-tables
 title: list_tables
-order: 340
+order: 337
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

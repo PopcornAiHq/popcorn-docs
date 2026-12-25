@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-memories
 title: list_memories
-order: 331
+order: 329
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

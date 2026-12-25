@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/create-routine-file-upload
 title: create_routine_file_upload
-order: 309
+order: 307
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

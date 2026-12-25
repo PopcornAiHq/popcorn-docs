@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-routines
 title: list_routines
-order: 337
+order: 334
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

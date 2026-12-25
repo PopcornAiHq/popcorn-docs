@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/edit-message
 title: edit_message
-order: 315
+order: 313
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

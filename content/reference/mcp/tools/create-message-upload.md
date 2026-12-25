@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/create-message-upload
 title: create_message_upload
-order: 306
+order: 305
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

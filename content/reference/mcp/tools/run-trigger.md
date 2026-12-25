@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/run-trigger
 title: run_trigger
-order: 351
+order: 347
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

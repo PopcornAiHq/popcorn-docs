@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-routine-templates
 title: list_routine_templates
-order: 336
+order: 333
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

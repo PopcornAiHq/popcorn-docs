@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/create-routine
 title: create_routine
-order: 308
+order: 306
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

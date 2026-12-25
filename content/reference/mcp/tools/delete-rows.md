@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/delete-rows
 title: delete_rows
-order: 314
+order: 312
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

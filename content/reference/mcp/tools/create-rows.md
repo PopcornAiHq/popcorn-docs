@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/create-rows
 title: create_rows
-order: 311
+order: 309
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

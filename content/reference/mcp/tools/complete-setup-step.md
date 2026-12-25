@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/complete-setup-step
 title: complete_setup_step
-order: 304
+order: 303
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
