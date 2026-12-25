@@ -26,8 +26,8 @@ Each step below starts with a prompt you might give your agent, except one:
 you add the questionnaire yourself, in Popcorn.
 
 > [!IMPORTANT] You need to open the Routine in Popcorn
-> Adding the questionnaire means opening `#team-offsite` in Popcorn. On the
-> web, a Workspace that shows only Agent Chat can't open a Routine.
+> Adding the questionnaire means opening `#team-offsite` in Popcorn. In a
+> Workspace set up around Agent Chat, Popcorn on the web can't open a Routine.
 
 ## Pick a Routine Template
 
