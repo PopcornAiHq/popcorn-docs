@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/complete-setup-step
 title: complete_setup_step
-order: 305
+order: 304
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-25
 summary: >
   Complete one step of a Routine's setup that asks for a value, as its card on
   the Today tab in Popcorn does.

@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/copy-routine-template
 title: copy_routine_template
-order: 306
+order: 305
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-25
 summary: >
   Give a Routine its own named copy of the Routine Template it runs.
 concepts: [copying-a-template, versions]

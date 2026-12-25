@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/read-message
 title: read_message
-order: 352
+order: 348
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-23
+updated: 2026-12-25
 summary: >
   One message in a Routine, in full: its whole text, a line per attachment or
   other part, its reply count and its reactions.

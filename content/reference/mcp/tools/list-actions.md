@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-actions
 title: list_actions
-order: 332
+order: 328
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-25
 summary: >
   List the Actions a person can take on one of a Routine's items now: the
   buttons Popcorn shows on it, each with the Status it moves the item to.

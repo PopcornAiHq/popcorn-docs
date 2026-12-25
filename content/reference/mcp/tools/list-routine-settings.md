@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-routine-settings
 title: list_routine_settings
-order: 339
+order: 335
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-25
 summary: >
   List a Routine's settings, set or not: what its template lets this Routine
   change on its own.

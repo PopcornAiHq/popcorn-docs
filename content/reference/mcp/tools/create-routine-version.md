@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/create-routine-version
 title: create_routine_version
-order: 312
+order: 310
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-25
 summary: >
   Save changes as the next version of the Routine's own copy of its Routine
   Template.

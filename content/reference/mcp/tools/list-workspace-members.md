@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-workspace-members
 title: list_workspace_members
-order: 346
+order: 342
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-25
 summary: >
   List the members of this workspace, alphabetically by name.
 concepts: []

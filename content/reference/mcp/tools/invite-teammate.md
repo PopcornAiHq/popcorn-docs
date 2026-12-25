@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/invite-teammate
 title: invite_teammate
-order: 331
+order: 327
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-25
 summary: >
   Invite someone to this workspace, with a message waiting for them.
 concepts: []

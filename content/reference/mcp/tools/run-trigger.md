@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/run-trigger
 title: run_trigger
-order: 356
+order: 351
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-25
 summary: >
   Run one of a Routine's schedules now, with the inputs it runs with on
   schedule.

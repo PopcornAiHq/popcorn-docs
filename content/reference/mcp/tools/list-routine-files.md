@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-routine-files
 title: list_routine_files
-order: 338
+order: 334
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-17
+updated: 2026-12-25
 summary: >
   List the files of a version of a Routine's template, with each file's size
   and sha256.

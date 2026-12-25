@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-messages
 title: list_messages
-order: 336
+order: 332
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-23
+updated: 2026-12-25
 summary: >
   A Routine's top-level messages, newest first, or one thread's replies, for
   reading history.

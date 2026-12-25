@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/create-rows
 title: create_rows
-order: 313
+order: 311
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-22
+updated: 2026-12-25
 summary: >
   Add rows to one of a Routine's tables.
 concepts: [tables]
