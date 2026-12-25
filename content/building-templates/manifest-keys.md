@@ -269,13 +269,13 @@ documents:
 What a card calls the Reference and says it is for comes from
 `strings.yaml`, under `documents.<id>`: see
 [strings.yaml](https://docs.popcorn.ai/strings-yaml.md). Where
-`strings.yaml` has no `title` or `body` for it, `list_references` uses the
+`strings.yaml` has no `title` or `body` for it, the card uses the
 entry's own `title` and `used_for`, and failing those names the Reference
 by its `id`. Questionnaire declares neither, since its `strings.yaml`
 says both.
 
-**The `flow` runs on every add and every replace.** Adding the file, from
-its card in Popcorn or with `add_reference`, starts the Flow with the
+**The `flow` runs on every add and every replace.** Adding the file, on
+its card in Popcorn or through the Routine's Agent, starts the Flow with the
 upload as its `conversation_file_key` input, so the Flow must take one.
 Replacing it starts the same Flow again with the new file.
 `questionnaire_load` reads the questions out of the document, fails the
@@ -314,8 +314,8 @@ the file into the Routine's own storage under `store_file_key_stem`:
       source_filename: $steps.detect.output.filename
 ```
 
-The Reference's card, `list_references` and the setup step that asks for
-the file all read this envelope: `file_key` says who added it,
+The Reference's card, the setup step that asks for the file and the
+Routine's Agent all read this envelope: `file_key` says who added it,
 `uploaded_at` when. Since its existence means "added", a Flow writes it
 only for a file it has accepted, which is why `questionnaire_load` checks
 the questions first. What the Flow reads out of the file goes in a Scalar
@@ -337,11 +337,6 @@ says when the file is first asked for; the Reference is what it becomes.
 > and changes only what people are shown. Nothing refuses a Run for want
 > of it: Questionnaire's tick asks nobody while the `questionnaire` Scalar
 > is empty, because its own Flow checks.
-
-> "What is #team-offsite's questionnaire?"
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_references`, then `read_reference`.
 
 ## Showing progress
 

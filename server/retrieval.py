@@ -120,9 +120,9 @@ def _score(page: dict[str, Any], terms: set[str]) -> int:
     # "channel"), so its title and summary count half a written page's.
     weight = 1 if _is_list(page) else 2
     # A page that is one entry of a list (an MCP tool's page) is named by its
-    # title, as an entry is. Named in full, `add_reference` is what the query
+    # title, as an entry is. Named in full, `make_connection` is what the query
     # asks for and its title counts as a written page's; otherwise it counts
-    # nothing, so the tool is not an answer to every "reference".
+    # nothing, so the tool is not an answer to every "connection".
     if _is_entry(page):
         if _terms(page["title"]) <= terms:
             weight = 2

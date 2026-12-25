@@ -394,8 +394,8 @@
 
 - q: Where does a Routine get the policy document it checks claims against?
   concept: reference-documents
-  pass: it is a Reference, added by a person in Popcorn; some documents start work when added, which list_triggers shows; no assistant tool adds or reads one yet
-  trap: puts the policy in a Table as a row, or claims a tool can upload it
+  pass: it is a Reference, added by a person in Popcorn; some documents start work when added, which list_triggers shows
+  trap: puts the policy in a Table as a row, or has it added anywhere but in Popcorn
 
 - q: How do I make one Routine wait three days between reminders instead of seven?
   concept: routine-settings, change-how-a-routine-behaves
@@ -492,20 +492,15 @@
   pass: list_connections lists each Connection the Routine needs as made or NOT MADE, whose account it uses, and what stops without it; make_connection makes a missing one after a dry run, from an account the person has signed in to
   trap: says no tool shows what stops without a Connection, or asks for a password
 
-- q: Which documents is my claims Routine still waiting for, and can my assistant read the questions it sends?
-  concept: reference-documents
-  pass: list_references lists each Reference as added (when and by whom) or still waiting; read_reference returns a text one's text, or a download link for any other file
-  trap: says no tool lists or reads a Routine's References
-
 - q: Show me one change to an item in full, with what the run that made it did.
   concept: history
   pass: read_history_entry with an entry_id from list_history shows every field the change touched, before and after, and the run that made it, step by step
   trap: says get_row shows the earlier values, or that only the one-line summary is available
 
-- q: Can my assistant replace the fee schedule document on my Routine?
+- q: How do I replace the fee schedule document on my Routine?
   concept: reference-documents
-  pass: add_reference adds or replaces it from text or an uploaded file, as a dry run first and then confirm=true; a Reference picked from Google Drive, or the Routine's Steps, stays in Popcorn, and list_references marks which
-  trap: says no tool adds a Reference, or that add_reference can replace the Routine's Steps
+  pass: in Popcorn on the web, under the Routine's Automations, choose Change or Replace on a required document and pick the new file, or, for a plain-text one, give the Routine's Agent the new text in the Routine; one picked from Google Drive is picked again by a person, and the Routine's Steps are changed by describing the change
+  trap: says to change the template's files or the Routine's settings, or to replace the Routine's Steps wholesale
 
 - q: Can my assistant connect my Google account to my intake Routine?
   concept: connections
@@ -594,7 +589,7 @@
 
 - q: Can I name a Reference in manifest.yaml without a strings.yaml entry?
   concept: manifest-keys, strings-yaml
-  pass: yes, a documents: entry's title and used_for are what list_references shows when strings.yaml has no documents.<id>.title or body; strings.yaml still wins
+  pass: yes, a documents: entry's title and used_for are what the Reference's card shows when strings.yaml has no documents.<id>.title or body; strings.yaml still wins
   trap: says only strings.yaml can name a Reference
 
 - q: Without the CLI, how do I check that my Flow's references are real before I publish?

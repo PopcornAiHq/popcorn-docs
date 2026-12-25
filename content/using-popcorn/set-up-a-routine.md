@@ -6,10 +6,10 @@ group: Getting started
 summary: >
   Setting up a Routine from the Questionnaire template: pick it with
   list_routine_templates, create it with create_routine, check what's left
-  with open_setup, connect Gmail with make_connection, add the questionnaire
-  with add_reference, set the reply-by date with complete_setup_step, add a
-  recipient with create_rows, find what starts its work with list_triggers,
-  and read the replies with list_rows.
+  with open_setup, connect Gmail with make_connection, upload the
+  questionnaire in Popcorn, set the reply-by date with complete_setup_step,
+  add a recipient with create_rows, find what starts its work with
+  list_triggers, and read the replies with list_rows.
 lede: >
   Ask your AI assistant to set up a Routine from a template, make its
   Connections and check it's ready to run.
@@ -22,7 +22,12 @@ a few questions about the offsite, such as their dietary needs, travel dates
 and which sessions they'd like to attend. It records their answers and
 follows up with anyone who hasn't answered them all.
 
-Each step below starts with a prompt you might give your assistant.
+Each step below starts with a prompt you might give your agent, except one:
+you add the questionnaire yourself, in Popcorn.
+
+> [!IMPORTANT] You need to open the Routine in Popcorn
+> Adding the questionnaire means opening `#team-offsite` in Popcorn. On the
+> web, a Workspace that shows only Agent Chat can't open a Routine.
 
 ## Pick a Routine Template
 
@@ -95,24 +100,26 @@ to use.
 
 ## Add the questionnaire Reference
 
-> "Add these offsite questions to #team-offsite:
->
-> Subject: A few questions for the offsite
->
-> 1. Do you have any dietary needs?
-> 2. Which day are you arriving, and how are you travelling?
-> 3. Which sessions would you like to attend?"
-
-> [!TIP] MCP tool call
-> Your assistant calls `add_reference` for the `questionnaire` Reference,
-> passing the questions as its `text`.
-
 The questionnaire gives the Routine a subject line for its emails and the
-questions to ask.
+questions to ask. Save yours as a plain text file, `.txt` or `.md`:
 
-> [!NOTE] From a file
-> Some assistants, such as Claude Code, can add the questionnaire from a
-> text file instead of pasting it.
+```text title="questionnaire.txt"
+Subject: A few questions for the offsite
+
+1. Do you have any dietary needs?
+2. Which day are you arriving, and how are you travelling?
+3. Which sessions would you like to attend?
+```
+
+Then add it in Popcorn:
+
+1. Open `#team-offsite`. On the web it opens on its setup checklist; on
+   iPhone, choose **Finish setting up**.
+2. On **Add your questionnaire**, which opens once Gmail is connected, choose
+   **Upload file** and pick the file.
+
+Popcorn reads the questions out of the file, then marks the step done. A
+file with no questions in it is refused, and the step stays open.
 
 ## Set the reply-by date
 
