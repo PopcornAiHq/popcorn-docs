@@ -10,7 +10,7 @@ summary: >
   Complete one step of a Routine's setup that asks for a value, as its card on
   the Today tab in Popcorn does.
 concepts: [set-up-a-routine]
-used_with: [mcp/tools/open-setup, mcp/tools/make-connection, mcp/tools/add-reference]
+used_with: [mcp/tools/open-setup, mcp/tools/make-connection]
 ---
 
 [writes] [destructive] [dry run]
@@ -21,7 +21,7 @@ complete_setup_step(routine_id, step, value, confirm=False, run_key=None, plan_i
 
 **Values.** The value is a setting its work needs (a reply-by date, a waiting period) or a booking page's link. [`open_setup`](https://docs.popcorn.ai/mcp/tools/open-setup.md) lists the steps and what each asks for. Giving a step another value later replaces the first.
 
-**Checks.** The step runs its own checks, and marks itself done when it passes. A refusal comes back in the step's own words, and the step isn't done; a run may have saved part of its work before it failed, so read `open_setup` before trying again. The answer is the step's outcome and the setup checklist as it then reads; if the run hasn't finished in time, a run reference instead, and `open_setup` shows the step once it's done. A step whose work needs a Connection that isn't made yet is refused until [`make_connection`](https://docs.popcorn.ai/mcp/tools/make-connection.md) makes it. A Connection step is made with `make_connection`, and a document step with [`add_reference`](https://docs.popcorn.ai/mcp/tools/add-reference.md). Workspace admins and members of the Routine only; an archived Routine can't be changed.
+**Checks.** The step runs its own checks, and marks itself done when it passes. A refusal comes back in the step's own words, and the step isn't done; a run may have saved part of its work before it failed, so read `open_setup` before trying again. The answer is the step's outcome and the setup checklist as it then reads; if the run hasn't finished in time, a run reference instead, and `open_setup` shows the step once it's done. A step whose work needs a Connection that isn't made yet is refused until [`make_connection`](https://docs.popcorn.ai/mcp/tools/make-connection.md) makes it. A Connection step is made with `make_connection`, and a document is added on its card in Popcorn. Workspace admins and members of the Routine only; an archived Routine can't be changed.
 
 **Dry run.** Without `confirm=true` this is a dry run that saves nothing and gives a `run_key`. A dry run isn't required first: `confirm=true` without a `run_key` sets the step to the value given. A `run_key` runs once: calling again with it finds the run it started.
 
