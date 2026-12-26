@@ -41,5 +41,5 @@ Saved. Your notification settings now:
 - Email: on
 - Urgent: delivery now; channels email, and a Slack DM if your workspace connected Slack; escalate none
 - Needs you: delivery now; channels slack (yours); escalate none
-- Following: delivery email_cadence; group_by thread; detail lines; channels email, and a Slack DM if your workspace connected Slack; escalate none
+- Following: delivery now; channels email, and a Slack DM if your workspace connected Slack; escalate none
 ```

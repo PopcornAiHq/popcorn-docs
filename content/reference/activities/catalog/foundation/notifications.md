@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-11-25
+updated: 2026-12-26
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -73,6 +73,8 @@ their settings let nothing be sent for it.
 |---|---|---|
 | `user_id` | string | The person's user id. |
 | `line` | string | The one short line they read in their notifications. |
+| `told` | list of string | Following only: every answer this line tells them of, as `<ask key>@<Answered At>` (with `#<who answered>` after it when no reply carries the answer). A key already told, or one sharing its answer (all after its last `@`) with a told one, notifies nobody again. |
+| `told_at` | string, optional | Following only: the newest Answered At among `told`. A loop row of theirs on this post that moved at or after it is this answer's own loop, and its notification is the only one. |
 
 `NotificationPost`:
 
@@ -80,6 +82,7 @@ their settings let nothing be sent for it.
 |---|---|---|
 | `post_id` | string | The post's message id, in the run's conversation. |
 | `rev` | integer, optional | The revision of what `on` was read from (a store row's `_rev`), which only grows. A step handed an older revision than the one last applied to this post leaves it alone, so overlapping runs cannot apply out of order. Omitted: always applied. |
-| `section` | `urgent` / `needs_you` | The section its rows sit in. |
+| `section` | `urgent` / `needs_you` / `following` | The section its rows sit in. `urgent` and `needs_you` say whose move it is (a loop) and resolve only loop rows; `following` tells the asker of an answer (`told`), resolves nothing, and never notifies over a loop on them. |
+| `everyone` | boolean | For a post that was deleted: resolve every loop row of the post not in `on`, and delete its Following rows (their line quotes the deleted words). |
 | `on` | list of NotificationPerson | Everyone the post is on now. Empty resolves the rows of everyone it was on. |
 | `own` | list of string | Those of `on` it is on by their own doing: no notification is created for them. |
