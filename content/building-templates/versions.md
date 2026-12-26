@@ -30,21 +30,12 @@ template, which `#team-offsite` runs, adding a `Team`
 [Column](https://docs.popcorn.ai/table-columns.md) to its `recipients`
 [Table](https://docs.popcorn.ai/tables.md). Publishing takes the
 [Popcorn CLI](https://docs.popcorn.ai/cli.md), which you can run yourself or
-have an agent with a terminal run. Your agent can also read the files and
-check the Install for you, and those steps have a prompt you might give it.
+have an agent with a terminal run. Your agent can also check the Install for
+you, and that step has a prompt you might give it.
 
-## Read the files
+## Check out the files
 
-> "Show me the Manifest of #team-offsite's template."
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_routine_files`, then `read_routine_file` for
-> `manifest.yaml`.
-
-The listing's header names the Copy and the Version edits are based on,
-the Copy's Head.
-
-To edit them, check the Head out to disk:
+Check out the Copy's Head, the Version edits are based on:
 
 ```bash
 popcorn app checkout --channel '#team-offsite'
@@ -130,9 +121,9 @@ computed against an older Version would drop whatever the Versions in
 between changed. A
 Routine's own Version lags the Head while an Install has not landed, and
 for good on a Routine that takes no updates; that is why
-`popcorn app checkout` and `list_routine_files` read the Head of a Copy by
-default. If someone else publishes to the Copy after your Checkout, check
-out again and redo the edits.
+`popcorn app checkout` reads the Head of a Copy by default. If someone else
+publishes to the Copy after your Checkout, check out again and redo the
+edits.
 
 ### What a Publish refuses
 
@@ -190,8 +181,8 @@ Publish for its reach.
 A Version is identified two ways: by its **semver on its Copy**, the
 Manifest's `version:`, which you choose, and by a **digest** of its files,
 which you do not. Popcorn's version and each Copy are separate series, so two
-Copies can each hold a `1.0.1`. The number the CLI and MCP print as a
-Version's id (`version: 913`) is a third handle, assigned by Popcorn. A
+Copies can each hold a `1.0.1`. The number the CLI prints as a
+Version's id (`version 913`) is a third handle, assigned by Popcorn. A
 Publish has four outcomes:
 
 | What you send | What happens |
@@ -208,12 +199,12 @@ So a mistake is corrected by publishing forward, never by editing, and
 nothing moves a Routine back to an earlier Version. An old Version cannot be
 republished byte for byte, because its digest is taken: bump the Version and
 change something — the Manifest's `changelog:` saying why is the honest
-change. An old Version can be read back, by its id or its semver, with
-`list_routine_files` and `read_routine_file`'s `version`. Version ids are
-the numbers a Publish and `list_routine_files` print; nothing lists a
-Copy's past Versions. To make old content current again, take a
-fresh read of the Head, put the old files over it — deleting any file the old
-Version lacked — and publish forward with a bump.
+change. An old Version can be read back by its id, with
+`popcorn app checkout --version <id>`. `popcorn app publish` prints each
+Version's id as it publishes it; nothing lists a Copy's past Versions. To
+make old content current again, take a fresh read of the Head, put the old
+files over it — deleting any file the old Version lacked — and publish
+forward with a bump.
 
 ## Installing
 

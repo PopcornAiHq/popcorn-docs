@@ -22,12 +22,9 @@ page reads the Flows of the
 [Questionnaire template](https://docs.popcorn.ai/questionnaire-template.md),
 the template behind `#team-offsite`.
 
-> "Show me the Flows #team-offsite runs, and read me ask_recipient."
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_routine_files`, then `read_routine_file`.
-
-Questionnaire has seven, one YAML file each:
+Questionnaire has seven, one YAML file each, which
+[a Checkout](https://docs.popcorn.ai/questionnaire-template.md#read-its-files)
+writes to your computer:
 
 | Flow | Started by | What it does |
 |---|---|---|

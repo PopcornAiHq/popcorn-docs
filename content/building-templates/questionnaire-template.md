@@ -24,19 +24,8 @@ small on purpose, so it is the template to read before you
 
 ## Read its files
 
-> "List the files #team-offsite's template is made of, and read its
-> `manifest.yaml`."
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_routine_files`, then `read_routine_file` for
-> `manifest.yaml`.
-
-Your assistant lists the
-[Version](https://docs.popcorn.ai/versions.md) of the template the
-[Routine](https://docs.popcorn.ai/routines.md) runs, whether it is
-Popcorn's or your Workspace's own Copy, and each file with its size.
-Reading needs no Copy. With the CLI, a Checkout writes the same files to
-disk:
+With the [Popcorn CLI](https://docs.popcorn.ai/cli.md), a Checkout writes the
+template's files to your computer. Reading needs no Copy:
 
 ```bash
 popcorn app checkout --channel '#team-offsite'

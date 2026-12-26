@@ -61,16 +61,13 @@ change.
 
 ### Read the files
 
-> "Show me #team-offsite's Schedule and everything that says how often it
-> runs."
+```bash
+popcorn app checkout --channel '#team-offsite' --dir questionnaire-original
+```
 
-> [!TIP] MCP tool call
-> Your assistant calls `list_routine_files`, then `read_routine_file` for
-> each file it needs.
-
-Your assistant reads the Version of the template the Routine runs, which
-is also the version a Copy starts from. The Schedule is one entry in
-`manifest.yaml`:
+This writes the Version of the template the Routine runs, which is also the
+version a Copy starts from. `--dir` keeps these files apart from the Copy's,
+which the next step writes. The Schedule is one entry in `manifest.yaml`:
 
 ```yaml title="manifest.yaml"
 schedules:
@@ -159,20 +156,20 @@ Routines will take it.
 
 ### Confirm the Install landed
 
-> "Has #team-offsite installed the new version? How often does its Schedule
-> run now?"
+> "Has #team-offsite installed the new version?"
 
 > [!TIP] MCP tool call
 > Your agent calls `get_routine`, waiting up to 20 seconds with
-> `wait_seconds`, then `read_routine_file` for `manifest.yaml`.
+> `wait_seconds`.
 
 Your agent reads the Routine's **Install** field, which says `installed`
 once the new Version has landed. Until then the field says why not:
 `installing`, `retrying` with its attempt count, `locked`, `failed` with its
 error, `skipped` with its reason, or `behind`, and names the next step where
-one helps. Once it has landed, the Manifest shows the one Schedule at
-`interval: 3600`. If another Install held it, or it was skipped, retry it
-with `popcorn app apply --channel '#team-offsite'`. If the Routine's template
+one helps. Once it has landed, `popcorn schedule get questionnaire-tick
+--channel '#team-offsite'` shows the Schedule's new cadence. If another
+Install held it, or it was skipped, retry it with
+`popcorn app apply --channel '#team-offsite'`. If the Routine's template
 updates are locked, unlock them first.
 
 ## A template in Popcorn's catalog — not self-serve
@@ -198,10 +195,10 @@ The Bundle is published after the deploy: one whose Flows call a new
 installable before the workers that run it exist, or a Routine created in
 that window installs cleanly and fails on its first Run. `popcorn channel
 create` resolves only templates the server already carries, and
-`list_routine_templates` is how you check that one has landed.
+`popcorn channel templates` is how you check that one has landed.
 
 > [!NOTE] Templates follow your Release Track
-> `list_routine_templates` shows what your Workspace's Release Track
+> `popcorn channel templates` shows what your Workspace's Release Track
 > (alpha, beta or stable; stable by default) can see. A template your
 > track can't see is refused with the same neutral error as a typo, and
 > the API deliberately doesn't say why. If a template you know shipped is
@@ -488,10 +485,9 @@ tells a coding agent that an edit is not a release until `app validate` and
 `AGENT.md`, which ships to every Routine on the Copy.
 
 > [!TIP] Reading an earlier Version
-> `app checkout --version <id>` writes an earlier Version of the Copy,
-> read-only, as `read_routine_file`'s `version` reads one file of it: the
-> way to recover the tree from before a bad Publish. See
-> [Versions](https://docs.popcorn.ai/versions.md).
+> `app checkout --version <id>` writes an earlier Version of the Copy, to
+> read and compare but not to publish: the way to recover the tree from
+> before a bad Publish. See [Versions](https://docs.popcorn.ai/versions.md).
 
 > [!NOTE] Copies accumulate
 > `popcorn app lines` lists the Workspace's Copies, each with its Head and
@@ -539,4 +535,4 @@ popcorn flow runs get <workflow-id> --channel <id> --include-errors
 `popcorn channel create '#chan' --template <name>` creates a Routine from a
 template, and resolves only names the server already carries. `popcorn
 channel templates` and `popcorn app list` show what your Workspace's
-Release Track can see, as `list_routine_templates` does.
+Release Track can see.

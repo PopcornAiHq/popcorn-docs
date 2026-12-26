@@ -68,25 +68,24 @@ retained*.
 
 ## Seeing them
 
-> "What are the Steps in #team-offsite, and how many recipients are at
-> each?"
+> "What are the Steps in #team-offsite?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `get_routine`, then `get_status`.
+> Your agent calls `get_routine`.
 
-Your assistant lists the Steps in order, as the **Routine steps** tab in
+Your agent lists the Steps in order, as the **Routine steps** tab in
 Popcorn does:
 
 - each Step's kind and name, and the ways an Item leaves it on its own;
 - each Review's reason and choices, where each leads, and which are made
   only in Popcorn;
 - in a Routine whose Steps are its own, the
-  [Version](https://docs.popcorn.ai/versions.md) of them that is installed;
-- how many Items are at each Step.
+  [Version](https://docs.popcorn.ai/versions.md) of them that is installed.
 
 > [!TIP] Filtering by Step
-> Each Step shows its Status value. Ask your assistant for the Items at a
-> Step, and it filters on that value.
+> Each Step shows its Status value. Ask your agent for the Items at a Step,
+> and it calls `list_rows` with a filter on that value, which also counts
+> them.
 
 ## Changing them
 

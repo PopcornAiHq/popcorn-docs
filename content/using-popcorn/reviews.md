@@ -7,8 +7,9 @@ summary: >
   A Review is where a person makes the call instead of Popcorn: the Item
   waits, says why, and gives a few choices of where it goes next. In a
   Routine with Steps it is one kind of Step. Approval is one kind of Review,
-  and its passing Outcome. get_status lists what is waiting and why;
-  take_action takes a choice, except one that opens a form in Popcorn.
+  and its passing Outcome. get_routine shows each Review's reason, and
+  list_rows finds the Items waiting at one; take_action takes a choice,
+  except one that opens a form in Popcorn.
 lede: >
   A Review is where a person, not Popcorn, makes the call: the Item waits,
   says why, and offers a few choices of where it goes next.
@@ -50,7 +51,7 @@ a fit" or "already done".
 
 ## What is waiting
 
-Ask your assistant which Items need a person; see
+Ask your agent which Items need a person; see
 [Find what is waiting](https://docs.popcorn.ai/work-a-routines-items.md#find-what-is-waiting).
 
 > [!TIP] In Popcorn

@@ -7,9 +7,9 @@ summary: >
   A Routine's Instructions say in plain language what its Agent should do
   and how: how to word a follow-up, when to ask a person first, what each
   Step asks.
-  get_instructions reads them all at once, each part with where it came from
-  and what changes it: update_routine_setting for wording that is a setting,
-  the Routine's Agent in Popcorn for its Steps, Popcorn for the rest.
+  Your agent reads the settings among them with list_routine_settings and
+  what people told the Agent with list_memories, and changes a setting with
+  update_routine_setting; ask the Routine's Agent for the rest.
 lede: >
   A Routine's Instructions say in plain language what it should do and how,
   from the wording of a follow-up to when to ask a person.
@@ -53,14 +53,26 @@ Instructions come from more than one place:
 
 ## Reading them
 
-> "What instructions is #team-offsite working from?"
+> "Show me the prompts #team-offsite works from, and what people have told its
+> Agent."
 
 > [!TIP] MCP tool call
-> Your assistant calls `get_instructions`.
+> Your agent calls `list_routine_settings`, then `get_routine_setting` for
+> each prompt. For what people told the Agent it calls `list_memories`, then
+> `get_memory` for a long one.
 
-Your assistant reads all of a Routine's Instructions at once, grouped by
-where they live. For each part it says whether it is the template's or was
-changed for this Routine, and how to change it:
+Your agent reads two parts of a Routine's Instructions itself:
+
+- **Wording that is a Routine Setting**, notes for an Agent included: the
+  whole text, and whether it was changed from the template's default.
+- **What people told the Agent**, most recently changed first.
+
+For the rest, such as what each Step asks, ask the Routine's Agent, in the
+Routine: "what instructions are you working from?" `#team-offsite`'s Agent can
+read every part; some Routines' Agents can't. Your agent can put the question
+to it for you: see [Talking to it](https://docs.popcorn.ai/agent.md#talking-to-it).
+
+Each part is changed in its own place:
 
 | Part | Changed by |
 |---|---|
@@ -72,19 +84,10 @@ changed for this Routine, and how to change it:
 | Each Step's note, wording, questions and deadlines | the Agent, when someone in the Routine describes the change |
 | The template's guide | a Routine [Member](https://docs.popcorn.ai/members.md), in Popcorn |
 
-For `#team-offsite`, that is two prompt files, one for reading the
-questionnaire and one for reading each reply, and the template's guide. Its
+For `#team-offsite`, the Instructions are two prompt files, one for reading
+the questionnaire and one for reading each reply, and the template's guide. Its
 template reads no notes for an Agent, and its Steps come with the template
 and carry no Instructions of their own.
-
-> [!TIP] One Step in full
-> In a Routine whose Steps are its own, each Step is summarised. Name one
-> Step, by its name or its Status value, to see its Instructions in full.
-
-> [!NOTE] Personal data
-> On a Workspace that guards personal data, what people told the Agent
-> shows only its kind and date, not what was said, since it can name a
-> client.
 
 ## Changing them
 

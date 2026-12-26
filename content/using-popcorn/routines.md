@@ -7,8 +7,8 @@ summary: >
   A Routine is one piece of ongoing work Popcorn runs for you, such as claims
   intake, made from a Routine Template. An agent finds Routines with
   list_routines, reads one with get_routine — its template, the Version it
-  runs, whether the latest Install landed, its Connections — and lists the
-  templates one can start from with list_routine_templates. `popcorn channel
+  runs, whether the latest Install landed, its Connections. `popcorn channel
+  templates` lists the templates one can start from, and `popcorn channel
   create --template` starts a new one.
 lede: >
   A Routine is a piece of ongoing work Popcorn runs for you, such as claims
@@ -89,17 +89,12 @@ Steps, because its home Workspace manages them.
 
 ## Starting one
 
-> "Which templates can I start a Routine from?"
-
-> [!TIP] MCP tool call
-> Your agent calls `list_routine_templates`.
-
-Your agent lists the templates this Workspace can start a Routine from, each
-with what it does and the Connections it needs. The
-[Popcorn CLI](https://docs.popcorn.ai/cli.md) then creates the Routine, with
-the template's short name:
+The [Popcorn CLI](https://docs.popcorn.ai/cli.md) lists the templates this
+Workspace can start a Routine from, each with its short name and what it
+does, and creates the Routine from the one you name:
 
 ```bash
+popcorn channel templates
 popcorn channel create team-offsite \
   --template questionnaire --type private_channel
 ```
