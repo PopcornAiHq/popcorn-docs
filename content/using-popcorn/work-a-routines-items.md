@@ -120,8 +120,9 @@ and acts once you agree.
 > [!NOTE] A Status that doesn't move
 > The Action applies in the background, and the Routine can still refuse it,
 > such as when the Item changed meanwhile. The Row doesn't say so: if an
-> Action that moves the Status hasn't moved it after about a minute, it may
-> have been refused or have failed. To see why, read its Run with the CLI:
+> Action that moves the Status hasn't moved it after about a minute, its Run
+> may still be going, or may have failed or been refused. To see which, read
+> the Run with the CLI:
 > [Debug a failed Run](https://docs.popcorn.ai/debugging-a-failed-run.md).
 
 If you ask again after the reply-by date has passed, the next Run marks
