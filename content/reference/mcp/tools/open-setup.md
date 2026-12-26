@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/open-setup
 title: open_setup
-order: 339
+order: 334
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

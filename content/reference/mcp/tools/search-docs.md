@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/search-docs
 title: search_docs
-order: 346
+order: 341
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

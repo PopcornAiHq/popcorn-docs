@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/read-history-entry
 title: read_history_entry
-order: 342
+order: 337
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

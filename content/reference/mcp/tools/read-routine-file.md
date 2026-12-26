@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/read-routine-file
 title: read_routine_file
-order: 344
+order: 339
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

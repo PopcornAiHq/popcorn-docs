@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/get-status
 title: get_status
-order: 320
+order: 316
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-25
+updated: 2026-12-26
 summary: >
   Where a Routine stands: what its template reports, how many items are at
   each Status, and what is waiting for a person.

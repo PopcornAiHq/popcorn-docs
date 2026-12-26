@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/take-action
 title: take_action
-order: 352
+order: 347
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
