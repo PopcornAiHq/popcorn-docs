@@ -185,7 +185,7 @@ Outputs: {"asked": [],
 - **`list_history` with `run`** in place of `row_id` follows one Run: how it
   is going or how it ended, with its failure message, and the Items it
   changed, or what it did when it changed none. It takes the Run reference
-  `run_trigger` and `list_runs` return.
+  `take_action` and `list_runs` return.
 
 > [!NOTE] Where History stops
 > A Run is listed under an Item only when it wrote to that Item, so a Run
@@ -270,27 +270,30 @@ with `mode: wait` fails with it.
 > "Is #team-offsite's schedule running?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `list_triggers`, then `get_routine`.
+> Your agent calls `list_runs` with `status: all`, then `get_routine`, and
+> `read_routine_file` for `manifest.yaml`.
 
-`list_triggers` shows each Schedule's cadence and the Flow it starts, and
-says when one is paused. Questionnaire's tick is `overlap: skip`, so a pass
-that runs past fifteen minutes skips the next fire. A Schedule whose Flow
-was renamed is dropped at Install, with no error — see
-[a Flow's identity is its name](https://docs.popcorn.ai/flow-grammar.md#a-flow-s-identity-is-its-name) —
-so a Schedule missing from the list is one the Manifest no longer installs.
+`list_runs` shows each Run's Flow and when it started. A Schedule that is
+running shows as Runs of its Flow at its cadence, with nothing said about
+what started them; a Run from anything else says. The Manifest gives the
+cadence and the Flow. Questionnaire's tick is `overlap: skip`, so
+a pass that runs past fifteen minutes skips the next fire. A Schedule whose
+Flow was renamed is dropped at Install, with no error — see
+[a Flow's identity is its name](https://docs.popcorn.ai/flow-grammar.md#a-flow-s-identity-is-its-name).
 
-> "Run #team-offsite's Schedule now."
+The CLI shows whether a Schedule is paused, and runs one now with the
+inputs it runs with on schedule. Most Routines' Agents can do both too (see
+[Triggers](https://docs.popcorn.ai/triggers.md#running-a-schedule-now)).
 
-> [!TIP] MCP tool call
-> Your assistant calls `list_triggers`, then `run_trigger`.
+```bash
+popcorn schedule get questionnaire-tick --channel <channel>
+popcorn schedule trigger questionnaire-tick --channel <channel>
+```
 
-`run_trigger` runs the Schedule once now, with the inputs it runs with on
-schedule, and only a Schedule the Routine's template declares. When a Run
-of the Schedule is already going, nothing new starts. A started Run comes
-back with its reference, for `get_run`.
+[Schedules, Webhooks and Trigger Reports](#schedules-webhooks-and-trigger-reports)
+has the details of both.
 
 **From a Webhook.** Questionnaire has none. For a template that does,
-`list_triggers` lists its Webhooks and the Flow each starts, and
 `list_runs` marks a Run a Webhook started `by a webhook`. A
 Delivery that started no Run at all is read only in the CLI.
 
@@ -301,10 +304,9 @@ the first accepted copy, and repeats do not extend it. When replaying a
 payload, change a field that is not part of the identity your Flow merges
 on.
 
-**From anything.** `list_triggers` lists everything that starts work in
-the Routine: its Schedules, Webhooks, messages and documents, each with the
-Flow it starts. A Flow none of them starts runs only when something runs it
-directly, or from a State or another Flow.
+**From anything.** A Schedule, a Webhook, a message or a document each
+starts the Flow the template gives it. A Flow none of them starts runs only
+when something runs it directly, or from a State or another Flow.
 
 ## Which Version the Run ran
 
@@ -386,11 +388,11 @@ The Version one Run pinned is read only in the CLI.
    > "Ask Jane again in #team-offsite."
 
    > [!TIP] MCP tool call
-   > Your assistant calls `list_actions`, then `take_action`.
+   > Your agent calls `take_action` with `ask_again`.
 
-   For a scheduled Flow, run the Schedule now (see "A Run that never
-   started"). A direct Run with the failed Run's inputs, and a Webhook
-   payload, are sent from the CLI.
+   For a scheduled Flow, wait for its next Run, or run the Schedule now
+   from the CLI (see "A Run that never started"). A direct Run with the
+   failed Run's inputs, and a Webhook payload, are sent from the CLI too.
 6. Confirm the effect, not the Outcome: read the Rows the Run should have
    written. For Ask again, Jane's Row should be back at *Waiting*, with
    `Follow Ups` at 0, and the next pass should follow up. A Run can succeed
@@ -403,8 +405,8 @@ The Version one Run pinned is read only in the CLI.
 
 Webhook Deliveries, sending a Webhook a payload, running a Flow directly
 with chosen inputs, a Run's full timeline and Activity failures, the
-Version one Run pinned and a Schedule's fire counts have no MCP equivalent
-today; the rest is the CLI form of the steps above.
+Version one Run pinned, whether a Schedule is paused, its fire counts and
+running it now have no MCP equivalent today; the rest is the CLI form of the steps above.
 
 The CLI calls a Routine a *channel*: its commands take one as `--channel`, a
 `#name` or a UUID, and the examples write `<channel>`.

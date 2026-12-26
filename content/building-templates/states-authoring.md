@@ -241,19 +241,21 @@ next pass, because a blank `Last Asked` is due at once.
 > staff Transitions carry `cta:` buttons and that has no `cta_apply` Flow:
 > see [the Publish checks](#the-publish-checks).
 
-### Take one from your assistant
+### Take one from your agent
 
 > "Jane answered at standup. Mark Jane as answered."
 
 > [!TIP] MCP tool call
-> Your assistant calls `list_rows` to find Jane's Row, `list_actions` to
-> see what it offers, then `take_action`.
+> Your agent calls `list_rows` to find Jane's Row, then `take_action`.
 
-`list_actions` reads the Row's `CTAs` Column, the buttons the last
-projection offered, and names the Status each one lands on. An assistant
-can take only an Action that a press completes: `route: deterministic`
-with `ui: button`, which all three of Questionnaire's are. Others are
-listed and marked "in Popcorn", and `take_action` refuses them.
+`take_action` reads the Row's `CTAs` Column, the buttons the last
+projection offered, and takes only one of those. Asked for another, it
+changes nothing and lists the ones the Row does offer, each with the name
+to take it by and the Status it lands on. An agent can take an Action that
+a press completes, `route: deterministic` with `ui: button`, which all
+three of Questionnaire's are, or one whose fields it can fill in, with
+`ui: input`. Others are listed marked "in Popcorn", and `take_action`
+refuses them.
 
 ## The guard that keeps an Action from landing under a pass
 

@@ -4,11 +4,10 @@ title: Review what needs you
 order: 11
 group: Common tasks
 summary: >
-  Reviewing what needs you: see what is waiting and why with get_status; find
-  the recipients or other Items at a Review, or still open, with list_rows,
-  filtering by Status; read one with get_row; see the choices it offers with
-  list_actions and take one with take_action; correct Rows with update_row;
-  and run a scheduled Trigger now with run_trigger.
+  Reviewing what needs you: see what is waiting and why, and the choices
+  it offers, with get_status; find the recipients or other Items at a Review,
+  or still open, with list_rows, filtering by Status; read one with get_row;
+  take an Action on it with take_action; and correct Rows with update_row.
 lede: >
   See what is waiting on you in a Routine, make the call, and correct anything
   that's wrong.
@@ -89,9 +88,11 @@ who or what made it and why, and the work that made it. See
 > "What can I do about Jane?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `list_actions`.
+> Your agent calls `get_row`: the Row's `CTAs` Column holds the Item's
+> buttons. Some Routines show the buttons of an Item that needs a person
+> only in `get_status`.
 
-Your assistant lists the Actions the Item offers now, given its Status, each
+Your agent reads the Actions the Item offers now, given its Status, each
 with the Status it moves the Item to. At *No response* those are the
 Review's three choices ([Reviews](https://docs.popcorn.ai/reviews.md)).
 
@@ -123,7 +124,7 @@ them *No response* again, so
 
 > [!NOTE] All or nothing
 > If one of the Items you name doesn't offer the Action now, nothing is done
-> to any of them.
+> to any of them, and your agent is told which Actions that Item does offer.
 
 ## Fix what is wrong
 
@@ -156,11 +157,7 @@ Routine's work and its Actions change that. See
 
 ## Run the Routine's work now
 
-> "Send #team-offsite's due follow-ups now, don't wait for the next check."
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_triggers`, then `run_trigger`, then `get_run`.
-
-Your assistant runs the Routine's Schedule now, as
-[Triggers](https://docs.popcorn.ai/triggers.md#running-a-schedule-now)
-describes.
+To send `#team-offsite`'s due follow-ups without waiting for its next check,
+ask the Routine's [Agent](https://docs.popcorn.ai/agent.md), in the Routine,
+to run its [Schedule](https://docs.popcorn.ai/triggers.md#running-a-schedule-now)
+now.

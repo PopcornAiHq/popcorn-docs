@@ -6,9 +6,9 @@ group: How a Routine works
 summary: >
   A Trigger is how work arrives in a Routine: on a Schedule, from a message
   posted in it, from a document added to it, or from another system posting to
-  it. list_triggers shows each one and whether it is paused; run_trigger runs
-  a Schedule now, without waiting for its time, for real. A
-  Schedule's cadence can be a Routine Setting.
+  it. In Popcorn, Automations shows the work a Routine does and how often, and
+  most Routines' Agents can say what starts it, or run a Schedule now, for
+  real. A Schedule's cadence can be a Routine Setting.
 lede: >
   A Trigger is how work arrives in a Routine: on a Schedule, from a message or
   document, or from another system.
@@ -65,37 +65,28 @@ up to ten people you name at once; more, it shows you first.
 
 ## Seeing them
 
-> "What starts the work in #team-offsite?"
+Once a Routine's setup is finished, open it in Popcorn on the web and choose
+**Automations**. The work the Routine does is listed under the
+[Connection](https://docs.popcorn.ai/connections.md) it uses, with how often
+it runs: `#team-offsite` emails new recipients *Every 15 minutes*.
 
-> [!TIP] MCP tool call
-> Your assistant calls `list_triggers`.
-
-Your assistant lists every Trigger the Routine has, grouped by kind, with
-the work each one starts. A Schedule shows its cadence and time zone, and a
-Trigger that is paused or turned off says so.
+For everything that starts work, ask the Routine's
+[Agent](https://docs.popcorn.ai/agent.md) in the Routine: "what starts your
+work?" Most Routines' Agents can list every Trigger, with a Schedule's
+cadence and time zone, and say which are paused or turned off.
 
 > [!NOTE] The address stays hidden
-> The address another system posts to is never shown: anyone holding it can
-> send the Routine work, so it is treated like a password.
+> The Agent never shows the address another system posts to: anyone holding
+> it can send the Routine work, so it is treated like a password.
 
 ## Running a Schedule now
 
-> "Run #team-offsite's Schedule now."
-
-> [!TIP] MCP tool call
-> Your assistant calls `run_trigger`, then `get_run` to follow the Run.
-
-Your assistant runs one of the Routine's Schedules now, with the inputs it
-runs with on schedule. Its next scheduled Run still happens.
+To run a Schedule without waiting for its time, ask the Routine's Agent in
+the Routine: "run your Schedule now." Most Routines' Agents say what will
+run, and start it once you agree. The Schedule's next Run still happens.
 
 The work is real: posts, emails and changes to Items happen as they would
-on schedule. So your assistant runs it at once only when you asked for that
-Schedule to run; otherwise it shows you what will run first. It can then
-tell you how the Run is going or how it ended, and which Items it changed.
-
-> [!WARNING] A timeout may still have run
-> Each confirmed call starts a Run: one that timed out may still have
-> started, so check before sending it again.
+on schedule.
 
 > [!NOTE] What can run this way
 > Only the Schedules a Routine's template declares. A message, document or

@@ -55,12 +55,14 @@ feature — and read the few topics that come back.
 > "That's finished — mark it done."
 
 > [!TIP] MCP tool call
-> Your assistant calls `list_actions`, then `take_action`.
+> Your agent calls `take_action` with `set_state`, the name of a topic's one
+> Action, or with its button's label. Asked for any other, `take_action`
+> changes nothing and names the one the topic offers.
 
 A topic offers **one**
 [Action](https://docs.popcorn.ai/actions-and-status.md), and where the
 topic already stands decides which way it goes: **Mark done** while it is
-on the map, **Reopen** once it is closed. Your assistant never picks
+on the map, **Reopen** once it is closed. Your agent never picks
 between two verbs — it takes the Action the topic offers.
 
 Mark done closes the topic there and then and records which

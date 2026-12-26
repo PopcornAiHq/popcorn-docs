@@ -8,7 +8,7 @@ summary: >
   form to fill, an example of good work, not one of its Items. People add a
   Routine's required References in Popcorn on its setup checklist, and open
   or replace them under Automations; most Routines' Agents can do it for a
-  plain-text one. Adding some starts work, which list_triggers lists.
+  plain-text one. Adding some starts work.
 lede: >
   A Reference is a document a Routine works from, such as a policy, a price
   list or an example of good work.
@@ -41,14 +41,13 @@ and survives the template's improvements.
 
 ## Adding one can start work
 
-Adding some documents also starts work, and a Routine's
-[Triggers](https://docs.popcorn.ai/triggers.md) list those under
-**Documents**. In `#team-offsite`, adding the questionnaire reads its
-questions, and the email's subject, opening and closing, and starts a Run
-that asks anyone waiting to be asked. It is the one Reference the Routine
-requires. In a claims intake Routine, adding the sample email sets up the
-first Step's questions, and adding the agreement makes it the one sent for
-signature.
+Adding some documents also starts work: a document is one kind of
+[Trigger](https://docs.popcorn.ai/triggers.md). In `#team-offsite`,
+adding the questionnaire reads its questions, and the email's subject,
+opening and closing, and starts a Run that asks anyone waiting to be asked.
+It is the one Reference the Routine requires. In a claims intake Routine,
+adding the sample email sets up the first Step's questions, and adding the
+agreement makes it the one sent for signature.
 
 ## Which References a Routine has
 

@@ -86,8 +86,9 @@ joining it, a private one included. Without being a Member, they can:
 
 - see and finish its setup steps;
 - see and change its Routine Settings;
-- see its [Triggers](https://docs.popcorn.ai/triggers.md), and run a
-  Schedule now;
+- see its [Schedules](https://docs.popcorn.ai/triggers.md), and run one now,
+  with the [CLI](https://docs.popcorn.ai/cli/commands/schedule.md), giving
+  the Routine's ID: there, its `#name` is found only for Members;
 - see and make its Connections;
 - see whether its template has finished installing.
 
@@ -101,7 +102,7 @@ in the Workspace needs to be a Member to change a Routine.
 > [!NOTE] Name the Routine
 > A private Routine you haven't joined isn't listed when your assistant
 > lists Routines, and isn't shown in full. Name it, such as
-> `#team-offsite`, and ask for its setup, settings, Triggers or
+> `#team-offsite`, and ask for its setup, settings or
 > Connections.
 
 > [!NOTE] Your assistant has your Roles

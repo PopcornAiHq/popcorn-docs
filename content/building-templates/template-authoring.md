@@ -147,19 +147,20 @@ Confirming creates it, and `#team-offsite` starts installing it at once.
 
 ### Confirm the Install landed
 
-> "Has #team-offsite installed the new version? What starts its work now?"
+> "Has #team-offsite installed the new version? How often does its Schedule
+> run now?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `get_routine`, waiting up to 20 seconds with
-> `wait_seconds`, then `list_triggers`.
+> Your agent calls `get_routine`, waiting up to 20 seconds with
+> `wait_seconds`, then `read_routine_file` for `manifest.yaml`.
 
-Your assistant reads the Routine's **Install** field, which says
-`installed` once the new Version has landed, then shows its one Schedule
-running once an hour. Until then the field says why not: `installing`,
-`retrying` with its attempt count, `locked`, `failed` with its error,
-`skipped` with its reason, or `behind`, and names the next step where one
-helps. If the Install didn't land, because the Routine's
-template updates were locked or another Install held it, your assistant
+Your agent reads the Routine's **Install** field, which says `installed`
+once the new Version has landed. Until then the field says why not:
+`installing`, `retrying` with its attempt count, `locked`, `failed` with its
+error, `skipped` with its reason, or `behind`, and names the next step where
+one helps. Once it has landed, the Manifest shows the one Schedule at
+`interval: 3600`. If the Install didn't land, because the Routine's
+template updates were locked or another Install held it, your agent
 retries it with `install_routine`.
 
 ## A template in Popcorn's catalog — not self-serve
@@ -286,22 +287,26 @@ Three loops, and picking the right one is most of the speed. The
 check a Publish runs and lists the warnings, and the Activities reference.
 
 The **middle** loop is the Copy above: a Publish and an Install, seconds
-per turn, no deploy. While it runs:
+per turn, no deploy. To run a pass without waiting for the Schedule, ask
+the Routine's Agent, or use the CLI:
 
-> "Run #team-offsite's pass now, show me how it went, and list the
-> recipients it touched."
+```bash
+popcorn schedule trigger questionnaire-tick --channel '#team-offsite'
+```
+
+It does for real what the Schedule does, and leaves the Schedule as it was.
+Then:
+
+> "How did #team-offsite's last pass go? List the recipients it touched."
 
 > [!TIP] MCP tool call
-> Your assistant calls `list_triggers`, then `run_trigger`, as a dry run
-> and again with `confirm=true`, then `get_run` with `wait_seconds`, and
-> `list_rows` on `recipients`.
+> Your agent calls `list_runs` with `status: all`, `get_run` with
+> `wait_seconds`, then `list_rows` on `recipients`.
 
-`run_trigger` runs a Schedule the template declares, doing for real what
-the Schedule does, and leaves the Schedule as it was. `get_run` shows a
-failed Run's error, and a running one's current Step; `list_runs` finds
-the Runs a Schedule or a Webhook started. A `#name` that matches more
-than one Routine is answered with each candidate's ID; pass the ID
-instead.
+`get_run` shows a failed Run's error, and a running one's current Step;
+`list_runs` finds the Runs a Schedule or a Webhook started. A `#name` that
+matches more than one Routine is answered with each candidate's ID; pass the
+ID instead.
 
 A Run also fails when a `$channel.*` reference its Flows make has nothing
 behind it. `create_routine_version`'s dry run compares every one against
@@ -317,9 +322,9 @@ costs a deploy (see
 [A template in Popcorn's catalog](#a-template-in-popcorn-s-catalog-not-self-serve)), so a
 Bundle that installs but is wrong costs a whole deploy cycle to correct.
 For a template fed by a [Webhook](https://docs.popcorn.ai/triggers.md),
-such as `alerttracker`, it continues with `create_routine`,
-`list_triggers` for the Routine's Webhooks, a test Delivery, and
-`get_run` on the Run it starts. Sending the test Delivery needs the CLI.
+such as `alerttracker`, it continues with `create_routine`, a test
+Delivery, `list_runs` to find the Run it starts, and `get_run` on that Run.
+Sending the test Delivery needs the CLI.
 
 ### Checks will not save you
 
@@ -546,8 +551,7 @@ popcorn flow runs get <workflow-id> --channel <id> --include-errors
 ```
 
 `webhook send` posts a test Delivery, which nothing over MCP does, and
-`webhook list --show-url` shows an ingest URL again, which `list_triggers`
-never does.
+`webhook list --show-url` shows an ingest URL again.
 
 ### Templates in the catalog
 

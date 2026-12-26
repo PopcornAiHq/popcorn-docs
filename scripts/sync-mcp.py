@@ -623,8 +623,8 @@ def header(*, id: str, title: str, order: int, summary: str, lede: str,
 def named_tools(tool: dict, names: set[str]) -> list[str]:
     """The other tools a tool's description and argument notes name, in the
     order they first appear: the workflow it belongs to, as the server
-    describes it ("list_actions shows what can be done… take_action does
-    it"). Read from the server's own text, so it follows each deploy."""
+    describes it ("list_rows shows the items; take_action acts on one").
+    Read from the server's own text, so it follows each deploy."""
     text = " ".join([tool["summary"], *(a["text"] for a in tool["args"])])
     found = re.findall(r"(?<![\w.])([a-z]+(?:_[a-z]+)+)(?![\w(])|(?<![\w.])([a-z]+(?:_[a-z]+)+)\(", text)
     seen = []
