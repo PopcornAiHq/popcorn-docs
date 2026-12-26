@@ -10,7 +10,7 @@ summary: >
   One of a Routine's runs, by its reference: how it is going or how it ended,
   what started it, and its inputs and outputs.
 concepts: [history]
-used_with: [mcp/tools/list-history, mcp/tools/run-trigger, mcp/tools/take-action, mcp/tools/make-connection, mcp/tools/list-runs]
+used_with: [mcp/tools/list-history, mcp/tools/take-action, mcp/tools/make-connection, mcp/tools/list-runs]
 ---
 
 [read-only]
@@ -28,7 +28,7 @@ A run still going shows the step it's on; call again to follow it, or pass `wait
 | Argument | Type | Notes |
 |---|---|---|
 | `routine` [required] | `str` | Routine name ("#intake") or ID. |
-| `run` [required] | `str` | The run's reference: [`run_trigger`](https://docs.popcorn.ai/mcp/tools/run-trigger.md), [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) and [`make_connection`](https://docs.popcorn.ai/mcp/tools/make-connection.md) give it, and [`list_runs`](https://docs.popcorn.ai/mcp/tools/list-runs.md) and `list_history` show it. |
+| `run` [required] | `str` | The run's reference: [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) and [`make_connection`](https://docs.popcorn.ai/mcp/tools/make-connection.md) give it, and [`list_runs`](https://docs.popcorn.ai/mcp/tools/list-runs.md) and `list_history` show it. |
 | `output` | `str` | One output's name, to read just that output whole. |
 | `cursor` | `str` | `next_cursor` from the previous range of that output. |
 | `wait_seconds` | `int` | Wait up to this many seconds for a run still going to end, then answer; the answer says whether it ended or the wait ran out. At most 20 (more is read as 20); 0, the default, doesn't wait. With output, the wait comes first. |

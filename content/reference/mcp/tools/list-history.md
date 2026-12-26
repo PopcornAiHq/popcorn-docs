@@ -10,7 +10,7 @@ summary: >
   What happened to one item: each change with who or what made it and why, the
   runs that changed it and how they ended, and its email turns.
 concepts: [history]
-used_with: [mcp/tools/list-runs, mcp/tools/list-rows, mcp/tools/run-trigger, mcp/tools/take-action]
+used_with: [mcp/tools/list-runs, mcp/tools/list-rows, mcp/tools/take-action]
 ---
 
 [read-only]
@@ -34,7 +34,7 @@ With run instead of `row_id`, it follows one run: how it is going or how it ende
 | `routine` [required] | `str` | Routine name ("#intake") or ID. |
 | `row_id` | `int` | The item's row ID, as [`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md) shows it ("row 88" is 88). |
 | `cursor` | `str` | `next_cursor` from the previous page, with the same other arguments. |
-| `run` | `str` | A run's reference, in place of `row_id` (and without cursor): [`run_trigger`](https://docs.popcorn.ai/mcp/tools/run-trigger.md) and [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) give it, `list_runs` shows it for each run, and `list_history` beside a run still going. |
+| `run` | `str` | A run's reference, in place of `row_id` (and without cursor): [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) gives it, `list_runs` shows it for each run, and `list_history` beside a run still going. |
 
 **Example** — “What happened with row 88 in #intake?”
 

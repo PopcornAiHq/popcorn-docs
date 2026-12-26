@@ -10,7 +10,7 @@ summary: >
   Take one Action on one or more of a Routine's items, as a person pressing
   its button in Popcorn would.
 concepts: [actions-and-status]
-used_with: [mcp/tools/list-actions, mcp/tools/get-run, mcp/tools/list-runs]
+used_with: [mcp/tools/get-run, mcp/tools/list-runs]
 ---
 
 [writes] [destructive] [dry run]
@@ -19,9 +19,9 @@ used_with: [mcp/tools/list-actions, mcp/tools/get-run, mcp/tools/list-runs]
 take_action(routine_id, row_ids=None, action=None, fields=None, confirm=False, run_key=None, plan_id=None, options=None)
 ```
 
-An Action is one of the buttons the Routine's template puts on its items, as [`list_actions`](https://docs.popcorn.ai/mcp/tools/list-actions.md) lists them; no other name is taken. Taking one moves each item to that Action's Status and runs the work the template gives it, such as sending an email.
+An Action is one of the buttons the Routine's template puts on its items; no other name is taken. Taking one moves each item to that Action's Status and runs the work the template gives it, such as sending an email.
 
-One item it can't be taken on (not offered now, or Popcorn only), or a Connection it needs and lacks, refuses the whole call, saying why.
+One item it can't be taken on (not offered now, or Popcorn only), or a Connection it needs and lacks, refuses the whole call, saying why. For an item that doesn't offer it, the refusal lists the Actions the item does offer now: the name each is taken by, the Status it moves the item to, and any fields it collects.
 
 Without `confirm=true` this is a dry run: it says what happens to each item and gives a `run_key`. To act, call again with the same request, `confirm=true` and that `run_key`, which acts once (sent again, it finds its run). A dry run isn't required first: `confirm=true` without a `run_key` acts on the request as given, and each such call starts its own run: an Action that sends email sends again on a second call. A timed-out confirm may still have started its Run; [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md) or [`list_runs`](https://docs.popcorn.ai/mcp/tools/list-runs.md) shows it. A confirm returns immediately with the Run, which applies it in the background (`get_run` shows how it went).
 
@@ -31,8 +31,8 @@ Without `confirm=true` this is a dry run: it says what happens to each item and 
 |---|---|---|
 | `routine_id` [required] | `str` | The Routine's ID (not its name). |
 | `row_ids` | `list[int]` | The items' row IDs in the Routine's main table, at most 50. Required, except on a confirm with a `plan_id`. |
-| `action` | `str` | The Action, as `list_actions` names it (its "action"); its button label names it too. Required, except on a confirm with a `plan_id`. |
-| `fields` | `dict[str, str]` | Values the Action collects, named as `list_actions` says, e.g. `{"to": "@ana"}`. |
+| `action` | `str` | The Action's name, e.g. "close"; its button label names it too. Required, except on a confirm with a `plan_id`. |
+| `fields` | `dict[str, str]` | Values the Action collects, by field name, e.g. `{"to": "@ana"}`. A call that leaves out a required one is refused, naming it. |
 | `confirm` | `bool` | true acts; without it, a dry run that changes nothing. Default `False`. |
 | `run_key` | `str` | The `run_key` the dry run gave, with `confirm=true`. |
 | `plan_id` | `str` | The `plan_id` the dry run gave, with `confirm=true`. It stands in for the rest of the request: leave it out and the confirm takes the dry run's, or send it and it must be the same. A Routine's own agent in Popcorn must pass it, from a dry run in an earlier run; an assistant connected from outside Popcorn is given none and needn't. |
