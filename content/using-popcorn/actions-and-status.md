@@ -51,8 +51,9 @@ buttons and the Status can't disagree.
 
 > [!TIP] MCP tool call
 > Your agent calls `get_row`: the Row's `CTAs` Column holds the Item's
-> buttons. `take_action`, asked for an Action the Item doesn't offer,
-> changes nothing and lists the ones it does.
+> buttons. Some Routines show the buttons of an Item that needs a person
+> only in `get_status`. `take_action`, asked for an Action the Item doesn't
+> offer, changes nothing and lists the ones it does.
 
 Your agent reads the Actions the Item offers now, each with the Status it
 moves the Item to. Some Actions are taken only in Popcorn, such as a form to

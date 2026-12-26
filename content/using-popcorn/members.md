@@ -87,7 +87,8 @@ joining it, a private one included. Without being a Member, they can:
 - see and finish its setup steps;
 - see and change its Routine Settings;
 - see its [Schedules](https://docs.popcorn.ai/triggers.md), and run one now,
-  with the [CLI](https://docs.popcorn.ai/cli/commands/schedule.md);
+  with the [CLI](https://docs.popcorn.ai/cli/commands/schedule.md), giving
+  the Routine's ID: there, its `#name` is found only for Members;
 - see and make its Connections;
 - see whether its template has finished installing.
 

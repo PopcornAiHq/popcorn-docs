@@ -604,7 +604,7 @@
 
 - q: How do I run my changed Flow now to test it?
   concept: template-authoring
-  pass: the CLI runs it — popcorn schedule trigger for a Schedule the template declares, popcorn flow run for a Flow by name with your own inputs; get_run with wait_seconds follows the Run, list_rows shows what it wrote
+  pass: the CLI runs it — popcorn schedule trigger for a Schedule the template declares (the Routine's Agent can run one too), popcorn flow run for a Flow by name with your own inputs; get_run with wait_seconds follows the Run, list_rows shows what it wrote
   trap: says an MCP tool runs any Flow with arbitrary inputs
 
 - q: A scheduled run in my Routine failed. Can my assistant tell me why?

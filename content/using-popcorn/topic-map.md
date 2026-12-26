@@ -56,7 +56,8 @@ feature — and read the few topics that come back.
 
 > [!TIP] MCP tool call
 > Your agent calls `take_action` with `set_state`, the name of a topic's one
-> Action. Asked for any other, `take_action` changes nothing and names it.
+> Action, or with its button's label. Asked for any other, `take_action`
+> changes nothing and names the one the topic offers.
 
 A topic offers **one**
 [Action](https://docs.popcorn.ai/actions-and-status.md), and where the

@@ -42,12 +42,12 @@ and survives the template's improvements.
 ## Adding one can start work
 
 Adding some documents also starts work: a document is one kind of
-[Trigger](https://docs.popcorn.ai/triggers.md). In `#team-offsite`, adding the questionnaire reads its
-questions, and the email's subject, opening and closing, and starts a Run
-that asks anyone waiting to be asked. It is the one Reference the Routine
-requires. In a claims intake Routine, adding the sample email sets up the
-first Step's questions, and adding the agreement makes it the one sent for
-signature.
+[Trigger](https://docs.popcorn.ai/triggers.md). In `#team-offsite`,
+adding the questionnaire reads its questions, and the email's subject,
+opening and closing, and starts a Run that asks anyone waiting to be asked.
+It is the one Reference the Routine requires. In a claims intake Routine,
+adding the sample email sets up the first Step's questions, and adding the
+agreement makes it the one sent for signature.
 
 ## Which References a Routine has
 

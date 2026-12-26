@@ -273,15 +273,17 @@ with `mode: wait` fails with it.
 > Your agent calls `list_runs` with `status: all`, then `get_routine`, and
 > `read_routine_file` for `manifest.yaml`.
 
-`list_runs` shows when each Run started and what started it, so a Schedule
-that is running has a Run for each time it was due. The Manifest gives its
-cadence and the Flow it starts. Questionnaire's tick is `overlap: skip`, so
+`list_runs` shows each Run's Flow and when it started. A Schedule that is
+running shows as Runs of its Flow at its cadence, with nothing said about
+what started them; a Run from anything else says. The Manifest gives the
+cadence and the Flow. Questionnaire's tick is `overlap: skip`, so
 a pass that runs past fifteen minutes skips the next fire. A Schedule whose
 Flow was renamed is dropped at Install, with no error — see
 [a Flow's identity is its name](https://docs.popcorn.ai/flow-grammar.md#a-flow-s-identity-is-its-name).
 
-Whether a Schedule is paused is read in the CLI, which also runs one now,
-with the inputs it runs with on schedule:
+The CLI shows whether a Schedule is paused, and runs one now with the
+inputs it runs with on schedule. Most Routines' Agents can do both too (see
+[Triggers](https://docs.popcorn.ai/triggers.md#running-a-schedule-now)).
 
 ```bash
 popcorn schedule get questionnaire-tick --channel <channel>
@@ -303,8 +305,8 @@ payload, change a field that is not part of the identity your Flow merges
 on.
 
 **From anything.** A Schedule, a Webhook, a message or a document each
-starts the Flow the template gives it. A Flow none of them starts runs only when something runs it
-directly, or from a State or another Flow.
+starts the Flow the template gives it. A Flow none of them starts runs only
+when something runs it directly, or from a State or another Flow.
 
 ## Which Version the Run ran
 
@@ -403,8 +405,8 @@ The Version one Run pinned is read only in the CLI.
 
 Webhook Deliveries, sending a Webhook a payload, running a Flow directly
 with chosen inputs, a Run's full timeline and Activity failures, the
-Version one Run pinned and a Schedule's fire counts have no MCP equivalent
-today; the rest is the CLI form of the steps above.
+Version one Run pinned, whether a Schedule is paused, its fire counts and
+running it now have no MCP equivalent today; the rest is the CLI form of the steps above.
 
 The CLI calls a Routine a *channel*: its commands take one as `--channel`, a
 `#name` or a UUID, and the examples write `<channel>`.
