@@ -593,7 +593,7 @@
   trap: says only strings.yaml can name a Reference
 
 - q: How do I find out that #team-offsite is missing a setting or Connection its Flows need, before a Run fails?
-  concept: debugging-a-failed-run, template-authoring
+  concept: template-authoring, versions
   pass: popcorn channel-config show --strict compares every $channel.* reference in the Version the Routine runs with what the Routine has; list_routine_settings and list_connections show what it has now
   trap: says a Publish refuses it, or that it shows up only when a Run fails
 

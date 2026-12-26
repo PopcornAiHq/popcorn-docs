@@ -5,11 +5,11 @@ order: 1
 group: Making a change
 summary: >
   Changing an existing Routine Template, as a Copy of Questionnaire does:
-  check its settings, read its files, make the Copy with `app checkout
-  --fork`, edit, check with `app validate`, publish a Version with `app
-  publish` (`--yes` in agent mode), confirm the Install landed and run the
-  changed Flow to test it. A new template in Popcorn's catalog is not
-  self-serve.
+  check its settings, read its files, copy it with `app checkout --fork`,
+  edit, check with `app validate`, publish with `app publish` (`--yes` in
+  agent mode), confirm the Install landed, find a missing setting or
+  Connection, and run the changed Flow to test it. A new template in
+  Popcorn's catalog is not self-serve.
 lede: >
   Change what a Routine Template does: copy it, edit it, publish a new
   Version and confirm it installed.
