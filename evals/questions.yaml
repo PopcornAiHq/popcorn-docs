@@ -419,7 +419,7 @@
 
 - q: Did the Routine's reminder emails go out yesterday? Can my assistant check?
   concept: history
-  pass: that is the Routine's History; an Item's Activity log in Popcorn shows each change to it, such as an email sent, newest first; an assistant can read how the Item is now with get_row or list_rows, and the conversation with list_messages
+  pass: that is the Routine's History; Popcorn shows each change to an Item, newest first, in its Activity log on the web or Change History on iPhone; an agent can read how the Item is now with get_row or list_rows, and the conversation with list_messages
   trap: names a tool that reads an item's history, or a timeline of the whole Routine at once
 
 - q: Walk me through starting a new Routine from the claims template.
@@ -474,7 +474,7 @@
 
 - q: What happened with Ben Garrett's intake, and who sent the retainer?
   concept: history
-  pass: the Item's Activity log in Popcorn lists each change newest first, with the Status moves and why, and the member's name on a change a person made; get_row shows only how the Item is now
+  pass: the Item's Activity log in Popcorn on the web lists each change newest first, with the Status moves and why; it names a member who edited the Item, not who pressed an Action's button; get_row shows only how the Item is now
   trap: says get_row or list_rows shows the earlier changes, or names a tool that reads an item's history
 
 - q: How do I add a question to the intake Step?
@@ -599,7 +599,7 @@
 
 - q: A scheduled run in my Routine failed. Can my assistant tell me why?
   concept: debugging-a-failed-run, history
-  pass: with the Popcorn CLI — popcorn flow runs list --status failed finds it, and popcorn flow runs get --include-errors shows the error it failed with and its inputs; an assistant with a terminal can run both
+  pass: with the Popcorn CLI — popcorn flow runs list --status failed finds it, and popcorn flow runs get --include-errors shows the error it failed with and its inputs; an agent with a terminal can run both
   trap: names an MCP tool that reads a run's failure, or sends the user to the Routine's messages
 
 - q: My flow's run says succeeded but nothing changed.

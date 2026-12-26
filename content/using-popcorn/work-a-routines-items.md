@@ -78,9 +78,9 @@ your request:
 > [!TIP] MCP tool call
 > Your assistant calls `get_row`.
 
-Your assistant shows the Row in full: every Column, its Status, and when it
-was created and last changed. What has happened to the Item so far is its
-[History](https://docs.popcorn.ai/history.md), which you read in Popcorn.
+Your agent shows the Row in full: every Column, its Status, and when it was
+created and last changed. For what changed before that, see
+[History](https://docs.popcorn.ai/history.md#one-items-changes).
 
 ## See what it offers
 
@@ -113,7 +113,7 @@ them.
 > Your agent calls `take_action`, then `get_row` for the new Status.
 
 Taking an Action is the same as pressing its button: anything it sends or
-records happens. You named the Item and the Action, so your assistant takes
+records happens. You named the Item and the Action, so your agent takes
 it straight away. Otherwise it shows you first what happens to each Item,
 and acts once you agree.
 

@@ -29,8 +29,9 @@ this page is the reading half of it.
 A Routine's Runs are part of its
 [History](https://docs.popcorn.ai/history.md). You read them with the
 [Popcorn CLI](https://docs.popcorn.ai/cli.md), which you or an agent with a
-terminal can run. The steps your agent can do without one start with a
-prompt you might give it.
+terminal can run, as a [Member](https://docs.popcorn.ai/members.md) of the
+Routine who isn't a guest, or a Workspace admin. The steps your agent can do
+without a terminal start with a prompt you might give it.
 
 The CLI calls a Routine a *channel*: its commands take one as `--channel`, a
 `#name` or a UUID, and some examples write `<channel>`.
@@ -74,6 +75,7 @@ started it:
 | `popcorn flow run` | printed as `workflow_id:`. With `--wait` nothing is printed until the Run succeeds; a failure or timeout names the id in its error, and stderr shows `Waiting for <workflow-id>...` unless `--quiet` or agent mode |
 | a Webhook Delivery | `wh-<delivery id>` — the `id` that `popcorn webhook deliveries` lists |
 | a `call_flow` Step | the parent's `workflow_id`, then `-<step id>`, and under `foreach` the item's index: `…-check[0]` |
+| an Action | `popcorn flow runs list --flow cta_apply`. The `run_…` reference `take_action` returns is not a `workflow_id` |
 | anything else | `popcorn flow runs list` |
 
 ### Read the Outcome, not the status
@@ -255,10 +257,8 @@ with the Step's output null, and ends `succeeded`.
 `flow runs get --include-errors` still lists the Activity's failure, and
 `flow runs timeline` shows the Step as failed, each with the message. In
 `ask_recipient`, a `send` that failed is skipped, nothing is recorded, and
-the platform frees the Row when the Run ends, so its
-[History](https://docs.popcorn.ai/history.md) shows the claim and then
-"Released the hold its run had taken": the next pass asks the recipient
-again.
+the platform frees the Row when the Run ends, so the next pass asks the
+recipient again.
 
 **A child failed under the pass.** The tick's `ask` and `check` Steps skip
 a failed child, so the pass succeeds without it; see "Read what a pass did"
@@ -498,7 +498,7 @@ If a Run should not finish, stop it:
 
 ```bash
 popcorn flow runs cancel <workflow-id> --channel '#team-offsite'
-popcorn flow runs cancel --flow <name> --channel '#team-offsite'   # every running Run of it
+popcorn flow runs cancel --flow <name> --channel '#team-offsite'   # its running Runs, up to 200 a call
 ```
 
 A cancel lands at the Run's next Activity boundary, and what the Run already

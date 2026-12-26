@@ -302,15 +302,17 @@ popcorn schedule trigger questionnaire-tick --channel '#team-offsite'
 ```
 
 It does for real what the Schedule does, and leaves the Schedule as it was.
-It prints the Run's `workflow_id`, which `flow runs get` reads:
+Once the Run starts, it prints the `workflow_id` that `flow runs get` reads:
 
 ```bash
 popcorn flow runs get <workflow-id> --channel '#team-offsite' --include-errors
 ```
 
-That shows a failed Run's error, and what a running one is doing now.
-`popcorn flow runs list` finds the Runs a Schedule or a Webhook started. Then
-read the Rows it wrote:
+That shows a failed Run's error, and the Activities a running one has in
+flight. Each recipient is a Run of its own, so a pass can succeed when one
+failed: `popcorn flow runs list --status failed` finds it, and without
+`--status` lists every Run a Schedule or a Webhook started. Then read the
+Rows it wrote:
 
 > "List the recipients in #team-offsite, and when each last changed."
 

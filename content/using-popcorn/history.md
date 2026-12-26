@@ -5,13 +5,13 @@ order: 23
 group: Day to day
 summary: >
   A Routine's History is what has happened in it — did the reminder emails go
-  out, why was this claim closed, who sent it: changes to its Items, the Runs
-  behind them and its conversation. An Item's Activity log in Popcorn shows
-  each change, newest first; get_row shows only how the Item is now. The CLI
-  reads the Runs, and list_messages the conversation.
+  out, why was this claim closed: changes to its Items, the Runs behind them
+  and its conversation. Popcorn shows an Item's changes, newest first; get_row
+  shows only how the Item is now. The CLI reads the Runs, and list_messages
+  the conversation.
 lede: >
-  A Routine's History records what happened in it: each change to its Items,
-  who or what made it and why, and the Runs behind it.
+  A Routine's History records what happened in it: each change to its Items
+  and why, and the Runs behind it.
 concepts: [actions-and-status, triggers, tables]
 ---
 
@@ -31,17 +31,24 @@ History answers "did Jane's follow-up go out?", "why is Sam closed?" and
 
 ## One Item's changes
 
-Open the Item in Popcorn. Its **Activity log** lists what changed on it,
-newest first. Each entry has:
+Where they are read depends on the Routine's Tables and where you open it.
 
-- **when**, and the [Member](https://docs.popcorn.ai/members.md) who made the
-  change, when a person edited the Item;
-- **what happened**, such as *Sent the questionnaire* or *Marked answered
-  by a person*;
-- the Item's **Status** move and its new **Why**, then the other fields that
-  changed, before and after.
+**On the web**, in a Routine whose Items are in a Table named `tracker`, such
+as a claims intake one, open the Item. Its **Activity log** lists what
+changed on it, newest first. Each entry has:
 
-On iPhone, the changes are under **Change History** on the Item's page.
+- **when**, and the [Member](https://docs.popcorn.ai/members.md), when they
+  or their agent edited the Item;
+- **what happened**, such as *Reminded the signers who have not signed yet*;
+- the Item's **Status** move and its new **Why**, and on most entries the
+  other fields that changed, before and after.
+
+A change an Action made names nobody: the log doesn't say who pressed the
+button.
+
+**On iPhone**, in any Routine, **Change History** on the Item's page has its
+latest changes, as fields before and after. `#team-offsite`'s recipients are
+read here.
 
 > [!NOTE] You need to open the Routine in Popcorn
 > In a Workspace set up around Agent Chat, Popcorn on the web can't open a
@@ -71,9 +78,7 @@ follows one to its cause.
 
 ## What an Item's changes leave out
 
-- **Runs that only read the Item.** Only work that changed it is listed. A
-  Routine that marks an Item while it works on it, as `#team-offsite` does
-  each time it checks for a reply, changes it, so those checks are listed.
+- **Runs that only read the Item.** Only work that changed it is listed.
 - **An Action that failed.** It changed nothing, so it shows on its Run,
   not on the Item.
 - **What was said.** An entry says that an email went, not what was in it.
@@ -82,4 +87,5 @@ follows one to its cause.
   answers.
 
 > [!NOTE] How far back
-> Changes are kept for a limited time (30 days, as of 2026-10-19).
+> Changes are kept for a limited time (30 days, as of 2026-10-19), and so
+> are Runs.
