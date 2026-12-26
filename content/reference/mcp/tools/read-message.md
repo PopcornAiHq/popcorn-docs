@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/read-message
 title: read_message
-order: 334
+order: 330
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

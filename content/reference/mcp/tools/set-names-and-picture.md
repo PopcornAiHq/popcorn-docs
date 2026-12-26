@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/set-names-and-picture
 title: set_names_and_picture
-order: 339
+order: 335
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

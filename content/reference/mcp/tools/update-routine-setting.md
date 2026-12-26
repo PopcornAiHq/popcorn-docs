@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/update-routine-setting
 title: update_routine_setting
-order: 343
+order: 338
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

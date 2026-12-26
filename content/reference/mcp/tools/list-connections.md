@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-connections
 title: list_connections
-order: 319
+order: 318
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
