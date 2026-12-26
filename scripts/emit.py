@@ -139,7 +139,7 @@ def parse(path: pathlib.Path) -> dict:
     # from the content directory it lives in. A page's URL never includes
     # either; see `href`.
     # The top folder, not the nearest: a generated reference page nests under
-    # the pages above it, `reference/mcp/tools/get-status.md`.
+    # the pages above it, `reference/mcp/tools/send-message.md`.
     top = path.relative_to(CONTENT).parts[0]
     meta["section"] = SECTIONS.get(top)
     meta["directory"] = top
@@ -204,7 +204,7 @@ def href(page: dict, suffix: str = "") -> str:
     """A page's path on the site: its id, at the root. Ids are unique across
     the site, so the part a page sits in needn't be part of its address; a
     generated reference page's id nests under the pages above it, so its
-    address does (`/mcp/tools/get-status`).
+    address does (`/mcp/tools/send-message`).
 
     The HTML page has no extension — `/steps`, the address a person types or
     shares — and is written to `<id>.html` only because a file needs one;

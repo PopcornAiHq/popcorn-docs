@@ -21,11 +21,6 @@ the ones that run on a clock — are Schedules in its template's
 [Flow](https://docs.popcorn.ai/flow-grammar.md) it runs, a cadence, and
 the inputs each fire passes.
 
-> "Show me the schedule in #team-offsite's template."
-
-> [!TIP] MCP tool call
-> Your agent calls `read_routine_file` for `manifest.yaml`.
-
 The [Questionnaire](https://docs.popcorn.ai/questionnaire-template.md)
 template that `#team-offsite` runs has one Schedule. Every fifteen minutes
 it runs `questionnaire_tick`, the pass that asks new recipients, reads

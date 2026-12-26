@@ -273,13 +273,12 @@ with `mode: wait` fails with it.
 > "Is #team-offsite's schedule running?"
 
 > [!TIP] MCP tool call
-> Your agent calls `list_runs` with `status: all`, then `get_routine`, and
-> `read_routine_file` for `manifest.yaml`.
+> Your agent calls `list_runs` with `status: all`, then `get_routine`.
 
 `list_runs` shows each Run's Flow and when it started. A Schedule that is
 running shows as Runs of its Flow at its cadence, with nothing said about
-what started them; a Run from anything else says. The Manifest gives the
-cadence and the Flow. Questionnaire's tick is `overlap: skip`, so
+what started them; a Run from anything else says. The template's Manifest
+gives the cadence and the Flow. Questionnaire's tick is `overlap: skip`, so
 a pass that runs past fifteen minutes skips the next fire. A Schedule whose
 Flow was renamed is dropped at Install, with no error — see
 [a Flow's identity is its name](https://docs.popcorn.ai/flow-grammar.md#a-flow-s-identity-is-its-name).

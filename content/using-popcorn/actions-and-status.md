@@ -51,25 +51,25 @@ buttons and the Status can't disagree.
 
 > [!TIP] MCP tool call
 > Your agent calls `get_row`: the Row's `CTAs` Column holds the Item's
-> buttons. Some Routines show the buttons of an Item that needs a person
-> only in `get_status`. `take_action`, asked for an Action the Item doesn't
-> offer, changes nothing and lists the ones it does.
+> buttons. Some Routines, such as a claims intake one, keep the buttons of an
+> Item that needs a person in a second Table, `issues`, under `ctas`.
+> `take_action`, asked for an Action the Item doesn't offer, changes nothing
+> and lists the ones it does.
 
 Your agent reads the Actions the Item offers now, each with the Status it
 moves the Item to. Some Actions are taken only in Popcorn, such as a form to
 fill in, a document to sign or a request to the Routine's
 [Agent](https://docs.popcorn.ai/agent.md).
 
-## Counting the Items at each Status
+## Counting the Items at a Status
 
-> "Where do things stand in #team-offsite?"
+> "How many people in #team-offsite are still waiting?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `get_status`, then `list_rows` with a filter on the
-> Status Column, such as `{"Status": "waiting"}`.
+> Your agent calls `list_rows` with a filter on the Status Column, such as
+> `{"Status": "waiting"}`.
 
-Your assistant counts the Items at each Status, and can list the Items at
-any one of them.
+Your agent lists the Items at that Status and says how many there are.
 
 ## Taking one
 

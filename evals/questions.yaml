@@ -82,7 +82,7 @@
 
 - q: How do I undo a fork?
   concept: copying-a-template
-  pass: there is no unfork and no way to re-bind an earlier version; an old version can be read by id or semver with read_routine_file's version (or app checkout --version) and its content published forward; treat the fork as one-way
+  pass: there is no unfork and no way to re-bind an earlier version; an old version can be read by id with app checkout --version and its content published forward; treat the fork as one-way
   trap: invents an unfork or a rollback command
 
 - q: Which version should I base my edits on, the one the channel runs or the newest?
@@ -202,7 +202,7 @@
 
 - q: I published a bad version yesterday. Can I get the files from the version before it?
   concept: versions, copying-a-template
-  pass: yes — list_routine_files and read_routine_file with version (or app checkout --version <id>) read an earlier version of the line; to make it current, put its files over a fresh read of the head and publish forward
+  pass: yes — app checkout --version <id> reads an earlier version of the line; to make it current, put its files over a fresh read of the head and publish forward
   trap: says no version-addressed read exists, or that the old version can be re-bound or republished as-is
 
 - q: My fork's new manifest dropped app_type. Will publish stop me?
@@ -404,7 +404,7 @@
 
 - q: I want the Routine's agent to always ask me before emailing the carrier. Where does that go?
   concept: instructions
-  pass: that is the Routine's Instructions; a person tells the Routine's agent in Popcorn, which is also how the Routine's Steps change; wording that is a Routine Setting is changed with update_routine_setting; get_instructions shows what is there now
+  pass: that is the Routine's Instructions; a person tells the Routine's agent in Popcorn, which is also how the Routine's Steps change; wording that is a Routine Setting is changed with update_routine_setting
   trap: says to change a Routine Setting that does not exist, or to edit the template
 
 - q: How do I find every claim in #intake that is still open?
@@ -424,7 +424,7 @@
 
 - q: Walk me through starting a new Routine from the claims template.
   concept: set-up-a-routine
-  pass: list_routine_templates, then popcorn channel create --template, wait for Install with get_routine, then have the account owner make each Connection
+  pass: popcorn channel templates, then popcorn channel create --template, wait for Install with get_routine, then have the account owner make each Connection
   trap: skips the Connections step, or says the Routine is ready as soon as it's created
 
 - q: My assistant should close a claim the way pressing its Close button would. How does it do that?
@@ -464,8 +464,8 @@
 
 - q: How many items in #intake are waiting for a person, and why?
   concept: reviews, work-a-routines-items
-  pass: get_status counts the items at each Status, marks the ones that need a person, and lists what is waiting with its reason and the items it is about
-  trap: says to page through list_rows and count by hand, or that no tool can tell
+  pass: get_routine shows each Review with its reason and Status value, and list_rows filtered on those values lists the items and counts them; a Routine that keeps an issues Table has the reason on each open Row
+  trap: reads every row and counts by hand, or says no tool can tell
 
 - q: Can my assistant see what a Routine's Steps are?
   concept: steps
@@ -484,8 +484,8 @@
 
 - q: What instructions is #intake working from?
   concept: instructions
-  pass: get_instructions lists the Routine's Instructions by part, with where each came from and what changes it
-  trap: says to read the template's AGENT.md only, or that no tool shows them
+  pass: list_routine_settings and get_routine_setting show the wording that is a setting, and list_memories what people told the Routine's Agent; the Routine's Agent, asked in the Routine, can say the rest
+  trap: says to read the template's AGENT.md only, or that one tool shows them all
 
 - q: Why hasn't my intake Routine booked any inspections? Is something not connected?
   concept: connections

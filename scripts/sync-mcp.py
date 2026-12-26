@@ -4,7 +4,7 @@
 The pages list the tools the hosted Popcorn MCP server exposes, each with its
 arguments, as the server itself declares them: the name and signature of each
 function registered with `@mcp.tool`, its docstring, and its annotations.
-Each tool has a page of its own (`mcp/tools/get-status.md`) with its
+Each tool has a page of its own (`mcp/tools/send-message.md`) with its
 signature, arguments and example, and the Tools page (`mcp/tools/index.md`)
 lists every tool by area (`AREAS`) and A to Z, one line each. They are generated, never
 hand-written, for the same reason as the activity reference — the
@@ -441,7 +441,7 @@ def access(tool: dict) -> str:
 
 
 def tool_id(name: str) -> str:
-    """A tool's page id: `get_status` → `mcp/tools/get-status`. Dashes, like
+    """A tool's page id: `send_message` → `mcp/tools/send-message`. Dashes, like
     every other address on the site; the page's title keeps the tool's name."""
     return f"{TOOLS}/" + name.replace("_", "-")
 

@@ -23,11 +23,12 @@ the API call a Routine a *channel*) gives that Routine
 [Schedules](https://docs.popcorn.ai/schedules.md) and Webhooks to start
 them.
 
-> "List the files in #team-offsite's template."
+To read the files of a Routine's template, write them to your computer with
+the [Popcorn CLI](https://docs.popcorn.ai/cli.md):
 
-> [!TIP] MCP tool call
-> Your assistant calls `list_routine_files`, then `read_routine_file` for
-> any file you want to read.
+```bash
+popcorn app checkout --channel '#team-offsite'
+```
 
 The [Questionnaire](https://docs.popcorn.ai/questionnaire-template.md)
 template that `#team-offsite` runs is this Bundle:

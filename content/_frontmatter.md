@@ -32,7 +32,7 @@ and what another page's `concepts:` names. It is the file's path under its
 part or kind, without `.md`, and a folder's `index.md` takes the folder's
 id: a hand-written page is one word at the root (`steps`), and a generated
 reference page nests under the pages above it (`content/reference/mcp/tools/
-get-status.md` is `mcp/tools/get-status`, and `mcp/tools/index.md` is
+send-message.md` is `mcp/tools/send-message`, and `mcp/tools/index.md` is
 `mcp/tools`). `check-content.py` fails an id that is not its path. An id never
 changes meaning and is never reused for another page. When a page is merged
 into another, its id is retired: removed everywhere it is named, in this

@@ -5,12 +5,11 @@ order: 3
 group: Getting started
 summary: >
   Setting up a new Routine from the Questionnaire template: pick it with
-  list_routine_templates, create it with `popcorn channel create --template`,
-  check what's left
-  with open_setup, connect Gmail with make_connection, upload the
-  questionnaire in Popcorn, set the reply-by date with complete_setup_step,
-  add a recipient with create_rows, and see each one's Status and read the
-  replies with list_rows.
+  `popcorn channel templates`, create it with `popcorn channel create
+  --template`, check what's left with open_setup, connect Gmail with
+  make_connection, upload the questionnaire in Popcorn, set the reply-by
+  date with complete_setup_step, add a recipient with create_rows, and see
+  Statuses and replies with list_rows.
 lede: >
   Create a Routine from a template, then ask your agent to make its
   Connections and check it's ready to run.
@@ -23,9 +22,10 @@ a few questions about the offsite, such as their dietary needs, travel dates
 and which sessions they'd like to attend. It records their answers and
 follows up with anyone who hasn't answered them all.
 
-Each step below starts with a prompt you might give your agent, except two:
-you create the Routine with the [Popcorn CLI](https://docs.popcorn.ai/cli.md),
-and you add the questionnaire yourself, in Popcorn.
+Each step below starts with a prompt you might give your agent, except three:
+you pick the template and create the Routine with the
+[Popcorn CLI](https://docs.popcorn.ai/cli.md), and you add the questionnaire
+yourself, in Popcorn.
 
 > [!IMPORTANT] You need to open the Routine in Popcorn
 > Adding the questionnaire means opening `#team-offsite` in Popcorn. In a
@@ -33,22 +33,25 @@ and you add the questionnaire yourself, in Popcorn.
 
 ## Pick a Routine Template
 
-> "Which templates can I start a Routine from?"
+[Install the CLI and sign in](https://docs.popcorn.ai/cli.md#install) to the
+Workspace your agent uses, then list the
+[Routine Templates](https://docs.popcorn.ai/routines.md) you can start from:
 
-> [!TIP] MCP tool call
-> Your agent calls `list_routine_templates`.
+```bash
+popcorn channel templates
+```
 
-Your agent lists the
-[Routine Templates](https://docs.popcorn.ai/routines.md) available in your
-Workspace. It describes what each one does and which
-[Connections](https://docs.popcorn.ai/connections.md) it needs. The
-Questionnaire template needs only Gmail. Each has a short name, which the
-next step uses: Questionnaire's is `questionnaire`.
+Each comes with its short name, which the next step uses, and what it does.
+Questionnaire's is `questionnaire`. The only
+[Connection](https://docs.popcorn.ai/connections.md) it needs is Gmail.
+
+> [!TIP] An agent with a terminal
+> An agent that can run commands on your computer can run this one, and the
+> next, for you.
 
 ## Create the Routine
 
-[Install the CLI and sign in](https://docs.popcorn.ai/cli.md#install) to the
-Workspace your agent uses, then create the Routine:
+Create `#team-offsite` from the template, by its short name:
 
 ```bash
 popcorn channel create team-offsite \
@@ -61,9 +64,6 @@ The CLI calls a Routine a *channel*. In the command:
   you invite. Leave `--type` out and everyone in the Workspace is a Member.
 - **The name.** Spaces become hyphens, and a name already used in the
   Workspace is refused.
-
-> [!TIP] An agent with a terminal
-> An agent that can run commands on your computer can run this one for you.
 
 The Routine is created at once, and its template then installs, which
 usually takes a few seconds. To check that it's finished:

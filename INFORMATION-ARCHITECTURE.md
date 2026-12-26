@@ -37,7 +37,7 @@ platform is built the way it is stay out of this public repository.
 The part says what a page is about, not which words it uses. The person who
 runs a Routine is usually the one who copies its template and changes it, and
 the MCP tools already speak to them in the product's words:
-`get_routine`, `list_routine_settings`, `list_routine_templates`. Every
+`get_routine`, `list_routines`, `list_routine_settings`. Every
 page uses the same words.
 
 - **A name with a product word is written the product way**, and the other

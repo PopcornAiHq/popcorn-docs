@@ -257,7 +257,7 @@ def page_id(path: pathlib.Path) -> str:
     """The id a page's path gives it: the path under its part or kind, without
     `.md`, with a folder's `index.md` taking the folder's id. A generated
     reference page nests under the pages above it, so its id is its URL:
-    `reference/mcp/tools/get-status.md` is `mcp/tools/get-status`."""
+    `reference/mcp/tools/send-message.md` is `mcp/tools/send-message`."""
     rel = path.relative_to(ROOT / "content" / section_of(path)).with_suffix("")
     return str(rel.parent if rel.name == "index" else rel)
 

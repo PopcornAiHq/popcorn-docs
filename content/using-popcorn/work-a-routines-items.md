@@ -4,10 +4,11 @@ title: Review what needs you
 order: 11
 group: Common tasks
 summary: >
-  Reviewing what needs you: see what is waiting and why, and the choices
-  it offers, with get_status; find the recipients or other Items at a Review,
-  or still open, with list_rows, filtering by Status; read one with get_row;
-  take an Action on it with take_action; and correct Rows with update_row.
+  Reviewing what needs you: see a Routine's Reviews, why an Item waits at
+  each and the choices it offers, with get_routine; find the recipients or
+  other Items waiting at a Review, or still open, with list_rows, filtering
+  by Status; read one with get_row; take an Action on it with take_action;
+  and correct Rows with update_row.
 lede: >
   See what is waiting on you in a Routine, make the call, and correct anything
   that's wrong.
@@ -30,14 +31,19 @@ Each step below starts with a prompt you might give your assistant.
 > "Who in #team-offsite needs us to decide what to do next?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `get_status`.
+> Your agent calls `get_routine` for the Routine's Reviews, then `list_rows`
+> with a `filter` on the Status Column.
 
-Your assistant answers with how many Items are at each
-[Status](https://docs.popcorn.ai/actions-and-status.md), with the ones that
-need a person marked. A Routine that keeps a list of what is waiting, such
-as a claims intake Routine, adds it, newest first, each with its reason and
-the Items it is about. `#team-offsite` keeps none, so the next step lists
-them.
+For a Routine with [Steps](https://docs.popcorn.ai/steps.md), your agent
+reads each Review, with why an Item waits there and its
+[Status](https://docs.popcorn.ai/actions-and-status.md), then lists the Items
+at those Statuses and says how many there are.
+
+> [!TIP] A list of what is waiting
+> Some Routines, such as a claims intake one, also keep a second Table,
+> `issues`, of what is waiting. Your agent lists its Rows whose `Status` is
+> `open`: each has its reason, under `Why`, and the IDs of the Rows it is
+> about. `#team-offsite` has none.
 
 ## List the Items at a Review
 
@@ -89,8 +95,8 @@ who or what made it and why, and the work that made it. See
 
 > [!TIP] MCP tool call
 > Your agent calls `get_row`: the Row's `CTAs` Column holds the Item's
-> buttons. Some Routines show the buttons of an Item that needs a person
-> only in `get_status`.
+> buttons. In a Routine with an `issues` Table, the buttons of an Item that
+> needs a person may be there instead, under `ctas`.
 
 Your agent reads the Actions the Item offers now, given its Status, each
 with the Status it moves the Item to. At *No response* those are the

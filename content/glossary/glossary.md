@@ -218,8 +218,7 @@ A CLI operation, not a server one. `popcorn app checkout` writes a Version's
 files to disk with a `.popcorn-app.json` baseline that records the template,
 the Version it came from and the Routine's ID. It checks out the Head (see
 *Head*); `--version <id>` checks out a past Version, which `app publish`
-refuses. Over MCP, `list_routine_files` and `read_routine_file` read the same
-files without a Checkout.
+refuses.
 
 Learn more: [Versions](https://docs.popcorn.ai/versions.md)
 
@@ -337,9 +336,9 @@ Learn more: [Posts](https://docs.popcorn.ai/posts.md)
 ### Head
 
 The newest Version on a Copy; on Popcorn's version, the Version the Workspace's
-Release Track points at. `list_routine_files` and `popcorn app checkout` read a
-Copy's Head, and a Publish must be based on it; on a Routine still on Popcorn's
-version they read the Version it runs. *Not to be confused with* the Version a
+Release Track points at. `popcorn app checkout` reads a Copy's Head, and a
+Publish must be based on it; on a Routine still on Popcorn's version it reads
+the Version the Routine runs. *Not to be confused with* the Version a
 Routine runs, which lags the Head while an Install has not landed.
 
 Learn more: [Versions](https://docs.popcorn.ai/versions.md)

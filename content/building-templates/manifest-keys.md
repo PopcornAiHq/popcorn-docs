@@ -22,10 +22,9 @@ template installs. Every Manifest key but `version:` is optional, and each
 one has its own Install semantics. Getting this wrong is how a live
 Routine's state gets wiped, so it is worth reading once in full.
 
-> "Show me #team-offsite's Manifest."
-
-> [!TIP] MCP tool call
-> Your assistant calls `read_routine_file` for `manifest.yaml`.
+`popcorn app checkout` writes the file to your computer, with the rest of the
+template's: see
+[Read its files](https://docs.popcorn.ai/questionnaire-template.md#read-its-files).
 
 The last column says what the
 [Questionnaire](https://docs.popcorn.ai/questionnaire-template.md)
@@ -39,7 +38,7 @@ Manifest, which `#team-offsite` runs, declares under each key.
 | `tables` | additive reconcile — Tables and Columns added, attributes fixed, never dropped or renamed; see [Table Columns](https://docs.popcorn.ai/table-columns.md) | `recipients`, one Row per `Email` |
 | `channel_parameters` | nothing written: read from the Version the Routine runs, so a value the Routine changed itself stands over it; types preserved; read as `$channel.<name>` | `follow_up_days: 3`, `max_follow_ups: 3` |
 | `channel_parameter_fields` | nothing written: the Routine Settings tools read each parameter's `label` and `description` from the Version the Routine runs | a label and description for each (below) |
-| `stored_values` | nothing written: names the Scalars the Bundle's Flows keep, and which of them `get_status` reports; see below | none |
+| `stored_values` | nothing written: names the Scalars the Bundle's Flows keep, and which of them the Routine's Agent can report; see below | none |
 | `scalars` | upsert — [Scalar tiers](https://docs.popcorn.ai/scalar-tiers.md) says when an update keeps the Routine's value | `coordinator_name`, `agent_runnable_flows`, `agent_summary` |
 | `default_scalars` | **write once**, on first Install only | `popcorn.email_send_mode: send` |
 | `schedules` | replace the Schedules the Bundle manages, by (Flow, slug) — see [Schedules](https://docs.popcorn.ai/schedules.md) | one, `questionnaire-tick`, every 900 seconds |
@@ -131,10 +130,11 @@ Routine Settings tools while the Flows still read it.
 
 Questionnaire declares no stored values, so the example below is not
 Questionnaire's. `stored_values:` names the Scalars a Bundle's Flows keep,
-each with a `description` (up to 400 characters). An entry marked `readable: true` is
-reported by the `get_status` tool, ahead of the Routine's Statuses, with its
-description beside the value. That is how a Routine shares a view it keeps
-current, such as a project brief, with an assistant connected over MCP:
+each with a `description` (up to 400 characters). An entry marked
+`readable: true` can be read by the Routine's
+[Agent](https://docs.popcorn.ai/agent.md), when it is one of Popcorn's own,
+with its description beside the value. That is how the Agent can answer from
+a view the Routine keeps current, such as a project brief:
 
 ```yaml title="manifest.yaml"
 stored_values:
@@ -143,15 +143,12 @@ stored_values:
     readable: true
 ```
 
-A Scalar that is not declared readable stays private to the Bundle's Flows:
-no tool an assistant gets reads it by key. A readable key no Flow has written
-yet reads as not set, and a Workspace that guards personal data withholds the
-values.
+A readable key no Flow has written yet reads as not set, and a Workspace that
+guards personal data withholds the values from the Agent.
 
 Install writes nothing for it. Publish refuses:
 
-- more than 10 readable entries, since `get_status` reads each one on every
-  call;
+- more than 10 readable entries;
 - a key with anything but letters, digits and `._:@-`;
 - a `popcorn.*` key, which is a setting: declare it in `strings.yaml`;
 - a key named like a credential, which is never shown;
@@ -432,12 +429,6 @@ summary names the `recipients` Columns its Agent may write and the Actions
 `cta_apply` takes; its `AGENT.md` adds what each Column means and how to
 answer "Who hasn't answered?". An App Agent doesn't get the summary: its
 own prompt is its brief.
-
-> "What does #team-offsite's Agent know about this template?"
-
-> [!TIP] MCP tool call
-> Your assistant calls `get_instructions` with `guide: true`, which reads
-> `AGENT.md`.
 
 **`agent_runnable_flows`** lists the Flows Popcorn's own Agent may start.
 A Flow not listed is refused, and so is every Flow when the list can't be

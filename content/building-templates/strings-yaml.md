@@ -27,10 +27,9 @@ template's file uses, with its value, and where it shows. The words are
 the template's, so changing one needs a
 [Copy](https://docs.popcorn.ai/copying-a-template.md).
 
-> "Show me #team-offsite's strings.yaml."
-
-> [!TIP] MCP tool call
-> Your assistant calls `read_routine_file` for `strings.yaml`.
+`popcorn app checkout` writes the file to your computer, with the rest of the
+template's: see
+[Read its files](https://docs.popcorn.ai/questionnaire-template.md#read-its-files).
 
 ## How the file is read
 
