@@ -80,7 +80,7 @@ your request:
 
 Your agent shows the Row in full: every Column, its Status, and when it was
 created and last changed. For what changed before that, see
-[History](https://docs.popcorn.ai/history.md#one-items-changes).
+[History](https://docs.popcorn.ai/history.md#one-item-s-changes).
 
 ## See what it offers
 
