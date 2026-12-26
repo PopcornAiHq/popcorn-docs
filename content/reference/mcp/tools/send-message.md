@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/send-message
 title: send_message
-order: 351
+order: 348
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-25
+updated: 2026-12-26
 summary: >
   Posts a message in a Routine, visible to its members.
 concepts: []

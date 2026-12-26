@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/read-doc
 title: read_doc
-order: 343
+order: 341
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-25
+updated: 2026-12-26
 summary: >
   Read one page of the Popcorn docs by its id, or one section of it.
 concepts: []

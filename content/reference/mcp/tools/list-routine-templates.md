@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-routine-templates
 title: list_routine_templates
-order: 333
+order: 332
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-25
+updated: 2026-12-26
 summary: >
   List the Routine Templates a new Routine in this workspace can start from.
 concepts: [set-up-a-routine]
