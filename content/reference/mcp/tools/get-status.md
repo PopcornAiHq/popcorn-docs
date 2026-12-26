@@ -21,7 +21,7 @@ get_status(routine)
 
 Start here for "where are we": a template that keeps its own summary of the work (a project brief, say) reports it first, under what it means. Each item waiting for a person comes with why, and the Actions that settle it.
 
-[`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) takes one of an item's Actions on the row it names, and answers one the item doesn't offer with those it does.
+[`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) takes one of an item's Actions on the row it names. If the item doesn't offer that Action, `take_action`'s refusal lists the ones it does.
 
 Each Status shows its label (what Popcorn shows) and its stored value. [`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md) shows the items at one Status with a filter on the Status column's stored value ([`get_table`](https://docs.popcorn.ai/mcp/tools/get-table.md) names the column; it isn't always "Status").
 

@@ -21,7 +21,7 @@ take_action(routine_id, row_ids=None, action=None, fields=None, confirm=False, r
 
 An Action is one of the buttons the Routine's template puts on its items; no other name is taken. Taking one moves each item to that Action's Status and runs the work the template gives it, such as sending an email.
 
-One item it can't be taken on (not offered now, or Popcorn only), or a Connection it needs and lacks, refuses the whole call, saying why. For an item that doesn't offer it, the refusal lists the Actions the item does offer now: the name each is taken by, the Status it moves the item to, and any fields it collects.
+One item it can't be taken on (not offered now, or Popcorn only), or a Connection it needs and lacks, refuses the whole call, saying why. For an item that doesn't offer it, the refusal lists the Actions the item does offer now: the name each is taken by, the Status it moves the item to, and any fields it collects. Some are taken only in Popcorn; they're marked.
 
 Without `confirm=true` this is a dry run: it says what happens to each item and gives a `run_key`. To act, call again with the same request, `confirm=true` and that `run_key`, which acts once (sent again, it finds its run). A dry run isn't required first: `confirm=true` without a `run_key` acts on the request as given, and each such call starts its own run: an Action that sends email sends again on a second call. A timed-out confirm may still have started its Run; [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md) or [`list_runs`](https://docs.popcorn.ai/mcp/tools/list-runs.md) shows it. A confirm returns immediately with the Run, which applies it in the background (`get_run` shows how it went).
 
