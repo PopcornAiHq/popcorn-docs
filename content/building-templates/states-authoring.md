@@ -31,8 +31,8 @@ graph, and the text says so.
 > [!NOTE] Checked only by the server
 > The CLI's own checks don't look inside a graph. It is checked when the
 > server parses the [Bundle](https://docs.popcorn.ai/app-bundle.md): by
-> `create_routine_version`'s dry run, by `popcorn app validate` run logged
-> in from a Checkout of a Copy with edits, and by every
+> `popcorn app validate` run logged in from a Checkout of a Copy with
+> edits, and by every
 > [Publish](https://docs.popcorn.ai/versions.md). The check stops at the
 > first problem, so a new graph takes a few rounds, one error at a time.
 
@@ -359,13 +359,14 @@ something new.
 
 ## Change the graph: add a Snoozed State
 
-> "In my questionnaire Copy, add a Snoozed state: a waiting recipient can
-> be snoozed so nobody follows up, and resumed later."
+This change lets a person snooze a waiting recipient, so nobody follows up,
+and resume them later. Check out your
+[Copy](https://docs.popcorn.ai/copying-a-template.md) of Questionnaire and
+edit its `manifest.yaml`:
 
-> [!TIP] MCP tool call
-> Your assistant calls `list_routine_files` and `read_routine_file` for
-> `manifest.yaml`, then `create_routine_version` without `confirm` to
-> check the change, and again with `confirm=true` once you agree.
+```bash
+popcorn app checkout --channel '#team-offsite'
+```
 
 The change is the State, two Events and two Transitions:
 
@@ -404,18 +405,7 @@ act on needs its Flows or code block changed too. The Manifest's
 `agent_summary` lists the Stage values for the Routine's Agent, so add
 `snoozed` there as well.
 
-A dry run of this change with a step missing fails one check at a time.
-These are the errors in the order a first draft usually meets them:
-
-```text
-states: 'recipient': no edge reaches ['snoozed']; a state nothing enters is either dead or missing its world event
-states: 'recipient': no expected edge enters ['snoozed']; mark the edge that is the normal way in with expected: (an `also:` needs a when: [{machine: recipient, …}] naming where it leaves)
-states: recipient.snoozed has no way out and is not terminal
-```
-
-The first is the State with no Snooze edge, the second the Snooze edge
-without `expected: true`, the third Snooze without Resume. Then bump
-`version:` and say what changed:
+Bump `version:` and say what changed:
 
 ```yaml title="manifest.yaml"
 version: "0.4.0"
@@ -425,9 +415,29 @@ changelog: >-
   …
 ```
 
+Check it with `popcorn app validate ./questionnaire`. With a step missing,
+this change fails one check at a time. These are the errors in the order a
+first draft usually meets them:
+
+```text
+states: 'recipient': no edge reaches ['snoozed']; a state nothing enters is either dead or missing its world event
+states: 'recipient': no expected edge enters ['snoozed']; mark the edge that is the normal way in with expected: (an `also:` needs a when: [{machine: recipient, …}] naming where it leaves)
+states: recipient.snoozed has no way out and is not terminal
+```
+
+The first is the State with no Snooze edge, the second the Snooze edge
+without `expected: true`, the third Snooze without Resume.
+
+Then publish it. An agent running the command adds
+[`--yes`](https://docs.popcorn.ai/template-authoring.md#publish-a-version):
+
+```bash
+popcorn app publish ./questionnaire -m "STATE CHANGE: a Snoozed state"
+```
+
 > [!WARNING] Every Routine on the Copy
 > A new Version reaches every Routine on the Copy, not only the one you
-> asked about. The dry run says which.
+> checked it out from.
 
 ## Design the machines
 

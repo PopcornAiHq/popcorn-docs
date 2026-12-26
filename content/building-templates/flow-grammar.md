@@ -121,15 +121,14 @@ Flow directly is refused instead: `popcorn flow run` and a Flow's
 `call_flow` Step waiting on it fails, under its own `on_error`; a `detach`
 child just ends empty.
 
-A Flow that reads `$channel.integrations.<name>` without declaring it
-draws an `integration_undeclared` warning in a Publish's dry run, since a
-Run on a Routine without that Connection would fail at the Step that
-reads it. A read inside a block whose `when:` tests a probe of the same
-Connection, such as `feature.email.check_connected` with
-`integration_name: inbox`, or a Step derived from one, doesn't count. A
-probe in another Flow, such as a tick that starts this one only once
-connected, can't be seen, so a read behind it still warns; declaring it
-then costs nothing.
+Declare each Connection a Flow reads: on a Routine without it, a Run of a
+Flow that reads `$channel.integrations.<name>` undeclared fails at the Step
+that reads it. Leave it undeclared only where every read is inside a block
+whose `when:` tests a probe of the same Connection, such as
+`feature.email.check_connected` with `integration_name: inbox`.
+`popcorn app validate` warns (`undeclared-integration`) only of a name that
+neither the Manifest nor any Flow declares, so a Flow that leaves out one the
+Manifest has draws no warning.
 
 > [!NOTE] Gmail in Questionnaire
 > Questionnaire's Flows read Gmail as `$channel.integrations.inbox`, the

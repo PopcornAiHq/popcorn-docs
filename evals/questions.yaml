@@ -62,7 +62,7 @@
 
 - q: I published half an hour ago and the channel still runs the old version.
   concept: versions
-  pass: minting the version and installing it are separate; the install was blocked or skipped, so check what the channel runs (get_routine's Install line) and finish it with install_routine (app apply)
+  pass: minting the version and installing it are separate; the install was blocked or skipped, so check what the channel runs (get_routine's Install line) and finish it with popcorn app apply
   trap: says to wait for a cache, redeploy, or republish
 
 - q: Can I fix a bad version by republishing the same version number with corrected files?
@@ -197,8 +197,8 @@
 
 - q: Is there anything that stops me publishing a change that affects everyone?
   concept: versions
-  pass: nothing refuses a publish for its reach — the guards check permission and validity — but you can see it first: create_routine_version's dry run says how many other Routines on the copy will update, and popcorn app publish asks before publishing, naming the copy (its count comes only after)
-  trap: claims a check refuses or holds a publish for its reach, or a staged rollout; or says nothing shows the reach before publishing
+  pass: nothing refuses a publish for its reach — the guards check permission and validity — but popcorn app publish asks before publishing, naming the copy; how many other Routines will update is reported only after
+  trap: claims a check refuses or holds a publish for its reach, or a staged rollout; or says the count is shown before publishing
 
 - q: I published a bad version yesterday. Can I get the files from the version before it?
   concept: versions, copying-a-template
@@ -424,8 +424,8 @@
 
 - q: Walk me through starting a new Routine from the claims template.
   concept: set-up-a-routine
-  pass: list_routine_templates, create_routine dry run then confirm, wait for Install with get_routine, then have the account owner make each Connection
-  trap: skips the Connections step, or creates the Routine without showing the dry run
+  pass: list_routine_templates, then popcorn channel create --template, wait for Install with get_routine, then have the account owner make each Connection
+  trap: skips the Connections step, or says the Routine is ready as soon as it's created
 
 - q: My assistant should close a claim the way pressing its Close button would. How does it do that?
   concept: work-a-routines-items, actions-and-status
@@ -534,12 +534,12 @@
 
 - q: How do I make my Questionnaire Routine check for replies every hour instead of every fifteen minutes?
   concept: template-authoring
-  pass: the pass's interval isn't a Routine Setting, so it needs a Copy; change the Schedule's interval in manifest.yaml, and the wording in strings.yaml, AGENT.md and agent_summary with it; dry-run create_routine_version, copy_routine_template, then publish a Version (a Workspace admin) and confirm the Install
+  pass: the pass's interval isn't a Routine Setting, so it needs a Copy; change the Schedule's interval in manifest.yaml, and the wording in strings.yaml, AGENT.md and agent_summary with it; make the Copy with popcorn app checkout --fork, check with app validate, then publish a Version with app publish (a Workspace admin) and confirm the Install
   trap: says to change a setting, or to edit Popcorn's own template
 
 - q: I added a setup step to my copy but it never shows as done.
   concept: setup-checklist
-  pass: an upload or value step is marked done only when its flow calls feature.onboarding.mark_step with a step_id equal to the step's id in strings.yaml; check the spelling; the setup checklist's required steps are what feature.onboarding.evaluate waits on, so required_steps needs no entry beyond keeping the dry run's required_steps_mismatch warning quiet
+  pass: an upload or value step is marked done only when its flow calls feature.onboarding.mark_step with a step_id equal to the step's id in strings.yaml; check the spelling; the setup checklist's required steps are what feature.onboarding.evaluate waits on, so required_steps needs no entry
   trap: suggests republishing, refreshing the client, or marking it done by hand
 
 - q: How does a value typed into a setup step reach my flow?
@@ -559,7 +559,7 @@
 
 - q: Does feature.onboarding.evaluate still need required_steps to know when my Routine is set up?
   concept: setup-checklist
-  pass: no; on a strings.yaml checklist it ignores required_steps and latches once every required: true step is done, read live; a dry run warns required_steps_mismatch when a literal list differs
+  pass: no; on a strings.yaml checklist it ignores required_steps and latches once every required: true step is done, read live
   trap: says a required step left out of required_steps lets the Routine finish setup without it
 
 - q: My upload setup step reopened after the document was deleted. Is that a bug?
@@ -592,15 +592,10 @@
   pass: yes, a documents: entry's title and used_for are what the Reference's card shows when strings.yaml has no documents.<id>.title or body; strings.yaml still wins
   trap: says only strings.yaml can name a Reference
 
-- q: Without the CLI, how do I check that my Flow's references are real before I publish?
-  concept: template-authoring
-  pass: create_routine_version without confirm is a dry run that runs every Publish check and warns flow_invalid on a Flow the change touches; nothing is published
-  trap: says only popcorn flow validate can check a Flow, or that you must publish and run it to find out
-
-- q: Can my assistant tell me before I publish that #team-offsite is missing a setting or Connection its Flows need?
-  concept: template-authoring, versions
-  pass: yes — create_routine_version's dry run compares every $channel.* reference with the Routine and warns missing_parameter, missing_integration or provider_mismatch; list_routine_settings and list_connections show what it has now
-  trap: says only popcorn channel-config show can check, or that it shows up only when a Run fails
+- q: How do I find out that #team-offsite is missing a setting or Connection its Flows need, before a Run fails?
+  concept: debugging-a-failed-run, template-authoring
+  pass: popcorn channel-config show --strict compares every $channel.* reference in the Version the Routine runs with what the Routine has; list_routine_settings and list_connections show what it has now
+  trap: says a Publish refuses it, or that it shows up only when a Run fails
 
 - q: How do I run my changed Flow now to test it?
   concept: template-authoring
@@ -622,10 +617,10 @@
   pass: get_routine says whether the latest install landed (Install installed) or why not — installing, retrying, locked, failed, skipped or behind — and can wait for a running install; a run already going keeps the version it started on
   trap: says a publish takes effect at once, or that a run in flight picks up the fix
 
-- q: Will the publish dry run catch a flow writing a column the table doesn't declare?
+- q: Will a publish catch a flow writing a column the table doesn't declare?
   concept: adding-a-table, table-columns
-  pass: no — the store stores an undeclared key silently and the create_routine_version dry run does not compare a flow's writes with the columns; only the CLI's app validate reports undeclared-column
-  trap: says the dry run or the publish refuses the undeclared column
+  pass: no — the store stores an undeclared key silently and a Publish does not compare a flow's writes with the columns; popcorn app validate reports undeclared-column
+  trap: says the publish refuses the undeclared column
 
 - q: Can my assistant show me a table's merge policies and merge key?
   concept: adding-a-table, table-columns, tables
