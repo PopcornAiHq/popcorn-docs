@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/set-notifications
 title: set_notifications
-order: 340
+order: 336
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

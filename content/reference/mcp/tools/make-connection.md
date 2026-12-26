@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/make-connection
 title: make_connection
-order: 329
+order: 326
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

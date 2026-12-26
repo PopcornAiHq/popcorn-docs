@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/invite-teammate
 title: invite_teammate
-order: 318
+order: 317
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

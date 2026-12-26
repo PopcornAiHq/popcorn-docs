@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-workspace-members
 title: list_workspace_members
-order: 328
+order: 325
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
