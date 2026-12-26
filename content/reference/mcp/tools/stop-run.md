@@ -29,7 +29,7 @@ A guest can't stop runs; a member or admin can, in an archived Routine too.
 | `routine_id` [required] | `str` | The Routine's ID (not its name). |
 | `run` [required] | `str` | The run's reference: [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) gives it for the run it starts, and [`list_runs`](https://docs.popcorn.ai/mcp/tools/list-runs.md) and [`list_history`](https://docs.popcorn.ai/mcp/tools/list-history.md) show it beside a run still going. |
 
-**Example** — “Stop the claim tick I just started in #intake.”
+**Example** — “Stop the claim tick that's running in #intake.”
 
 ```text
 → stop_run(routine_id="c7d2…5b", run="run_WzEsImFjbWUtaW50YWtlLWNsYWltX3RpY2stMjAyNi0xMC0wNlQwOTEyMDBaLWMzZDQiLCIwMTk5YjllNi01MWMyLTdhMDgtYjNmNC02ZTFkMmM5YTBiNzUiXQ")
