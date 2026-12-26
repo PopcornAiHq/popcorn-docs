@@ -7,7 +7,7 @@ summary: >
   When a Routine's work goes wrong: find the failed Run with list_runs, read
   its error, inputs and Steps with get_run, or an Item's History with
   list_history; check Connections and the Install with get_routine; fix with
-  create_routine_version and run it again. Also Runs that succeed doing
+  `popcorn app publish` and run it again. Also Runs that succeed doing
   nothing. The CLI adds Webhook Deliveries, the full timeline and the
   Version a Run pinned.
 lede: >
@@ -27,9 +27,11 @@ Editing and publishing are the loop in
 this page is the reading half of it.
 
 A Routine's Runs are part of its
-[History](https://docs.popcorn.ai/history.md). Each step below starts with
-a prompt you might give your assistant. What only the CLI can show, and the
-CLI form of each step, is in [With the CLI](#with-the-cli) at the end.
+[History](https://docs.popcorn.ai/history.md). Most steps below start with a
+prompt you might give your agent; editing and publishing the fix use the
+[Popcorn CLI](https://docs.popcorn.ai/cli.md). What only the CLI can show,
+and the CLI form of the other steps, is in [With the CLI](#with-the-cli) at
+the end.
 
 ## Find the failed Run
 
@@ -115,8 +117,9 @@ The failures you will meet most:
   the Flow's top-level `outputs:`: resolved after the last Step, it is retried
   by the engine and the Run stays running with nothing in flight — stop it
   and fix the reference. A `$channel.<name>` reference to a parameter the
-  Routine has not set in its Routine Settings fails the same way; a
-  `create_routine_version` dry run warns of those before a Run meets one.
+  Routine has not set in its Routine Settings fails the same way;
+  `popcorn channel-config show --channel '#team-offsite'` lists those before
+  a Run meets one.
 - **An Activity's own error.** The Activity fails with its own error type
   and message. A retryable error arrives after the Step's retries ran out:
   without `on_error.retry` a Step gets up to 4 attempts, and `retry: N`
@@ -236,11 +239,11 @@ did nothing, so ask the Routine:
 > Your assistant calls `get_routine`, then `list_connections`, and
 > `make_connection` for one that is missing.
 
-`get_routine` lists each account or Webhook the template needs, and whether
-it is connected; `list_connections` says whose account each uses and what
-stops while it is missing. A `create_routine_version` dry run also warns
-when the Bundle's Flows use an Integration or a `$channel.*` parameter the
-Routine lacks, or an account of the wrong provider.
+`get_routine` lists each account or Webhook the template needs, and whether it
+is connected; `list_connections` says whose account each uses and what stops
+while it is missing. `popcorn channel-config show --channel '#team-offsite'`
+also reports a `$channel.*` parameter the Flows use and the Routine lacks, and
+an account of the wrong provider.
 
 Starting the Flow by name is refused instead: `popcorn flow run` and another
 Flow's `foundation.workflow.start_flow` get 409 `missing_integrations`, and a
@@ -348,58 +351,74 @@ The Version one Run pinned is read only in the CLI.
 
 ## Fix it and run it again
 
-1. Stop what is still running, if it should not finish:
+### Stop what is still running
 
-   > "Stop that run in #team-offsite."
+If a Run should not finish, stop it:
 
-   > [!TIP] MCP tool call
-   > Your assistant calls `list_runs`, then `stop_run`.
+> "Stop that run in #team-offsite."
 
-   The Run stops at its next Step; a Step already under way finishes, and
-   what the Run already did stays done.
-2. Fix the Bundle and check it:
+> [!TIP] MCP tool call
+> Your assistant calls `list_runs`, then `stop_run`.
 
-   > "Fix the Ask again Transition on #team-offsite's copy to write
-   > `Last Asked: null`, and check it."
+The Run stops at its next Step; a Step already under way finishes, and
+what the Run already did stays done.
 
-   > [!TIP] MCP tool call
-   > Your assistant calls `read_routine_file`, then
-   > `create_routine_version` without `confirm`, which is a dry run.
+### Fix the Bundle and check it
 
-   The dry run shows the diff and every check the Version would fail, and
-   warns of a changed Flow that fails validation. It does not catch a
-   reference that is absent only at runtime, or a value the store refuses,
-   such as the `""` above — that is what the Run just told you.
-3. Publish:
+Fix the Bundle in a Checkout of the Routine's
+[Copy](https://docs.popcorn.ai/copying-a-template.md) and check it. Here the
+Ask again Transition has to write `Last Asked: null`, and `version:` has to go
+up, as for every Publish:
 
-   > "Publish it."
+```bash
+popcorn app checkout --channel '#team-offsite'
+# ... edit ./questionnaire
+popcorn app validate ./questionnaire
+popcorn flow validate ./questionnaire
+```
 
-   > [!TIP] MCP tool call
-   > Your assistant calls `create_routine_version` with `confirm=true` and
-   > the `plan_id` from its dry run.
+`app validate` runs the checks a Publish makes. Most stop at the first
+problem, so fix what it reports and run it again. `flow validate` checks
+each Flow's references. Neither catches one that is absent only at
+runtime.
 
-   A Publish reaches every Routine on the Copy, not only this one.
-4. Wait until `get_routine` says `Install: installed`, so the next Run gets
-   the fix. `failed`, `skipped`, `locked` or `behind` will not clear by
-   waiting: follow what it says moves the Routine on (see "Which Version
-   the Run ran").
-5. Run it again the way it failed. For an Action, take it again:
+### Publish the fix
 
-   > "Ask Jane again in #team-offsite."
+```bash
+popcorn app publish ./questionnaire -m "Ask again clears Last Asked"
+```
 
-   > [!TIP] MCP tool call
-   > Your agent calls `take_action` with `ask_again`.
+A Publish reaches every Routine on the Copy, not only this one. An agent
+running it adds [`--yes`](https://docs.popcorn.ai/template-authoring.md#publish-a-version).
 
-   For a scheduled Flow, wait for its next Run, or run the Schedule now
-   from the CLI (see "A Run that never started"). A direct Run with the
-   failed Run's inputs, and a Webhook payload, are sent from the CLI too.
-6. Confirm the effect, not the Outcome: read the Rows the Run should have
-   written. For Ask again, Jane's Row should be back at *Waiting*, with
-   `Follow Ups` at 0, and the next pass should follow up. A Run can succeed
-   without writing any; see "A Run that succeeded and did nothing".
+### Wait for the Install
 
-   > [!TIP] MCP tool call
-   > Your assistant calls `get_row`, or `list_history` for what changed.
+Wait until `get_routine` says `Install: installed`, so the next Run gets the
+fix. `failed`, `skipped`, `locked` or `behind` will not clear by waiting:
+follow what it says moves the Routine on (see "Which Version the Run ran").
+
+### Run it the way it failed
+
+Run it again the way it failed. For an Action, take it again:
+
+> "Ask Jane again in #team-offsite."
+
+> [!TIP] MCP tool call
+> Your agent calls `take_action` with `ask_again`.
+
+For a scheduled Flow, wait for its next Run, or run the Schedule now
+from the CLI (see "A Run that never started"). A direct Run with the
+failed Run's inputs, and a Webhook payload, are sent from the CLI too.
+
+### Confirm the effect
+
+Confirm the effect, not the Outcome: read the Rows the Run should have
+written. For Ask again, Jane's Row should be back at *Waiting*, with `Follow
+Ups` at 0, and the next pass should follow up. A Run can succeed without
+writing any; see "A Run that succeeded and did nothing".
+
+> [!TIP] MCP tool call
+> Your assistant calls `get_row`, or `list_history` for what changed.
 
 ## With the CLI
 
@@ -626,12 +645,10 @@ version …`. Its `--json` carries the same `install` block, but no
 
    A cancel lands at the Run's next Activity boundary; `--force` terminates on
    the spot, for a Run that will not cancel.
-2. Check the Bundle: `popcorn app validate .` and
-   `popcorn flow validate <flow>.yaml`.
-3. Publish: `popcorn app publish . --bump patch -m "..." --yes`.
-4. Wait until `install.state` is `current` — `Install: CURRENT` from
+2. Fix, check and publish as in [Fix it and run it again](#fix-it-and-run-it-again).
+3. Wait until `install.state` is `current` — `Install: CURRENT` from
    `popcorn app status --channel <channel>`.
-5. For a direct Run, pass the failed Run's `inputs` from
+4. For a direct Run, pass the failed Run's `inputs` from
    `flow runs get --json` to
    `popcorn flow run <name> --channel <channel> --inputs '...'` — without
    `--wait` it prints the Version at once; then read the Run with

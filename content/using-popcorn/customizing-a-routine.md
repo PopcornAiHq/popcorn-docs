@@ -61,9 +61,6 @@ same Copy within a day.
 > From then on the Routine no longer receives the template's improvements,
 > and it never returns to them.
 
-Popcorn says which kind a change is before making it: a change that needs
-a Copy of its own is always a dry run first, and the dry run says so.
-
 > [!TIP] Which kind a Routine is today
 > A Routine's details show it as **Updates from**: Popcorn, or this
 > Workspace's own Copy.

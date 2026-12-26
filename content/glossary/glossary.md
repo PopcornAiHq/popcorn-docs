@@ -123,16 +123,16 @@ Learn more: [App Bundles](https://docs.popcorn.ai/app-bundle.md)
 
 ### Apply
 
-`install_routine` without `copy`, or `popcorn app apply`: bring one Routine on
-a Copy up to that Copy's Head, from the server's state alone. It takes no
-Version, says there is nothing to do when the Routine is current, and is the
-retry for an Install that was blocked or failed. A Routine still on Popcorn's
-version is never upgraded by an Apply, whose answer depends on the Workspace's
-Copies: with exactly one, the Routine adopts it; with two or more, the Apply is
-refused as ambiguous unless it names one; with none, nothing is installed, and
-the MCP says Popcorn's new Versions arrive through the Daily Update. An Apply
-is refused on a Routine locked against template updates. It needs a Routine
-Role of `member` or above, or a Workspace admin.
+`popcorn app apply`: bring one Routine on a Copy up to that Copy's Head, from
+the server's state alone. It takes no Version, says there is nothing to do when
+the Routine is current, and is the retry for an Install that was blocked or
+failed. A Routine still on Popcorn's version is never upgraded by an Apply,
+whose answer depends on the Workspace's Copies: with exactly one, the Routine
+adopts it, without asking; with two or more, the Apply is refused as
+ambiguous; with none, nothing is installed, and Popcorn's new Versions arrive
+through the Daily Update. An Apply is refused on a Routine locked against
+template updates. It needs a Routine Role of `member` or above, or a Workspace
+admin.
 
 Learn more: [Versions](https://docs.popcorn.ai/versions.md)
 
@@ -252,15 +252,15 @@ A Workspace's own series of Versions of a Routine Template, with one Head and a
 name; the CLI calls it a *fork line* (`kind: fork`, `fork_name`). Until a
 Routine is copied it runs Popcorn's own version, the shared series Popcorn
 publishes (MCP output says *Popcorn's*; the API, `kind: product`). Making a
-Copy (`copy_routine_template`, `popcorn app fork --name <copy>`) starts it
-byte-identical to the Version the Routine runs and moves the Routine onto it; a
-Copy is required before a Publish, and it is one-way: a Routine on a Copy never
-returns to Popcorn's version. Moving a Routine still on Popcorn's version onto
-a Copy the Workspace already has (`install_routine` with `copy`) is called
-*adoption*, and an Install in a Workspace with exactly one Copy does it
-unasked. A Workspace may own several Copies of one template, and two Copies can
-each hold a `1.0.1`. `popcorn app lines` lists them, and `list_routines` with
-`copy` lists the Routines on one.
+Copy (`popcorn app fork --name <copy>`) starts it byte-identical to the Version
+the Routine runs and moves the Routine onto it; a Copy is required before a
+Publish, and it is one-way: a Routine on a Copy never returns to Popcorn's
+version. Moving a Routine still on Popcorn's version onto a Copy the Workspace
+already has (`popcorn app fork`, naming it) is called *adoption*, and an Apply
+in a Workspace with exactly one Copy does it unasked. A Workspace may own
+several Copies of one template, and two Copies can each hold a `1.0.1`.
+`popcorn app lines` lists them, and `list_routines` with `copy` lists the
+Routines on one.
 
 Learn more: [Copying a template](https://docs.popcorn.ai/copying-a-template.md)
 
@@ -279,7 +279,6 @@ References and, where its template keeps them with the Routine, its Steps and
 the Actions between them. A change to what the Routine is built from (a new Table, a kind
 of Step its template does not offer) gives it a Copy of its own instead. That
 Copy no longer receives the template's improvements, which cannot be undone.
-Popcorn says which kind a change is before it makes it.
 
 Learn more: [Customizing a
 Routine](https://docs.popcorn.ai/customizing-a-routine.md)
@@ -472,9 +471,9 @@ confused with* `feature.state.project`, which recomposes a Row's Status.
 
 ### Publish
 
-Minting the next Version on a Copy, with `create_routine_version` or `popcorn
-app publish`. It needs a Workspace admin, starts an Install on the Routine it
-names, and reaches every other Routine on the Copy through their Daily Updates.
+Minting the next Version on a Copy, with `popcorn app publish`. It needs a
+Workspace admin, starts an Install on the Routine it names, and reaches every
+other Routine on the Copy through their Daily Updates.
 It publishes to a *Copy*, not to one Routine.
 
 Learn more: [Versions](https://docs.popcorn.ai/versions.md)

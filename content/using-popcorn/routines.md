@@ -5,10 +5,11 @@ order: 13
 group: How a Routine works
 summary: >
   A Routine is one piece of ongoing work Popcorn runs for you, such as claims
-  intake, made from a Routine Template. An assistant finds Routines with
+  intake, made from a Routine Template. An agent finds Routines with
   list_routines, reads one with get_routine — its template, the Version it
-  runs, whether the latest Install landed, its Connections — and starts a
-  new one from a template with create_routine.
+  runs, whether the latest Install landed, its Connections — and lists the
+  templates one can start from with list_routine_templates. `popcorn channel
+  create --template` starts a new one.
 lede: >
   A Routine is a piece of ongoing work Popcorn runs for you, such as claims
   intake, made from a Routine Template.
@@ -83,19 +84,27 @@ Routine shared in from another Workspace shows no Version, Connections or
 Steps, because its home Workspace manages them.
 
 > [!TIP] Waiting for an Install
-> Your assistant can wait up to 20 seconds for an Install in progress to
-> land before it answers. That is how it follows a new Routine until it is
-> ready.
+> Your agent can wait up to 20 seconds for an Install in progress to land
+> before it answers, so you can ask it whether a new Routine is ready.
 
 ## Starting one
 
 > "Which templates can I start a Routine from?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `list_routine_templates`, then `create_routine`.
+> Your agent calls `list_routine_templates`.
 
-Your assistant lists the templates this Workspace can start a Routine from,
-each with what it does and the Connections it needs. It creates the Routine
-at once, private or open to the whole Workspace, and names the Version that
-installs and the Connections someone has to set up. The walkthrough is
+Your agent lists the templates this Workspace can start a Routine from, each
+with what it does and the Connections it needs. The
+[Popcorn CLI](https://docs.popcorn.ai/cli.md) then creates the Routine, with
+the template's short name:
+
+```bash
+popcorn channel create team-offsite \
+  --template questionnaire --type private_channel
+```
+
+The Routine is created at once, private here or open to the whole Workspace,
+and its template starts installing. Anyone in the Workspace but a guest can
+create one. The walkthrough is
 [setting up your first Routine](https://docs.popcorn.ai/set-up-a-routine.md).

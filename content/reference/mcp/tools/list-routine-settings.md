@@ -10,7 +10,7 @@ summary: >
   List a Routine's settings, set or not: what its template lets this Routine
   change on its own.
 concepts: [routine-settings]
-used_with: [mcp/tools/copy-routine-template, mcp/tools/get-routine-setting, mcp/tools/update-routine-setting]
+used_with: [mcp/tools/get-routine-setting, mcp/tools/update-routine-setting]
 ---
 
 [read-only]
@@ -19,7 +19,7 @@ used_with: [mcp/tools/copy-routine-template, mcp/tools/get-routine-setting, mcp/
 list_routine_settings(routine, query=None, cursor=None)
 ```
 
-A setting changes how this Routine alone behaves: sending modes, schedules, limits, and the prompts and email templates its agents use. A changed setting reaches one Routine, can be set back, and is kept through template updates, so check here before giving the Routine its own copy of its template ([`copy_routine_template`](https://docs.popcorn.ai/mcp/tools/copy-routine-template.md)). Each prompt or email template file is its own setting, so changing one leaves the others following template updates. Each row shows the value; an unset one says what unset means, and one changed from the template default says so. Secrets show only whether they're set. [`get_routine_setting`](https://docs.popcorn.ai/mcp/tools/get-routine-setting.md) shows one in full; [`update_routine_setting`](https://docs.popcorn.ai/mcp/tools/update-routine-setting.md) changes one.
+A setting changes how this Routine alone behaves: sending modes, schedules, limits, and the prompts and email templates its agents use. A changed setting reaches one Routine, can be set back, and is kept through template updates, with no copy of the template needed. Each prompt or email template file is its own setting, so changing one leaves the others following template updates. Each row shows the value; an unset one says what unset means, and one changed from the template default says so. Secrets show only whether they're set. [`get_routine_setting`](https://docs.popcorn.ai/mcp/tools/get-routine-setting.md) shows one in full; [`update_routine_setting`](https://docs.popcorn.ai/mcp/tools/update-routine-setting.md) changes one.
 
 ## Arguments
 

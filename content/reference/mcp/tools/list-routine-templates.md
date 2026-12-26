@@ -9,7 +9,6 @@ updated: 2026-12-26
 summary: >
   List the Routine Templates a new Routine in this workspace can start from.
 concepts: [set-up-a-routine]
-used_with: [mcp/tools/create-routine]
 ---
 
 [read-only]
@@ -18,7 +17,7 @@ used_with: [mcp/tools/create-routine]
 list_routine_templates(query=None, cursor=None)
 ```
 
-Each row shows the template's name, its slug (what [`create_routine`](https://docs.popcorn.ai/mcp/tools/create-routine.md)'s `template` takes), what it does, the connections someone sets up before it runs, and the optional ones that only the work using them needs. A template this workspace can't run isn't listed. Templates this workspace made itself are listed too, marked as its own; no other workspace sees them.
+Each row shows the template's name, its slug (e.g. "claimcoordinator"), what it does, the connections someone sets up before it runs, and the optional ones that only the work using them needs. A template this workspace can't run isn't listed. Templates this workspace made itself are listed too, marked as its own; no other workspace sees them.
 
 ## Arguments
 

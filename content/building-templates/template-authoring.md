@@ -5,10 +5,11 @@ order: 1
 group: Making a change
 summary: >
   Changing an existing Routine Template, as a Copy of Questionnaire does:
-  check its settings, read its files, dry-run the edit, copy it, publish a
-  Version, confirm the Install landed, over MCP; the CLI (`app publish
-  --yes` in agent mode) is one section. A new template in Popcorn's catalog
-  is not self-serve.
+  check its settings, read its files, copy it with `app checkout --fork`,
+  edit, check with `app validate`, publish with `app publish` (`--yes` in
+  agent mode), confirm the Install landed, find a missing setting or
+  Connection, and run the changed Flow to test it. A new template in
+  Popcorn's catalog is not self-serve.
 lede: >
   Change what a Routine Template does: copy it, edit it, publish a new
   Version and confirm it installed.
@@ -25,9 +26,12 @@ so that its pass runs once an hour instead of every fifteen minutes.
 [The Questionnaire template](https://docs.popcorn.ai/questionnaire-template.md)
 describes what it is made of.
 
-Each step starts with a prompt you might give your assistant, followed by
-the MCP tools it calls. The CLI's form of the loop, and what only the CLI
-can do, is in [With the CLI](#with-the-cli) at the end.
+Copying, checking and publishing use the
+[Popcorn CLI](https://docs.popcorn.ai/cli.md), which you can run yourself or
+have an agent with a terminal run. Your agent can also read the Routine for
+you, and those steps start with a prompt you might give it. The CLI and the
+API call a Routine a *channel* and its template an *app*, so the commands
+keep those names.
 
 > [!IMPORTANT] New or changed template
 > *Changing* a template that already exists is a loop you run yourself,
@@ -85,57 +89,60 @@ The interval is also written in words: in `strings.yaml`'s
 people, so a change to the number changes them too. The `automations`
 lines in `strings.yaml` take their cadence from the Schedule itself.
 
-### Try the change
-
-> "Draft that change for #team-offsite: the Schedule every hour, and the
-> wording to match. Don't copy anything yet."
-
-> [!TIP] MCP tool call
-> Your assistant calls `create_routine_version` without `confirm`.
-
-Your assistant sends the edits as a dry run: `interval: 3600`, the three
-pieces of wording, and `version:` bumped past the one it read. The dry run
-reports every check a Publish would fail and each file's diff, and changes
-nothing. A Routine still on Popcorn's template can dry-run a change, so the
-step that can't be undone comes after the check.
-
-Each edit is a text op on one file, and carries the `sha256` the file was
-read at; a file the assistant generated rather than typed goes up through
-`create_routine_file_upload`. The
-[MCP reference](https://docs.popcorn.ai/mcp.md) has the arguments.
-
 ### Copy the template
 
-> "Give #team-offsite its own copy of the template, called team-offsite."
+```bash
+popcorn app checkout --channel '#team-offsite' --fork=team-offsite
+```
 
-> [!TIP] MCP tool call
-> Your assistant calls `copy_routine_template`, shows you the dry run, then
-> calls it again with `confirm=true`.
-
-The [Copy](https://docs.popcorn.ai/copying-a-template.md) starts
-byte-identical to the Version `#team-offsite` runs, and the Routine moves
-onto it. Other Routines made from Questionnaire stay where they are.
+This makes a Copy named `team-offsite` and writes its files to
+`./questionnaire`. The [Copy](https://docs.popcorn.ai/copying-a-template.md)
+starts byte-identical to the Version `#team-offsite` runs, and the Routine
+moves onto it. Other Routines made from Questionnaire stay where they are.
 Workspace admins and the Routine's
 [Members](https://docs.popcorn.ai/members.md), but not its guests, can make
 one.
 
 > [!CAUTION] A Copy is for good
 > The Routine never goes back to Popcorn's template and stops receiving its
-> improvements, and a Copy can't be deleted.
+> improvements, and a Copy can't be deleted. A command that names the Copy
+> doesn't ask first, and joins the Routine to a Copy that already has that
+> name. To check an edit before copying, see
+> [Try the change before copying](https://docs.popcorn.ai/copying-a-template.md#try-the-change-before-copying).
+
+`--fork` with no name uses the Workspace's one existing Copy, which can be
+far behind Popcorn's template, so it names that Copy and asks first.
+`popcorn app fork` makes the Copy without the Checkout. On a Routine already
+on a Copy, leave `--fork` out.
+
+> [!IMPORTANT] When it joins an existing Copy
+> Joining starts an Install, and until that lands the Checkout holds
+> Popcorn's version, which can't be published. Wait until `popcorn app status
+> --channel '#team-offsite'` says the Routine is current, then check out
+> again without `--fork`, adding `--force` to replace the files.
+
+### Make the change and check it
+
+Edit the files in `./questionnaire`: `interval: 3600`, the three pieces of
+wording, and a higher `version:`, which every Publish needs. Then check them:
+
+```bash
+popcorn app validate ./questionnaire
+```
+
+It publishes nothing, and reports what a Publish would refuse; see
+[Validating](#validating).
 
 ### Publish a Version
 
-> "Now make that change on the copy."
+```bash
+popcorn app publish ./questionnaire -m "Run the pass hourly"
+```
 
-> [!TIP] MCP tool call
-> Your assistant calls `create_routine_version` again with the same edits,
-> shows you the dry run, then calls it with `confirm=true` and the
-> `plan_id` that dry run gave.
-
-The Copy starts with the same files, so the edits read against Popcorn's
-Version apply to it unchanged. This dry run also shows the reach: which
-Routines the new [Version](https://docs.popcorn.ai/versions.md) goes to.
-Confirming creates it, and `#team-offsite` starts installing it at once.
+`app publish` names the Copy and asks before it sends anything. Confirming
+creates the new [Version](https://docs.popcorn.ai/versions.md), and
+`#team-offsite` starts installing it at once. The output says how many other
+Routines will take it.
 
 > [!IMPORTANT] Workspace admins only
 > Only a Workspace admin can publish a Version to a Copy.
@@ -144,6 +151,11 @@ Confirming creates it, and `#team-offsite` starts installing it at once.
 > Other Routines on the same Copy install the new Version at their next
 > [Daily Update](https://docs.popcorn.ai/versions.md), not only the one you
 > tested on.
+
+> [!WARNING] `--yes` in agent mode
+> In agent mode (`POPCORN_AGENT=1`) or any non-interactive shell there is no
+> one to answer, so `app publish` is refused unless it carries `--yes` (or
+> `POPCORN_ASSUME_YES=1`).
 
 ### Confirm the Install landed
 
@@ -159,9 +171,9 @@ once the new Version has landed. Until then the field says why not:
 `installing`, `retrying` with its attempt count, `locked`, `failed` with its
 error, `skipped` with its reason, or `behind`, and names the next step where
 one helps. Once it has landed, the Manifest shows the one Schedule at
-`interval: 3600`. If the Install didn't land, because the Routine's
-template updates were locked or another Install held it, your agent
-retries it with `install_routine`.
+`interval: 3600`. If another Install held it, or it was skipped, retry it
+with `popcorn app apply --channel '#team-offsite'`. If the Routine's template
+updates are locked, unlock them first.
 
 ## A template in Popcorn's catalog — not self-serve
 
@@ -178,14 +190,14 @@ your bundle dir                                    (author here)
       ├─▶ the bundle is published to the template registry
       │                                              (internal)
       │
-      └─▶ create_routine(template=…)                 (over MCP)
+      └─▶ popcorn channel create --template <name>   (the CLI)
 ```
 
 The Bundle is published after the deploy: one whose Flows call a new
 [Activity](https://docs.popcorn.ai/activities.md) must not become
 installable before the workers that run it exist, or a Routine created in
-that window installs cleanly and fails on its first Run. `create_routine`
-resolves only templates the server already carries, and
+that window installs cleanly and fails on its first Run. `popcorn channel
+create` resolves only templates the server already carries, and
 `list_routine_templates` is how you check that one has landed.
 
 > [!NOTE] Templates follow your Release Track
@@ -270,10 +282,8 @@ deploy:
 > Your assistant calls `search_docs`, then `read_doc` on the Activities
 > reference with the Activity's name as `section`.
 
-`create_routine_version`'s dry run checks every Flow the change touches
-against the same catalog and reports what isn't real, such as a
-reference to a key the Activity doesn't return, as a `flow_invalid`
-warning.
+`popcorn flow validate` checks a Flow against the same catalog and reports
+what isn't real, such as a reference to a key the Activity doesn't return.
 
 Questionnaire reads no Webhook. For a template that does, reading fields
 off the payload is
@@ -283,12 +293,12 @@ off the payload is
 
 Three loops, and picking the right one is most of the speed. The
 **inner** loop publishes nothing and runs as often as you like:
-`create_routine_version` without `confirm`, whose dry run runs every
-check a Publish runs and lists the warnings, and the Activities reference.
+`popcorn app validate`, `popcorn flow validate` and the Activities
+reference.
 
 The **middle** loop is the Copy above: a Publish and an Install, seconds
 per turn, no deploy. To run a pass without waiting for the Schedule, ask
-the Routine's Agent, or use the CLI:
+the Routine's Agent, or run:
 
 ```bash
 popcorn schedule trigger questionnaire-tick --channel '#team-offsite'
@@ -309,22 +319,21 @@ matches more than one Routine is answered with each candidate's ID; pass the
 ID instead.
 
 A Run also fails when a `$channel.*` reference its Flows make has nothing
-behind it. `create_routine_version`'s dry run compares every one against
-the Routine and warns on the three findings that fail a Run:
-`missing_parameter`, a referenced parameter (a Routine Setting) that is
-not set; `missing_integration`, a declared Integration that is not
-connected; and `provider_mismatch`, a Connection whose provider
-contradicts the declaration. `list_routine_settings` and
-`list_connections` show what the Routine has now.
+behind it. `popcorn channel-config show` compares every one in the
+Version the Routine runs against the Routine, and three findings fail a Run:
+a referenced parameter (a Routine Setting) that is not set, a declared
+Integration that is not connected, and a Connection whose provider
+contradicts the declaration. `list_routine_settings` and `list_connections`
+show what the Routine has now.
 
 The **outer** loop is only for a new template in Popcorn's catalog, and
 costs a deploy (see
 [A template in Popcorn's catalog](#a-template-in-popcorn-s-catalog-not-self-serve)), so a
 Bundle that installs but is wrong costs a whole deploy cycle to correct.
 For a template fed by a [Webhook](https://docs.popcorn.ai/triggers.md),
-such as `alerttracker`, it continues with `create_routine`, a test
+such as `alerttracker`, it continues with a Routine created from it, a test
 Delivery, `list_runs` to find the Run it starts, and `get_run` on that Run.
-Sending the test Delivery needs the CLI.
+The commands are in [A Webhook template](#a-webhook-template).
 
 ### Checks will not save you
 
@@ -338,8 +347,8 @@ an undeclared Column.
 is the raw log; read it as a record, since some findings predate
 [Merge Policies](https://docs.popcorn.ai/merge-policy.md).
 
-The CLI's offline checks now catch the last two (see
-[With the CLI](#with-the-cli)); nothing catches the first two: a Merge
+The offline checks now catch the last two (see
+[Validating](#validating)); nothing catches the first two: a Merge
 Policy is only wrong relative to what you meant. So install the change
 and run it, and test the **boundary**, not the happy path. In
 Questionnaire that means a recipient at an address you own,
@@ -392,55 +401,28 @@ Each line is a rule a concept page explains; every one has cost a Publish.
 11. Wording that restates a number you changed, in `strings.yaml`,
     `AGENT.md` or `agent_summary`, changed with it.
 
-## With the CLI
+## More on the commands
 
-A Checkout on disk, `app validate`'s offline rules, `--bump`, agent
-mode's `--yes`, `app lines`, `channel-config show` without an edit,
-running a Flow by name with your own inputs, and sending a Webhook
-Delivery have no MCP equivalent today; the rest is the CLI's form of the
-steps above.
+### Version numbers and messages
 
-The CLI and the API call a Routine a *channel* and its
-template an *app*, so the commands keep those names.
-
-### The loop
-
-```bash
-popcorn app checkout --channel '#team-offsite' --fork   # copy, then check out its Head
-# ... edit ./questionnaire
-popcorn app validate ./questionnaire
-popcorn app publish ./questionnaire --bump patch -m "Run the pass hourly" --yes
-popcorn app status ./questionnaire                      # has the Install landed?
-```
-
-`--fork` takes an optional name for the Copy (`--fork=offsite`);
-bare, it names the Copy it is about to use and asks, because a Workspace's
-single existing Copy can be far behind Popcorn's template. `popcorn app
-fork` makes the Copy without the Checkout. `app publish` refuses a
-Checkout of Popcorn's own version, which the CLI prints as *PRODUCT*.
-
-> [!WARNING] `--yes` in agent mode
-> `app publish` asks before it sends anything, because a Publish reaches
-> every Routine on the Copy. In agent mode (`POPCORN_AGENT=1`) or any
-> non-interactive shell there is no one to answer, so it is refused unless
-> it carries `--yes` (or `POPCORN_ASSUME_YES=1`).
+`app publish` refuses a Checkout of Popcorn's own version, which the CLI
+prints as *PRODUCT*.
 
 **`--bump patch|minor|major`** writes `version:` in `manifest.yaml` off the
 Copy's Head, and only once the Publish has been accepted, so a Publish that
 fails leaves the working copy untouched and running it again is the retry.
-Editing `version:` by hand also works; `--bump` is refused when the
+It takes the place of editing `version:` by hand, and is refused when the
 Manifest already advances past the Head. A published Version can't change,
-so `version:` must advance past the one the Checkout came from:
-`app validate` reports `version-not-advanced` offline rather than the
-server refusing it after the upload.
+so `version:` must advance past the one the Checkout came from, and
+`app validate` reports `version-not-advanced` as an error until it does,
+even when you mean to publish with `--bump`.
 
 **`-m`** records what changed on the Version, like `git commit -m`
-(`--changelog` is the deprecated spelling), as `create_routine_version`'s
-`changelog` does. The Manifest's own `changelog:` key is not read by a
-Publish to a Copy, so a Manifest that declares one while you pass no `-m`
-records nothing, and Publish says so. `app validate` warns
-`changelog-not-updated` when `changelog:` is left as the Checkout wrote
-it, since it arrives carrying the previous Version's note.
+(`--changelog` is the deprecated spelling). The Manifest's own `changelog:`
+key is not read by a Publish to a Copy, so a Manifest that declares one while
+you pass no `-m` records nothing, and Publish says so. `app validate` warns
+`changelog-not-updated` when `changelog:` is left as the Checkout wrote it,
+since it arrives carrying the previous Version's note.
 
 > [!NOTE] The printed line is the record
 > No command reads a published Version's message back, so the line
@@ -456,14 +438,15 @@ naming a Flow that is not there, a path the Bundle format does not name
 lost `app_type:` (`clears-app-type`, an error in a Checkout).
 `--strict` makes warnings fail too, the CI form. In a Checkout of a Copy's
 Head, logged in and with edits since the Checkout, it also sends the edits
-to the server, which runs the checks `create_routine_version`'s dry run
-runs, the Manifest's `tables:` and `states:` among them; otherwise it
-prints `server checks: skipped` with the reason. Its offline rules ship
+to the server, which runs the checks a Publish makes, the Manifest's
+`tables:` and `states:` among them. Most stop at the first problem, so fix
+what it reports and run it again. If the Copy's Head has moved since the
+Checkout, it reports that as an error; otherwise it prints `server checks:
+skipped` with the reason. Its offline rules ship
 with the CLI, so an older CLI can reject what the platform accepts:
 upgrade the CLI before changing the Bundle.
 
-The Activities and one Flow's references can be checked from the shell
-too:
+The Activities and one Flow's references can be checked on their own:
 
 ```bash
 popcorn flow activities --summary              # what can I call?
@@ -492,10 +475,9 @@ why not: `installing`, `retrying`, `locked`, `failed`, `skipped` or
 attempt count: only `invalid_manifest`, `invalid_schedule` and
 `bundle_rejected` mean the Head needs fixing, and `internal` means the
 platform failed, so no edit helps. The text output ends with a `Next:`
-line; for a failed, skipped or behind Routine it is `popcorn app apply`,
-the CLI's `install_routine` and the retry for an Install that did not
-land. `apply` is not a step in the loop: `app publish` already starts the
-Install.
+line; for a failed, skipped or behind Routine it is usually `popcorn app
+apply`, the retry for an Install that did not land. `apply` is not a step in
+the loop: `app publish` already starts the Install.
 
 ### The Checkout's own files
 
@@ -531,9 +513,8 @@ popcorn table rows recipients --channel '#team-offsite'
 
 `channel-config show` compares every `$channel.*` reference the Flows make
 against what the Routine has, its parameters (Routine Settings) and its
-Integrations (Connections), without an edit to dry-run. `--strict` exits
-non-zero on the three findings that fail a Run, the ones the dry run warns
-on. The `unused_*` findings are informational.
+Integrations (Connections). `--strict` exits non-zero on the three findings
+that fail a Run. The `unused_*` findings are informational.
 
 `flow run` takes a Flow's name or UUID, not only a Schedule's, and fills
 `conversation_id` from `--channel`; pass `--inputs` for the Flow's own
@@ -555,7 +536,7 @@ popcorn flow runs get <workflow-id> --channel <id> --include-errors
 
 ### Templates in the catalog
 
-`popcorn channel create '#chan' --template <name>` is `create_routine`'s
-form, and resolves only names the server already carries. `popcorn
+`popcorn channel create '#chan' --template <name>` creates a Routine from a
+template, and resolves only names the server already carries. `popcorn
 channel templates` and `popcorn app list` show what your Workspace's
 Release Track can see, as `list_routine_templates` does.

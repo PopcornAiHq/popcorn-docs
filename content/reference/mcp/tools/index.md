@@ -53,9 +53,9 @@ Routine.
 | You and your Workspace | [`delete_memory`](https://docs.popcorn.ai/mcp/tools/delete-memory.md), [`get_memory`](https://docs.popcorn.ai/mcp/tools/get-memory.md), [`get_user`](https://docs.popcorn.ai/mcp/tools/get-user.md), [`get_workspace`](https://docs.popcorn.ai/mcp/tools/get-workspace.md), [`invite_teammate`](https://docs.popcorn.ai/mcp/tools/invite-teammate.md), [`list_memories`](https://docs.popcorn.ai/mcp/tools/list-memories.md), [`list_workspace_members`](https://docs.popcorn.ai/mcp/tools/list-workspace-members.md), [`save_memory`](https://docs.popcorn.ai/mcp/tools/save-memory.md), [`set_names_and_picture`](https://docs.popcorn.ai/mcp/tools/set-names-and-picture.md), [`set_notifications`](https://docs.popcorn.ai/mcp/tools/set-notifications.md) |
 | Docs | [`read_doc`](https://docs.popcorn.ai/mcp/tools/read-doc.md), [`search_docs`](https://docs.popcorn.ai/mcp/tools/search-docs.md) |
 | Working a Routine | [`create_rows`](https://docs.popcorn.ai/mcp/tools/create-rows.md), [`delete_rows`](https://docs.popcorn.ai/mcp/tools/delete-rows.md), [`get_routine`](https://docs.popcorn.ai/mcp/tools/get-routine.md), [`get_row`](https://docs.popcorn.ai/mcp/tools/get-row.md), [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md), [`get_status`](https://docs.popcorn.ai/mcp/tools/get-status.md), [`get_table`](https://docs.popcorn.ai/mcp/tools/get-table.md), [`list_history`](https://docs.popcorn.ai/mcp/tools/list-history.md), [`list_routines`](https://docs.popcorn.ai/mcp/tools/list-routines.md), [`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md), [`list_runs`](https://docs.popcorn.ai/mcp/tools/list-runs.md), [`list_tables`](https://docs.popcorn.ai/mcp/tools/list-tables.md), [`read_history_entry`](https://docs.popcorn.ai/mcp/tools/read-history-entry.md), [`stop_run`](https://docs.popcorn.ai/mcp/tools/stop-run.md), [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md), [`update_row`](https://docs.popcorn.ai/mcp/tools/update-row.md) |
-| Setting up a Routine | [`complete_setup_step`](https://docs.popcorn.ai/mcp/tools/complete-setup-step.md), [`create_routine`](https://docs.popcorn.ai/mcp/tools/create-routine.md), [`list_connections`](https://docs.popcorn.ai/mcp/tools/list-connections.md), [`list_routine_templates`](https://docs.popcorn.ai/mcp/tools/list-routine-templates.md), [`make_connection`](https://docs.popcorn.ai/mcp/tools/make-connection.md), [`open_setup`](https://docs.popcorn.ai/mcp/tools/open-setup.md) |
+| Setting up a Routine | [`complete_setup_step`](https://docs.popcorn.ai/mcp/tools/complete-setup-step.md), [`list_connections`](https://docs.popcorn.ai/mcp/tools/list-connections.md), [`list_routine_templates`](https://docs.popcorn.ai/mcp/tools/list-routine-templates.md), [`make_connection`](https://docs.popcorn.ai/mcp/tools/make-connection.md), [`open_setup`](https://docs.popcorn.ai/mcp/tools/open-setup.md) |
 | Changing how a Routine works | [`get_instructions`](https://docs.popcorn.ai/mcp/tools/get-instructions.md), [`get_routine_setting`](https://docs.popcorn.ai/mcp/tools/get-routine-setting.md), [`list_routine_settings`](https://docs.popcorn.ai/mcp/tools/list-routine-settings.md), [`update_routine_setting`](https://docs.popcorn.ai/mcp/tools/update-routine-setting.md) |
-| Building a template | [`copy_routine_template`](https://docs.popcorn.ai/mcp/tools/copy-routine-template.md), [`create_routine_file_upload`](https://docs.popcorn.ai/mcp/tools/create-routine-file-upload.md), [`create_routine_version`](https://docs.popcorn.ai/mcp/tools/create-routine-version.md), [`install_routine`](https://docs.popcorn.ai/mcp/tools/install-routine.md), [`list_routine_files`](https://docs.popcorn.ai/mcp/tools/list-routine-files.md), [`read_routine_file`](https://docs.popcorn.ai/mcp/tools/read-routine-file.md) |
+| Building a template | [`list_routine_files`](https://docs.popcorn.ai/mcp/tools/list-routine-files.md), [`read_routine_file`](https://docs.popcorn.ai/mcp/tools/read-routine-file.md) |
 <!-- /generated -->
 
 <!-- generated: tools -->
@@ -63,11 +63,7 @@ Routine.
 
 - **[`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md)** — [writes] Returns a catch-up brief for one Agent Chat Routine: what is new, what waits on the member, and what they wait on from others.
 - **[`complete_setup_step`](https://docs.popcorn.ai/mcp/tools/complete-setup-step.md)** — [writes] [destructive] [dry run] Complete one step of a Routine's setup that asks for a value, as its card on the Today tab in Popcorn does.
-- **[`copy_routine_template`](https://docs.popcorn.ai/mcp/tools/copy-routine-template.md)** — [writes] [destructive] [dry run] Give a Routine its own named copy of the Routine Template it runs.
 - **[`create_message_upload`](https://docs.popcorn.ai/mcp/tools/create-message-upload.md)** — [writes] Get a URL to upload one file to attach to a message in a Routine.
-- **[`create_routine`](https://docs.popcorn.ai/mcp/tools/create-routine.md)** — [writes] Create a Routine in this workspace, optionally from a Routine Template.
-- **[`create_routine_file_upload`](https://docs.popcorn.ai/mcp/tools/create-routine-file-upload.md)** — [writes] Get a URL to upload one file you made, for the next version of a Routine's template.
-- **[`create_routine_version`](https://docs.popcorn.ai/mcp/tools/create-routine-version.md)** — [writes] [destructive] [dry run] Save changes as the next version of the Routine's own copy of its Routine Template.
 - **[`create_rows`](https://docs.popcorn.ai/mcp/tools/create-rows.md)** — [writes] [destructive] [dry run] Add rows to one of a Routine's tables.
 
 ## D
@@ -95,7 +91,6 @@ Routine.
 
 ## I
 
-- **[`install_routine`](https://docs.popcorn.ai/mcp/tools/install-routine.md)** — [writes] [destructive] [dry run] Install the newest version of a Routine's copy of its template, move it onto a copy the workspace already has, or give a Routine that runs no template one.
 - **[`invite_teammate`](https://docs.popcorn.ai/mcp/tools/invite-teammate.md)** — [writes] [destructive] [dry run] Invite someone to this workspace, with a message waiting for them.
 
 ## L

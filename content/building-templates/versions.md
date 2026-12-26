@@ -7,7 +7,7 @@ summary: >
   A change reaches a Routine in two steps: publishing mints an immutable
   Version of a Routine Template on its Copy, and installing brings each
   Routine on the Copy to it, the one published from at once and the rest on
-  their Daily Update. `install_routine` (`popcorn app apply`) retries a
+  their Daily Update. `app publish` starts both, and `app apply` retries a
   blocked Install. A Run keeps its Version, so a Routine upgraded mid-run
   never mixes code.
 lede: >
@@ -28,9 +28,10 @@ This guide publishes a Version of the `offsite` Copy of the
 [Questionnaire](https://docs.popcorn.ai/questionnaire-template.md)
 template, which `#team-offsite` runs, adding a `Team`
 [Column](https://docs.popcorn.ai/table-columns.md) to its `recipients`
-[Table](https://docs.popcorn.ai/tables.md). Each step starts with a prompt
-you might give your assistant, followed by the MCP tools it calls; the
-CLI's form of each is in [With the CLI](#with-the-cli).
+[Table](https://docs.popcorn.ai/tables.md). Publishing takes the
+[Popcorn CLI](https://docs.popcorn.ai/cli.md), which you can run yourself or
+have an agent with a terminal run. Your agent can also read the files and
+check the Install for you, and those steps have a prompt you might give it.
 
 ## Read the files
 
@@ -41,7 +42,17 @@ CLI's form of each is in [With the CLI](#with-the-cli).
 > `manifest.yaml`.
 
 The listing's header names the Copy and the Version edits are based on,
-the Copy's Head, with each file's sha256, which an edit must carry.
+the Copy's Head.
+
+To edit them, check the Head out to disk:
+
+```bash
+popcorn app checkout --channel '#team-offsite'
+```
+
+The files go into `./questionnaire`, named after the template. If that
+directory already has files, the command asks before it overwrites them;
+`--dir` names another one.
 
 ## Make the change
 
@@ -67,17 +78,20 @@ you choose, such as `0.4.0`.
 
 ## Publish it
 
-> "Publish that as the next version of #team-offsite's copy: add a Team
-> column to recipients."
+Check the change, then publish it:
 
-> [!TIP] MCP tool call
-> Your assistant calls `create_routine_version` with the change and
-> `changelog`, which is a dry run, then again with `confirm=true` and the
-> dry run's `plan_id` once you agree.
+```bash
+popcorn app validate ./questionnaire
+popcorn app publish ./questionnaire -m "Add a Team column to recipients"
+```
 
-The dry run shows the Version it would publish, each file's diff, every
-check it would fail, and how many other Routines on `offsite` it will
-update. `changelog` is the note recorded on the Version.
+`app validate` checks the files offline, then sends the edits to the server,
+which runs the checks a Publish makes and publishes nothing. `app publish`
+asks before it sends anything, naming the Copy. Once the Version exists it
+lists the files that changed and says how many other Routines on `offsite`
+will update, if any. `-m` is the note recorded on the Version. An agent
+running it adds
+[`--yes`](https://docs.popcorn.ai/template-authoring.md#publish-a-version).
 
 > [!WARNING] A Publish reaches every Routine on the Copy
 > `#team-offsite` installs `0.4.0` at once, and every other Routine on
@@ -88,12 +102,12 @@ update. `changelog` is the note recorded on the Version.
 > "Is #team-offsite on the new version yet?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `get_routine`, and `install_routine` only if the
-> Install did not land.
+> Your agent calls `get_routine`.
 
 `get_routine`'s **Version** line says what the Routine runs and its
-**Install** line whether the last Install landed. If it shows the Install
-blocked or failed, `install_routine` retries it: see
+**Install** line whether the last Install landed; `popcorn app status
+./questionnaire` says the same. If it shows the Install failed or was
+blocked, `popcorn app apply ./questionnaire` retries it: see
 [Installing](#installing).
 
 ## Publishing
@@ -103,10 +117,11 @@ Routine it names. It is an operation on the Copy, not on one Routine: every
 other Routine on the Copy takes the new Version on its own Daily Update. It
 needs a Workspace admin.
 
-`create_routine_version` is a dry run first. It shows the Version it would
-publish, each file's diff, every check it would fail, and the reach: how
-many other Routines on the Copy will update. `confirm=true` with the dry
-run's `plan_id` publishes, running every check again.
+`popcorn app publish` asks before it publishes, naming the Copy rather than
+a count: the reach, how many other Routines on the Copy will update, is
+reported only once the Version exists. `popcorn app validate` runs the same
+checks on the files beforehand and publishes nothing; it doesn't check that
+you are a Workspace admin.
 
 A Publish is based on the Copy's newest Version, its **Head**. A Publish
 whose base is not the Head is refused, unless the files it would publish
@@ -115,8 +130,9 @@ computed against an older Version would drop whatever the Versions in
 between changed. A
 Routine's own Version lags the Head while an Install has not landed, and
 for good on a Routine that takes no updates; that is why
-`list_routine_files` reads the Head of a Copy by default, and an edit based on what a lagging Routine runs has to be redone
-on a fresh read.
+`popcorn app checkout` and `list_routine_files` read the Head of a Copy by
+default. If someone else publishes to the Copy after your Checkout, check
+out again and redo the edits.
 
 ### What a Publish refuses
 
@@ -133,6 +149,8 @@ A Publish is refused when:
 - a Flow does not parse strictly — a misspelled key, a `call_flow` naming its
   own Flow or one the Bundle does not have, or a `foreach` asking for more
   `max_parallel` than the platform allows
+- a Flow is one every Run would refuse, such as one that refers to a Step
+  that isn't there
 - the Manifest has no `version:`, a Version that does not advance, or no
   `app_type:` or a different one from its Copy's
 - a Flow name is not a slug, or a Flow declares its own `trigger:`
@@ -144,26 +162,26 @@ A Publish is refused when:
 - a Transition's `writes` holds a value the store would refuse for its
   Column, such as `''` into a datetime Column (write `null` instead);
   staff `cta:` buttons have no `cta_apply` Flow to run; or a
-  `status_kinds:` kind would be refused by every Install. The dry run
-  names each finding by its rule: `transition_write_type`,
+  `status_kinds:` kind would be refused by every Install.
+  `popcorn app validate` names each finding by its rule: `transition_write_type`,
   `cta_apply_missing` and `status_kind_invalid`
 - the Version or its content already exists (below)
 
-### What a dry run warns about
+### What a Publish lets through
 
-`create_routine_version`'s dry run also lists warnings, each under its
-rule's name, and a Publish accepts a Version that has them. Among them:
+A Publish accepts a Version with any of these problems. Some have a command
+that finds them:
 
-| Rule | What it flags |
+| Problem | What finds it |
 |---|---|
-| `states_steps_unlisted` | a graph with a Review and no Step marker, so the Routine lists no Steps; see [the Publish checks](https://docs.popcorn.ai/states-authoring.md#checks-once-the-graph-parses) |
-| `integration_undeclared` | a Flow reading `$channel.integrations.<name>` that its `required_integrations` doesn't declare, outside a block gated on a probe of it; see [Flow grammar](https://docs.popcorn.ai/flow-grammar.md) |
-| `document_accept_mismatch` | a `documents:` entry whose `accept` differs from its Flow's `foundation.file.detect` |
-| `required_steps_mismatch` | a `feature.onboarding.evaluate` Step whose `required_steps` differs from the setup checklist's required steps; see [the setup checklist](https://docs.popcorn.ai/setup-checklist.md#how-the-routine-is-marked-set-up) |
-| `flow_invalid` | a Flow the change touches that fails the validation a Run's Flow gets, such as a reference to a key its Activity doesn't return |
-| `missing_parameter`, `missing_integration`, `provider_mismatch` | a `$channel.*` reference the Routine can't satisfy: a parameter (a Routine Setting) that is not set, a declared Integration that is not connected, or a Connection whose provider contradicts the declaration; each fails a Run |
+| a graph with a Review and no Step marker, so the Routine lists no Steps; see [the Publish checks](https://docs.popcorn.ai/states-authoring.md#checks-once-the-graph-parses) | nothing |
+| a Flow reading `$channel.integrations.<name>` that neither the Manifest nor any Flow declares; see [Flow grammar](https://docs.popcorn.ai/flow-grammar.md) | `popcorn app validate`, as an `undeclared-integration` warning |
+| a `documents:` entry whose `accept` differs from its Flow's `foundation.file.detect` | nothing |
+| a `feature.onboarding.evaluate` Step whose `required_steps` differs from the setup checklist's required steps; see [the setup checklist](https://docs.popcorn.ai/setup-checklist.md#how-the-routine-is-marked-set-up) | nothing |
+| a Flow that refers to a key its Activity doesn't return | `popcorn flow validate` |
+| a `$channel.*` reference the Routine can't satisfy: a parameter (a Routine Setting) that is not set, a declared Integration that is not connected, or a Connection whose provider contradicts the declaration; each fails a Run | `popcorn channel-config show --strict`, for the Version the Routine runs, so once the Install has landed |
 
-Every one of those checks asks *is this allowed and well-formed*. None asks
+Every check here asks *is this allowed and well-formed*. None asks
 **did you mean to do this to every Routine on the Copy**, and none refuses a
 Publish for its reach.
 
@@ -222,18 +240,21 @@ line shows what the Routine actually runs: whether an Install is running,
 retrying, failed, skipped or locked, with a failed Install's error, a
 skipped one's reason, and the next step that moves the Routine on.
 
-**`install_routine` is the retry.** It brings one
-Routine on a Copy up to the Copy's Head, takes no Version from you — there
-is no argument through which one Routine's content reaches another — and
-says there is nothing to install when the Routine already runs the Head. It works from the
-server's state alone, so it still works after the session that published has
-ended, which re-running the Publish cannot cover. On a locked Routine it is
-refused rather than queued. It needs a Routine Role of `member` or above,
-or a Workspace admin. A Routine on Popcorn's version takes new Versions
-through its Daily Update, not through a retry; an Install there in a
-Workspace that owns exactly one Copy moves it onto that Copy instead, and
-with two or more is refused as ambiguous unless it names one (see
-[copying a template](https://docs.popcorn.ai/copying-a-template.md)).
+**`popcorn app apply` is the retry.** It brings one Routine on a Copy up to
+the Copy's Head, takes no Version from you — there is no argument through
+which one Routine's content reaches another — and says there is nothing to do
+when the Routine already runs the Head. It works from the server's state
+alone, so `popcorn app apply --channel '#team-offsite'` works without the
+Checkout that published, which re-running the Publish cannot do. On a locked
+Routine it is refused rather than queued. It needs a Routine Role of
+`member` or above, or a Workspace admin.
+
+> [!CAUTION] Not on a Routine still on Popcorn's version
+> Such a Routine takes new Versions through its Daily Update, not through a
+> retry. In a Workspace that owns exactly one Copy of its template,
+> `popcorn app apply` moves it onto that Copy instead, without asking, and a
+> Copy can't be undone; with two or more it is refused as ambiguous. See
+> [copying a template](https://docs.popcorn.ai/copying-a-template.md).
 
 ## A Run keeps the Version it started on
 
@@ -260,48 +281,25 @@ with `call_flow` inherits its parent's Version.
   *n+1*. An App Agent's Flow tools are pinned to the Version of the turn that
   called them.
 
-## With the CLI
+## More on the commands
 
-Only the CLI's `--bump`, its offline `app validate` rules and a Checkout
-written to disk have no MCP equivalent today; everything else here is the
-CLI's form of a step above.
-
-| To | Over MCP | With the CLI |
-|---|---|---|
-| read the files edits are based on | `list_routine_files`, `read_routine_file` | `popcorn app checkout --channel <routine>` |
-| publish the next Version | `create_routine_version` | `popcorn app publish` |
-| see what a Routine runs, and whether its Install landed | `get_routine` (**Version** and **Install**) | `popcorn app status` |
-| retry an Install that did not land | `install_routine` | `popcorn app apply` |
-
-Check the Head out to disk, edit it, and publish from the Checkout's
-directory:
-
-```bash
-popcorn app checkout --channel team-offsite
-cd questionnaire
-popcorn app validate .
-popcorn app publish -m "Add a Team column to recipients"
-popcorn app status
-```
-
-`-m` is the note recorded on the Version, as `changelog` is over MCP.
 `app validate` checks offline, before anything is sent, that `version:` is
 higher than the checked-out Version's, and reports `clears-app-type` as an
-error on a Manifest that has lost `app_type:`. Instead of editing
-`version:` yourself, `popcorn app publish --bump minor` writes
-`version: "0.4.0"` into `manifest.yaml` once the Version exists; it is
+error on a Manifest that has lost `app_type:`. Its server checks need you to
+be logged in, with edits since the Checkout; otherwise it prints `server
+checks: skipped` with the reason.
+
+Instead of editing `version:` yourself, `popcorn app publish --bump minor`
+writes `version: "0.4.0"` into `manifest.yaml` once the Version exists; it is
 refused on a Manifest that already advances past the Head, and
 `app validate` reports the unbumped `version:` as an error, so use one or
 the other.
 
-`popcorn app publish` asks before it publishes, naming the Copy rather
-than a count, and reports the count only once the Version exists. Like
-`list_routine_files`, `popcorn app checkout` reads the Head of a Copy by
-default; `popcorn app checkout --version <id>` checks an earlier Version
-out read-only, and publishing from that Checkout is refused.
+`popcorn app checkout --version <id>` checks an earlier Version out
+read-only, and publishing from that Checkout is refused.
 
 `popcorn app status` prints the Version id and says what the Routine runs
 and whether an Install is running, retrying, failed, skipped or locked,
-ending with a `Next:` line. `popcorn app apply` is `install_routine`'s
-form, the retry; in its JSON, a Routine that already runs the Head says
+ending with a `Next:` line where something moves it on. In
+`popcorn app apply --json`, a Routine that already runs the Head says
 `already_current`.

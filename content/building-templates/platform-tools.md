@@ -89,5 +89,4 @@ tools that change the app itself confirm in their own Run and need no card.
 Every tool's definition is sent with every model call, so the Publish also
 holds an agent's Flow tools and platform tools together to one size budget.
 Name the `popcorn__` tools an agent needs rather than `popcorn_mcp` when it
-also maps many Flows. The Publish's dry run lists, for each agent, exactly the
-tools it will get and the size of each.
+also maps many Flows.

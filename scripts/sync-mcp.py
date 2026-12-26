@@ -422,11 +422,6 @@ def worked(example: dict) -> list[str]:
     return out + ["```", ""]
 
 
-# Tools that take `confirm` only for Popcorn's own channel agent: an
-# assistant's call acts at once, so their pages don't promise it a dry run.
-CONFIRM_FOR_CHANNEL_AGENT_ONLY = {"create_routine"}
-
-
 def access(tool: dict) -> str:
     """The tool's access hints as badges, which the renderer colours, and
     `[dry run]` on a tool that takes `confirm`: it only previews until called
@@ -440,9 +435,7 @@ def access(tool: dict) -> str:
             words.append("destructive")
         if h.get("idempotentHint"):
             words.append("idempotent")
-    if tool["name"] not in CONFIRM_FOR_CHANNEL_AGENT_ONLY and any(
-        a["name"] == "confirm" for a in tool["args"]
-    ):
+    if any(a["name"] == "confirm" for a in tool["args"]):
         words.append("dry run")
     return " ".join(f"[{w}]" for w in words)
 
@@ -454,7 +447,7 @@ def tool_id(name: str) -> str:
 
 
 _BULLET = re.compile(r"^[-*] ")
-# A line of example input, such as one of create_routine_version's change
+# A line of example input, such as one of update_routine_setting's change
 # shapes: JSON, shown as code rather than run into the prose around it. It
 # opens as JSON does, `{"` or `[{` or `["`: a wrapped line of prose can start
 # with a bracketed marker ("[secret]. Keep it…") and is still prose.

@@ -10,7 +10,7 @@ summary: >
   List the files of a version of a Routine's template, with each file's size
   and sha256.
 concepts: [copying-a-template, versions]
-used_with: [mcp/tools/create-routine-version, mcp/tools/read-routine-file, mcp/tools/list-routine-settings, mcp/tools/read-doc]
+used_with: [mcp/tools/read-routine-file, mcp/tools/list-routine-settings, mcp/tools/read-doc]
 ---
 
 [read-only]
@@ -19,7 +19,7 @@ used_with: [mcp/tools/create-routine-version, mcp/tools/read-routine-file, mcp/t
 list_routine_files(routine, version=None, paths=None, cursor=None)
 ```
 
-The header names the template, whether it is Popcorn's or the workspace's own copy, and the version listed. By default that's the version edits are based on: on a copy, its newest version; on Popcorn's template, the version the Routine runs, which is what a copy starts from. That version is the `base_version` [`create_routine_version`](https://docs.popcorn.ai/mcp/tools/create-routine-version.md) takes. Each row's sha256 is exact: copy it, don't retype it. Read a file's content with [`read_routine_file`](https://docs.popcorn.ai/mcp/tools/read-routine-file.md).
+The header names the template, whether it is Popcorn's or the workspace's own copy, and the version listed. By default that's the version edits are based on: on a copy, its newest version; on Popcorn's template, the version the Routine runs, which is what a copy starts from. Each row's sha256 is exact. Read a file's content with [`read_routine_file`](https://docs.popcorn.ai/mcp/tools/read-routine-file.md).
 
 To change how one Routine behaves, check [`list_routine_settings`](https://docs.popcorn.ai/mcp/tools/list-routine-settings.md) first: a copy of the template is one-way, and a new version reaches every Routine on that copy.
 

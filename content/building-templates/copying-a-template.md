@@ -26,9 +26,10 @@ This guide gives `#team-offsite`, the
 [Routine](https://docs.popcorn.ai/routines.md) from
 [Set up your first Routine](https://docs.popcorn.ai/set-up-a-routine.md),
 a Copy of its template named `offsite`, so that a later Version can add a
-`Team` Column to its `recipients` Table. Each step starts with a prompt you
-might give your assistant, followed by the MCP tools it calls; the CLI's
-form of each is in [With the CLI](#with-the-cli).
+`Team` Column to its `recipients` Table. Your agent can read the Routine for
+you, and each of those steps starts with a prompt you might give it. Making
+the Copy takes the [Popcorn CLI](https://docs.popcorn.ai/cli.md), which you
+can run yourself or have an agent with a terminal run.
 
 ## Check its settings first
 
@@ -54,32 +55,40 @@ which stay with one Routine without one, is in
 
 ## Try the change before copying
 
-> "Show me what adding a Team column to #team-offsite's recipients would
-> change. Don't make it yet."
+The Copy is the step that can't be undone, so check the edit first. Check
+out the Version the Routine runs, without copying it, then edit the files
+and validate them:
 
-> [!TIP] MCP tool call
-> Your assistant calls `list_routine_files` and `read_routine_file` for
-> `manifest.yaml`, then `create_routine_version` without `confirm`.
+```bash
+popcorn app checkout --channel '#team-offsite'
+# ... edit ./questionnaire
+popcorn app validate ./questionnaire
+```
 
-On a Routine still on Popcorn's version, `create_routine_version` is a dry
-run only: it shows each file's diff and every check the change would fail,
-and says the Routine needs its own Copy before the change can be made.
-That is the way to check an edit before copying, since the Copy is the
-step that can't be undone.
+`app validate` checks here that the files agree with each other. The checks
+a Publish makes run on the server, and only for a Checkout of a Copy, so
+here it prints `server checks: skipped`. It also reports
+`version-not-advanced` until you raise `version:` in `manifest.yaml`, which a
+Publish needs. A Checkout of Popcorn's version can't be published: once the
+Copy exists, check that out into another directory and bring over the files
+you edited, but not `.popcorn-app.json`, which records what was checked out.
 
 ## Make the Copy
 
-> "Give #team-offsite its own copy of the Questionnaire template, called
-> offsite."
+See which Copies the Workspace already has, then make a new one:
 
-> [!TIP] MCP tool call
-> Your assistant calls `get_routine` for the Routine's ID, then
-> `copy_routine_template` without `confirm`, and again with `confirm=true`
-> once you agree.
+```bash
+popcorn app lines
+popcorn app fork --channel '#team-offsite' --name offsite
+```
 
-The dry run names the Version being copied (Questionnaire 0.3.0), the new
-Copy, and any other Copies of the template the Workspace already has. A
-Copy's name is lowercase letters, digits, `-` and `_`.
+> [!CAUTION] It happens at once
+> `popcorn app fork` with a `--name` doesn't ask first, and a Copy can't be
+> undone. If the Workspace already has a Copy of the template by that name,
+> the Routine joins that one instead of getting a new one.
+
+A Copy's name is lowercase letters, digits, `-` and `_`, starting with a
+letter or digit.
 
 The Copy starts byte-identical to the Version the Routine runs, and the
 Routine moves onto it, so nothing it runs changes at that moment. Copying
@@ -88,6 +97,10 @@ of the Routine is refused, and so is a Copy of an archived Routine.
 Publishing to the Copy afterwards needs a Workspace admin: see
 [Versions](https://docs.popcorn.ai/versions.md), which takes the `Team`
 Column from here.
+
+To make the Copy and check out its files in one command, use
+`popcorn app checkout --channel '#team-offsite' --fork=offsite --dir offsite`.
+`--dir` keeps them apart from the files you tried the change in.
 
 ## See what it runs
 
@@ -103,14 +116,16 @@ and `copy` lists the Routines on the Copy that you can see.
 
 ## Moving another Routine onto the Copy
 
-> "Put #board-offsite on the offsite copy too."
+Joining a Copy the Workspace already has is the same command, naming that
+Copy:
 
-> [!TIP] MCP tool call
-> Your assistant calls `install_routine` with `copy`, as a dry run first,
-> then with `confirm=true`.
+```bash
+popcorn app fork --channel '#board-offsite' --name offsite
+popcorn app status --channel '#board-offsite'
+```
 
-`copy_routine_template` only ever starts a new Copy. Joining one the
-Workspace already has is an Install that names it, which is a dry run too.
+It starts an Install of the Copy's newest Version on `#board-offsite`, again
+without asking first, and `popcorn app status` says when that has landed.
 
 ## A Copy reaches every Routine on it
 
@@ -121,18 +136,17 @@ its own Daily Update, within a day. A `Team` Column tested on `#team-offsite`
 reaches `#board-offsite` too. The exceptions are in
 [installing](https://docs.popcorn.ai/versions.md#installing): the Install
 on the Routine you published from can be blocked, and the Daily Update
-skips some Routines. `create_routine_version`'s dry run counts the other
-Routines a new Version will update.
+skips some Routines. `popcorn app publish` says how many other Routines will
+update, but only once the Version is published.
 
 A Routine already on a Copy can never move to another one. So a change
 meant to reach some Routines and not their siblings needs a second, named
 Copy, started from a different Routine that is still on Popcorn's version;
 a second Copy can only be started from such a Routine. Once a Workspace has
 two Copies of a template, a Routine still on Popcorn's version is refused
-as ambiguous when it joins one without naming it: an `install_routine`
-with no `copy`. A
-Routine already on a Copy is unaffected; an Install there catches it up to
-its own Copy's Head.
+as ambiguous when it joins one without naming it: `popcorn app fork`
+without `--name`, or `popcorn app apply`. A Routine already on a Copy is
+unaffected; `popcorn app apply` there catches it up to its own Copy's Head.
 
 ## A Copy is one-way
 
@@ -144,28 +158,18 @@ back, but a Routine cannot be put back on it; the way back to old content is
 to publish it forward as a new Version.
 
 > [!WARNING] Joining a Copy by accident
-> Installing onto a Routine still on Popcorn's version, in a Workspace that
-> owns exactly one Copy of its template, moves it onto that Copy. That is
-> how a mistyped Routine turns one in use into an edited Copy. Over MCP
-> that Install is a dry run first, and says so.
+> Running `popcorn app apply` on a Routine still on Popcorn's version, in a
+> Workspace that owns exactly one Copy of its template, moves it onto that
+> Copy, without asking. That is how a mistyped Routine turns one in use into
+> an edited Copy. `popcorn app fork` without `--name` joins the same Copy,
+> but names it and asks first, unless you pass `--yes`.
 
 So copying is a decision about the Workspace, not a step in an edit.
 
-## With the CLI
+## See the Workspace's Copies
 
-Only `popcorn app lines`, which lists the Workspace's Copies, and a
-Checkout of a new Copy's files written to disk have no MCP equivalent
-today; the rest is the CLI's form of the steps above.
-
-| To | Over MCP | With the CLI |
-|---|---|---|
-| read a Routine's settings | `list_routine_settings` | `popcorn channel-config show`, `popcorn table scalar list` |
-| make a Copy | `copy_routine_template` | `popcorn app fork --channel team-offsite --name offsite` |
-| make a Copy and check out its files | — | `popcorn app checkout --channel team-offsite --fork=offsite` |
-| see what one Routine runs | `get_routine` | `popcorn app list --channel team-offsite` |
-| list the Workspace's Copies | — (`copy_routine_template`'s dry run names the others) | `popcorn app lines` |
-| move a Routine onto a Copy that exists | `install_routine` with `copy` | `popcorn app fork` with the existing Copy's name |
-
-`popcorn app fork` without `--name` adopts the single Copy that exists,
-and once a Workspace has two Copies of a template it is refused as
-ambiguous, like an Install that names no Copy.
+`popcorn app lines` lists every Copy the Workspace owns, with its Head and
+when that was published. `popcorn app list --channel '#team-offsite'` shows
+what one Routine runs. The CLI calls a Routine a *channel*, its template an
+*app* and a Copy a *fork line*, so its commands and their output use those
+names.

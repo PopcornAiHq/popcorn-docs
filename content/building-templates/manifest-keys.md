@@ -217,7 +217,7 @@ such as several calendars to book into. `min` is at least 1.
 > [!IMPORTANT] `halts_workflow` doesn't stop a Run
 > `halts_workflow: true` changes what people are told:
 > `list_connections` says the Routine's automations are paused until the
-> account is connected, and the summary of a new Routine says the same.
+> account is connected.
 > Nothing at run time reads it. What stops a Flow running without the
 > account is the Flow's own
 > [`required_integrations`](https://docs.popcorn.ai/flow-grammar.md), or a
@@ -363,10 +363,10 @@ status_kinds:
 | `ok` | on the finished phase, whether it finished well |
 
 The first phase starts at 0, the last ends at 100, and the bar only moves
-forward: a phase may not start before the one above it ends. A failed
-phase is not declared, since a Flow's `failure_status` writes it. A Publish
-and its dry run refuse a kind that breaks one of these rules
-(`status_kind_invalid`), since every Install of it would.
+forward: a phase may not start before the one above it ends. A failed phase is
+not declared, since a Flow's `failure_status` writes it. A Publish and
+`popcorn app validate`'s server checks refuse a kind that breaks one of these
+rules (`status_kind_invalid`), since every Install of it would.
 
 A Flow moves the chip with `foundation.status.set`, naming the kind and a
 `state`, and the Run fills in `pct`, `label`, `terminal` and `ok` from the

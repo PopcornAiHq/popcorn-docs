@@ -272,8 +272,7 @@ completed through it or an assistant leaves no required step open.
 The checklist says what setup waits on: every `required: true` step, read
 live, so Questionnaire's Flows pass no list of steps. On a checklist
 written in `strings.yaml`, a `required_steps` argument is accepted and
-ignored, and a dry run warns (`required_steps_mismatch`) when it differs
-from the checklist's required steps, leaving out Connection steps.
+ignored, even when it differs from the checklist's required steps.
 
 `email_connected` is the Flow's own probe: `false` holds the latch, and
 when it is left out the rule reads the Connection itself. Questionnaire
@@ -310,12 +309,11 @@ described in [Manifest keys](https://docs.popcorn.ai/manifest-keys.md).
 
 > [!WARNING] Only the document link is refused
 > A Bundle whose upload step and `documents:` entry disagree is refused
-> when it is validated or published. Two more disagreements are warnings
-> in a dry run, which a Publish accepts: a `documents:` entry whose
-> `accept` differs from its Flow's `foundation.file.detect`
-> (`document_accept_mismatch`), and a `required_steps` list that differs
-> from the checklist (`required_steps_mismatch`). Nothing checks the rest:
-> a step id misspelt in `mark_step` never reads done.
+> when it is validated or published. A Publish accepts the rest: a
+> `documents:` entry whose `accept` differs from its Flow's
+> `foundation.file.detect` offers files the Flow refuses or hides ones it
+> takes, and a step id
+> misspelt in `mark_step` never reads done.
 
 ## What a person sees
 
@@ -352,14 +350,10 @@ Flow's reason for refusing it, then the checklist as it now reads.
 
 ## Add a step
 
-> "Add a 'pick a sender name' step to my questionnaire copy."
-
-> [!TIP] MCP tool call
-> Your assistant calls `create_routine_version` without `confirm`, shows
-> you the dry run, then calls it with `confirm=true`.
-
-On a Copy, your assistant drafts two changes. The step itself, in
-`strings.yaml`:
+A new step is an edit to a [Copy](https://docs.popcorn.ai/copying-a-template.md)
+of the template, checked out and published as in
+[changing a Routine Template](https://docs.popcorn.ai/template-authoring.md).
+It takes two changes. The step itself, in `strings.yaml`:
 
 ```yaml title="strings.yaml"
       - id: sender_name

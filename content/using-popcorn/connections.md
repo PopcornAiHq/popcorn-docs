@@ -54,7 +54,7 @@ ones.
 
 > [!TIP] Other places it shows
 > - A template's listing names the Connections it needs before any Routine
->   exists, and creating a Routine names them again.
+>   exists.
 > - The list of Routines marks one with an unconnected Connection as
 >   `[missing a connection]`.
 > - A Routine's details show each Connection as connected, with the account
