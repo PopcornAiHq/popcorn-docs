@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-rows
 title: list_rows
-order: 329
+order: 325
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

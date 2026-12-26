@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-memory
 title: get_memory
-order: 311
+order: 310
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

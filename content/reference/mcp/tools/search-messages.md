@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/search-messages
 title: search_messages
-order: 342
+order: 337
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

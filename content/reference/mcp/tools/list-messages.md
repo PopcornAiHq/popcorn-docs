@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-messages
 title: list_messages
-order: 324
+order: 322
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

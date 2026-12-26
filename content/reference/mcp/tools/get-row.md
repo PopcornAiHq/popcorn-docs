@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-row
 title: get_row
-order: 314
+order: 313
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

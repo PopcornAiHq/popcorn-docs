@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/save-memory
 title: save_memory
-order: 340
+order: 335
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
