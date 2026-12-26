@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/create-message-upload
 title: create_message_upload
-order: 305
+order: 304
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-25
+updated: 2026-12-26
 summary: >
   Get a URL to upload one file to attach to a message in a Routine.
 concepts: []

@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-runs
 title: list_runs
-order: 335
+order: 330
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

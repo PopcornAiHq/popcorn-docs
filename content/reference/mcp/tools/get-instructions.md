@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/get-instructions
 title: get_instructions
-order: 314
+order: 310
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-25
+updated: 2026-12-26
 summary: >
   Show a Routine's Instructions, the guidance its agents work from,
   Routine-wide and for each Step.

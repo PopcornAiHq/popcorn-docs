@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/update-row
 title: update_row
-order: 354
+order: 349
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
