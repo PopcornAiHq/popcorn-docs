@@ -132,8 +132,10 @@ Questionnaire declares no stored values, so the example below is not
 Questionnaire's. `stored_values:` names the Scalars a Bundle's Flows keep,
 each with a `description` (up to 400 characters). An entry marked
 `readable: true` can be read by the Routine's
-[Agent](https://docs.popcorn.ai/agent.md), when it is one of Popcorn's own,
-with its description beside the value. That is how the Agent can answer from
+[Agent](https://docs.popcorn.ai/agent.md), when it is one of Popcorn's own or
+an App Agent given `popcorn_mcp` (see
+[Platform tools](https://docs.popcorn.ai/platform-tools.md)), with its
+description beside the value. That is how the Agent can answer from
 a view the Routine keeps current, such as a project brief:
 
 ```yaml title="manifest.yaml"

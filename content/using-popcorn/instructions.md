@@ -58,7 +58,8 @@ Instructions come from more than one place:
 
 > [!TIP] MCP tool call
 > Your agent calls `list_routine_settings`, then `get_routine_setting` for
-> each prompt, and `list_memories` for what people told the Agent.
+> each prompt. For what people told the Agent it calls `list_memories`, then
+> `get_memory` for a long one.
 
 Your agent reads two parts of a Routine's Instructions itself:
 
@@ -67,9 +68,9 @@ Your agent reads two parts of a Routine's Instructions itself:
 - **What people told the Agent**, most recently changed first.
 
 For the rest, such as what each Step asks, ask the Routine's Agent, in the
-Routine: "what instructions are you working from?" Most Routines' Agents can
-read every part. Your agent can put the question to it for you: see
-[Talking to it](https://docs.popcorn.ai/agent.md#talking-to-it).
+Routine: "what instructions are you working from?" `#team-offsite`'s Agent can
+read every part; some Routines' Agents can't. Your agent can put the question
+to it for you: see [Talking to it](https://docs.popcorn.ai/agent.md#talking-to-it).
 
 Each part is changed in its own place:
 

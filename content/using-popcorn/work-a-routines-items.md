@@ -43,7 +43,8 @@ at those Statuses and says how many there are.
 > Some Routines, such as a claims intake one, also keep a second Table,
 > `issues`, of what is waiting. Your agent lists its Rows whose `Status` is
 > `open`: each has its reason, under `Why`, and the IDs of the Rows it is
-> about. `#team-offsite` has none.
+> about. That includes Items stopped by an error, which are at no Review, so
+> count from `issues` where there is one. `#team-offsite` has none.
 
 ## List the Items at a Review
 

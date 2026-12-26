@@ -409,7 +409,7 @@
 
 - q: How do I find every claim in #intake that is still open?
   concept: tables, work-a-routines-items
-  pass: list_rows with filter {"Status": "open"} on the claims Table; query finds text in any column; there is no per-Status count yet
+  pass: list_rows with filter {"Status": "open"} on the claims Table; query finds text in any column; the filtered list says how many there are
   trap: reads every row and filters by hand, or uses a count tool that does not exist
 
 - q: Can my assistant mark an item approved by writing its Status?
@@ -464,7 +464,7 @@
 
 - q: How many items in #intake are waiting for a person, and why?
   concept: reviews, work-a-routines-items
-  pass: get_routine shows each Review with its reason and Status value, and list_rows filtered on those values lists the items and counts them; a Routine that keeps an issues Table has the reason on each open Row
+  pass: where the Routine keeps an issues Table, list_rows on it with Status open counts them, each with its Why; otherwise get_routine shows each Review's reason and Status value, and list_rows filtered on those values counts the items
   trap: reads every row and counts by hand, or says no tool can tell
 
 - q: Can my assistant see what a Routine's Steps are?

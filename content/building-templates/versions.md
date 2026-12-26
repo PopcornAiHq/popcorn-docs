@@ -182,7 +182,7 @@ A Version is identified two ways: by its **semver on its Copy**, the
 Manifest's `version:`, which you choose, and by a **digest** of its files,
 which you do not. Popcorn's version and each Copy are separate series, so two
 Copies can each hold a `1.0.1`. The number the CLI prints as a
-Version's id (`version: 913`) is a third handle, assigned by Popcorn. A
+Version's id (`version 913`) is a third handle, assigned by Popcorn. A
 Publish has four outcomes:
 
 | What you send | What happens |
