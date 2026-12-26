@@ -10,7 +10,7 @@ summary: >
   Make one of a Routine's Connections: connect an account you have signed in
   to, or make the webhook another system posts to.
 concepts: [connections]
-used_with: [mcp/tools/get-run, mcp/tools/list-connections]
+used_with: [mcp/tools/list-connections]
 ---
 
 [writes] [destructive] [dry run]
@@ -19,7 +19,7 @@ used_with: [mcp/tools/get-run, mcp/tools/list-connections]
 make_connection(routine_id, connection, account=None, confirm=False, plan_id=None, only=False, options=None)
 ```
 
-**Accounts.** For an email, calendar, files, documents (Notion, Google Docs) or tasks (Trello) Connection, call it without account first. When you have exactly one account it accepts, still signed in and allowing everything the Connection needs, that call goes on with that account: it answers with the dry run for it (or, with `confirm=true`, connects it). Otherwise it lists your accounts that can serve it, each with whether its sign-in allows everything the Connection needs; then call it with account, an address or ID from that list, for the dry run of what it will connect, what it replaces and what runs after. With `confirm=true` it connects the account, gives the Routine the access it needs, and starts the Routine's own follow-up to a Connection changing if its template has one, all in one call. The answer is each Connection made, and a run reference for that follow-up, which [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md) follows. Only your own accounts can be connected; a teammate connects theirs.
+**Accounts.** For an email, calendar, files, documents (Notion, Google Docs) or tasks (Trello) Connection, call it without account first. When you have exactly one account it accepts, still signed in and allowing everything the Connection needs, that call goes on with that account: it answers with the dry run for it (or, with `confirm=true`, connects it). Otherwise it lists your accounts that can serve it, each with whether its sign-in allows everything the Connection needs; then call it with account, an address or ID from that list, for the dry run of what it will connect, what it replaces and what runs after. With `confirm=true` it connects the account, gives the Routine the access it needs, and starts the Routine's own follow-up to a Connection changing if its template has one, all in one call. The answer is each Connection made, and a run reference for that follow-up, which runs in the background; the Connection is made whether or not it succeeds. Only your own accounts can be connected; a teammate connects theirs.
 
 **Dry run.** Without `confirm=true` the call changes nothing and returns a dry run: the Connection, the account it would use (or the accounts to choose from), and any account or webhook it would replace. Connecting the caller's own account to a Connection that has none takes effect on the first call with `confirm=true`, with no dry run needed first. Replacing an account already connected, or a webhook, is confirmed only with the dry run's `plan_id`; a confirm without one is refused and changes nothing.
 
@@ -78,7 +78,7 @@ Call again with `confirm=true` to connect adjusters@acme.example (google) as Adj
 Routine: #intake (c7d2…5b)
 Connected adjusters@acme.example (google) as Adjuster calendar.
 - Bound: gcal
-- Started the Routine's own follow-up to a Connection changing. Run: run_WzEs…; get_run with it shows how it went.
+- Started the Routine's own follow-up to a Connection changing. Run: run_WzEs…; it runs in the background, and the Connection is made whether or not it succeeds.
 - Adjuster calendar (calendar): connected
   Uses: adjusters@acme.example (google), connected by <first and last name>
   Without it: the automations that use it can't run; the rest of the Routine keeps working.

@@ -134,16 +134,16 @@ Row, and the next pass checks the recipient again.
 > [Row leases](https://docs.popcorn.ai/row-leases.md) for what a committed
 > lease does on each outcome.
 
-To see which recipients a pass skipped, ask for the failed Runs:
+To see which recipients a pass skipped, list the failed Runs with the
+[Popcorn CLI](https://docs.popcorn.ai/cli.md), then read one:
 
-> "Did any of #team-offsite's recipients fail on the last pass?"
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_runs` with `status: failed`, then `get_run`.
+```bash
+popcorn flow runs list --channel '#team-offsite' --status failed
+popcorn flow runs get <workflow-id> --channel '#team-offsite' --include-errors
+```
 
 Each failed recipient is an `ask_recipient` or `check_recipient` Run of its
-own, listed as started by another Run, while the pass that started it
-succeeded.
+own, while the pass that started it succeeded.
 
 ## What no policy catches
 

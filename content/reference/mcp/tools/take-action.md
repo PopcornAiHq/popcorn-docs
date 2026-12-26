@@ -10,7 +10,7 @@ summary: >
   Take one Action on one or more of a Routine's items, as a person pressing
   its button in Popcorn would.
 concepts: [actions-and-status]
-used_with: [mcp/tools/get-run, mcp/tools/list-runs]
+used_with: [mcp/tools/get-row]
 ---
 
 [writes] [destructive] [dry run]
@@ -23,7 +23,9 @@ An Action is one of the buttons the Routine's template puts on its items; no oth
 
 One item it can't be taken on (not offered now, or Popcorn only), or a Connection it needs and lacks, refuses the whole call, saying why. For an item that doesn't offer it, the refusal lists the Actions the item does offer now: the name each is taken by, the Status it moves the item to, and any fields it collects. Some are taken only in Popcorn; they're marked.
 
-Without `confirm=true` this is a dry run: it says what happens to each item and gives a `run_key`. To act, call again with the same request, `confirm=true` and that `run_key`, which acts once (sent again, it finds its run). A dry run isn't required first: `confirm=true` without a `run_key` acts on the request as given, and each such call starts its own run: an Action that sends email sends again on a second call. A timed-out confirm may still have started its Run; [`get_run`](https://docs.popcorn.ai/mcp/tools/get-run.md) or [`list_runs`](https://docs.popcorn.ai/mcp/tools/list-runs.md) shows it. A confirm returns immediately with the Run, which applies it in the background (`get_run` shows how it went).
+Without `confirm=true` this is a dry run: it says what happens to each item and gives a `run_key`. To act, call again with the same request, `confirm=true` and that `run_key`, which acts once: a repeat finds the first run, and starts another only if that one failed, timed out or was stopped. Once the item no longer offers the Action, as after it applied, a repeat is refused. A dry run isn't required first: `confirm=true` without a `run_key` acts on the request as given, and each such call starts its own run, sending again anything the Action sends. A confirm that timed out may still have started its Run.
+
+A confirm returns immediately with the Run, which applies the Action in the background. [`get_row`](https://docs.popcorn.ai/mcp/tools/get-row.md) shows each item's new Status once it has; an Action that keeps the Status looks the same there either way. An item that should have moved and hasn't after about a minute may have a run still going, or one that failed or was refused: the move may not be this person's to make, say, or the item changed meanwhile.
 
 ## Arguments
 
@@ -48,7 +50,7 @@ Routine: #intake (c7d2…5b) · table: claims
 
 Take: close on 1 item(s), now.
 - row 88, Close claim: Open (open) → Closed (closed)
-- It runs as the workspace's agent, for you, as the button would: what the Action sends or records is real. The template's own checks, such as who may make the move, run then and may still refuse it; get_run shows how it went.
+- It runs as the workspace's agent, for you, as the button would: what the Action sends or records is real. The template's own checks, such as who may make the move, run then and may still refuse it; get_row shows each item's new Status once it has applied.
 - run_key: Hc4pW8sN…
 
 Call again with `confirm=true` to take it, with run_key="Hc4pW8sN…" and the same items.
@@ -58,5 +60,5 @@ Call again with `confirm=true` to take it, with run_key="Hc4pW8sN…" and the sa
 Routine: #intake (c7d2…5b) · table: claims
 Taking close on 1 item(s).
 Run: run_WzEs…
-It applies in the background; get_row shows each item's new Status once it has, and get_run with that run shows how it went.
+It applies in the background; get_row shows each item's new Status once it has. If the Action moves the Status and it hasn't moved after about a minute, the run may still be going, or may have failed or been refused: the move may not be this person's to make, say, or the item changed meanwhile.
 ```

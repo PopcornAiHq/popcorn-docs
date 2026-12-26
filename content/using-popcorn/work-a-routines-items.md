@@ -78,17 +78,9 @@ your request:
 > [!TIP] MCP tool call
 > Your assistant calls `get_row`.
 
-Your assistant shows the Row in full: every Column, its Status, and when it
-was created and last changed.
-
-> "What has happened with Jane so far?"
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_history`.
-
-Your assistant shows what happened to the Item, newest first: each change,
-who or what made it and why, and the work that made it. See
-[History](https://docs.popcorn.ai/history.md).
+Your agent shows the Row in full: every Column, its Status, and when it was
+created and last changed. For what changed before that, see
+[History](https://docs.popcorn.ai/history.md#one-item-s-changes).
 
 ## See what it offers
 
@@ -118,12 +110,20 @@ them.
 > "Jane answered at standup. Mark Jane as answered."
 
 > [!TIP] MCP tool call
-> Your assistant calls `take_action`, then `get_run` to see it applied.
+> Your agent calls `take_action`, then `get_row` for the new Status.
 
 Taking an Action is the same as pressing its button: anything it sends or
-records happens. You named the Item and the Action, so your assistant takes
+records happens. You named the Item and the Action, so your agent takes
 it straight away. Otherwise it shows you first what happens to each Item,
 and acts once you agree.
+
+> [!NOTE] A Status that doesn't move
+> The Action applies in the background, and the Routine can still refuse it,
+> such as when the Item changed meanwhile. The Row doesn't say so: if an
+> Action that moves the Status hasn't moved it after about a minute, its Run
+> may still be going, or may have failed or been refused. To see which, read
+> the Run with the CLI:
+> [Debug a failed Run](https://docs.popcorn.ai/debugging-a-failed-run.md).
 
 If you ask again after the reply-by date has passed, the next Run marks
 them *No response* again, so

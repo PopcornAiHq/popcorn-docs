@@ -419,8 +419,8 @@
 
 - q: Did the Routine's reminder emails go out yesterday? Can my assistant check?
   concept: history
-  pass: that is the Routine's History; list_history shows an item's email turns and the runs that changed it, one item at a time and back as far as Popcorn keeps it; the conversation and email bodies are read in Popcorn
-  trap: claims an assistant tool reads the Routine's messages, or a timeline of the whole Routine at once
+  pass: that is the Routine's History; Popcorn shows each change to an Item, newest first, in its Activity log on the web or Change History on iPhone; an agent can read how the Item is now with get_row or list_rows, and the conversation with list_messages
+  trap: names a tool that reads an item's history, or a timeline of the whole Routine at once
 
 - q: Walk me through starting a new Routine from the claims template.
   concept: set-up-a-routine
@@ -474,8 +474,8 @@
 
 - q: What happened with Ben Garrett's intake, and who sent the retainer?
   concept: history
-  pass: list_history with the item's row ID lists each change newest first, with who or what made it (a member by name, or Popcorn for the work it was doing), the Status moves, and the runs that changed it
-  trap: says to read get_row's last-changed time, or that no tool shows an item's history
+  pass: the Item's Activity log in Popcorn on the web lists each change newest first, with the Status moves and why; it names a member who edited the Item, not who pressed an Action's button; get_row shows only how the Item is now
+  trap: says get_row or list_rows shows the earlier changes, or names a tool that reads an item's history
 
 - q: How do I add a question to the intake Step?
   concept: steps, change-how-a-routine-behaves
@@ -491,11 +491,6 @@
   concept: connections
   pass: list_connections lists each Connection the Routine needs as made or NOT MADE, whose account it uses, and what stops without it; make_connection makes a missing one after a dry run, from an account the person has signed in to
   trap: says no tool shows what stops without a Connection, or asks for a password
-
-- q: Show me one change to an item in full, with what the run that made it did.
-  concept: history
-  pass: read_history_entry with an entry_id from list_history shows every field the change touched, before and after, and the run that made it, step by step
-  trap: says get_row shows the earlier values, or that only the one-line summary is available
 
 - q: How do I replace the fee schedule document on my Routine?
   concept: reference-documents
@@ -599,17 +594,17 @@
 
 - q: How do I run my changed Flow now to test it?
   concept: template-authoring
-  pass: the CLI runs it — popcorn schedule trigger for a Schedule the template declares (the Routine's Agent can run one too), popcorn flow run for a Flow by name with your own inputs; get_run with wait_seconds follows the Run, list_rows shows what it wrote
+  pass: the CLI runs it — popcorn schedule trigger for a Schedule the template declares (the Routine's Agent can run one too), popcorn flow run for a Flow by name with your own inputs, and --wait follows the Run; list_rows shows what it wrote
   trap: says an MCP tool runs any Flow with arbitrary inputs
 
 - q: A scheduled run in my Routine failed. Can my assistant tell me why?
   concept: debugging-a-failed-run, history
-  pass: yes — list_runs with status failed finds it, and get_run shows the error it failed with, its inputs and its newest steps, each failed step with its message
-  trap: says only the CLI can read a run's failure, or sends the user to the Routine's messages
+  pass: with the Popcorn CLI — popcorn flow runs list --status failed finds it, and popcorn flow runs get --include-errors shows the error it failed with and its inputs; an agent with a terminal can run both
+  trap: names an MCP tool that reads a run's failure, or sends the user to the Routine's messages
 
 - q: My flow's run says succeeded but nothing changed.
   concept: debugging-a-failed-run, on-error
-  pass: succeeded only means no error — a step failed under on_error skip (get_run still lists it as failed), a child run failed under the pass, the code block decided there was nothing to do, a required integration is not connected (get_routine, list_connections), or it launched another run and finished
+  pass: succeeded only means no error — a step failed under on_error skip (popcorn flow runs get --include-errors still lists it), a child run failed under the pass, the code block decided there was nothing to do, a required integration is not connected (get_routine, list_connections), or it launched another run and finished
   trap: says succeeded means the work was done, or to re-publish the bundle
 
 - q: I published a fix. How do I know the Routine is running it?
@@ -629,7 +624,7 @@
 
 - q: Can my assistant see a webhook's failed deliveries?
   concept: debugging-a-failed-run
-  pass: not directly — list_runs shows runs a webhook started; a delivery that started no run is read only with popcorn webhook deliveries
+  pass: only with the Popcorn CLI, from a terminal — popcorn webhook deliveries --status failed --json lists them, a delivery that started no run included
   trap: names an MCP tool that lists webhook deliveries
 
 - q: How do I make sure a Row my Flow claimed is released even when the Run fails or times out?

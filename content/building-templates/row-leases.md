@@ -153,7 +153,12 @@ existed uses this form, so it keeps working unchanged.
 > "Is anything holding recipient 12 in #team-offsite, and since when?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `get_row`, then `list_history` for that Row.
+> Your agent calls `get_row`.
 
-The holder Column says which Run holds the Row, and the Row's History shows
-the claim, the release, and any `lease_lapsed` takeover.
+The holder Column says which Run holds the Row: a lease's value is
+`lease:<workflow-id>/<run-id>`. The [Popcorn CLI](https://docs.popcorn.ai/cli.md)
+shows when that Run started, and whether it is still going:
+
+```bash
+popcorn flow runs get <workflow-id> --run-id <run-id> --channel '#team-offsite'
+```

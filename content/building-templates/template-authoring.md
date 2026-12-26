@@ -302,18 +302,22 @@ popcorn schedule trigger questionnaire-tick --channel '#team-offsite'
 ```
 
 It does for real what the Schedule does, and leaves the Schedule as it was.
-Then:
+Once the Run starts, it prints the `workflow_id` that `flow runs get` reads:
 
-> "How did #team-offsite's last pass go? List the recipients it touched."
+```bash
+popcorn flow runs get <workflow-id> --channel '#team-offsite' --include-errors
+```
+
+That shows a failed Run's error, and the Activities a running one has in
+flight. Each recipient is a Run of its own, so a pass can succeed when one
+failed: `popcorn flow runs list --status failed` finds it, and without
+`--status` lists every Run a Schedule or a Webhook started. Then read the
+Rows it wrote:
+
+> "List the recipients in #team-offsite, and when each last changed."
 
 > [!TIP] MCP tool call
-> Your agent calls `list_runs` with `status: all`, `get_run` with
-> `wait_seconds`, then `list_rows` on `recipients`.
-
-`get_run` shows a failed Run's error, and a running one's current Step;
-`list_runs` finds the Runs a Schedule or a Webhook started. A `#name` that
-matches more than one Routine is answered with each candidate's ID; pass the
-ID instead.
+> Your agent calls `list_rows` on `recipients`.
 
 A Run also fails when a `$channel.*` reference its Flows make has nothing
 behind it. `popcorn channel-config show` compares every one in the
@@ -329,7 +333,7 @@ costs a deploy (see
 Bundle that installs but is wrong costs a whole deploy cycle to correct.
 For a template fed by a [Webhook](https://docs.popcorn.ai/triggers.md),
 such as `alerttracker`, it continues with a Routine created from it, a test
-Delivery, `list_runs` to find the Run it starts, and `get_run` on that Run.
+Delivery, and `popcorn flow runs get` on the Run it starts.
 The commands are in [A Webhook template](#a-webhook-template).
 
 ### Checks will not save you
@@ -515,8 +519,7 @@ that fail a Run. The `unused_*` findings are informational.
 `flow run` takes a Flow's name or UUID, not only a Schedule's, and fills
 `conversation_id` from `--channel`; pass `--inputs` for the Flow's own
 arguments. Every Run carries `outcome` (`succeeded`, `failed` or
-`still_running`): poll that, not `status`, as `--wait` does. `flow runs`
-and `table rows` are the CLI's `list_runs` and `list_rows`.
+`still_running`): poll that, not `status`, as `--wait` does.
 
 ### A Webhook template
 
