@@ -146,7 +146,7 @@ answers one that does not mention it.
 > [!NOTE] Questionnaire ignores `popcorn.app_mode`
 > Its follow-up days are real days whatever `popcorn.app_mode` says, and
 > it has no `set_app_mode` Flow. To try it quickly, run its Schedule now
-> instead.
+> with `popcorn schedule trigger` instead.
 
 Declare none of them under `scalars:`.
 

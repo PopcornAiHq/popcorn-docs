@@ -64,8 +64,8 @@ Your assistant makes the choice as pressing its button would; see
 
 > [!NOTE] Some choices are made in Popcorn
 > A choice that opens a form, such as sending an agreement whose fields a
-> person checks first, is made in Popcorn. Your assistant lists it and says
-> so.
+> person checks first, is made in Popcorn. Asked to make it, your agent is
+> refused and says so.
 
 ## Work done outside Popcorn
 

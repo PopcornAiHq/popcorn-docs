@@ -4,12 +4,12 @@ title: Set up your first Routine
 order: 3
 group: Getting started
 summary: >
-  Setting up a Routine from the Questionnaire template: pick it with
+  Setting up a new Routine from the Questionnaire template: pick it with
   list_routine_templates, create it with create_routine, check what's left
   with open_setup, connect Gmail with make_connection, upload the
   questionnaire in Popcorn, set the reply-by date with complete_setup_step,
-  add a recipient with create_rows, find what starts its work with
-  list_triggers, and read the replies with list_rows.
+  add a recipient with create_rows, and see each one's Status and read the
+  replies with list_rows.
 lede: >
   Ask your AI assistant to set up a Routine from a template, make its
   Connections and check it's ready to run.
@@ -159,36 +159,25 @@ Each email address appears once in the Table, so adding one that's already
 there updates its Row instead. To add everyone at once, give your assistant
 the whole list; a list of more than ten is shown to you before it's added.
 
-## See what starts its work
+## Check the email went out
 
-> "What sets #team-offsite working?"
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_triggers`.
-
-Your assistant shows how work arrives: the Routine's
-[Schedules](https://docs.popcorn.ai/triggers.md) and when they run, the
-messages and documents that start work, and any other system that posts to
-it.
-
-`#team-offsite` has one Schedule that runs every fifteen minutes. Each Run
-emails anyone new, such as Jane, and marks them *Waiting*. It then reads
-replies, records the answers on each Row, and follows up on any questions
-still open. Replacing the questionnaire also starts work, reading in the new
-questions.
-
-> "Run that Schedule now."
+> "Has #team-offsite emailed Jane yet?"
 
 > [!TIP] MCP tool call
-> Your assistant calls `run_trigger`.
+> Your agent calls `list_rows`.
 
-Your assistant runs it straight away, with the same work as a scheduled
-Run, so Jane is emailed within a minute instead of at the next
-quarter-hour. See [Triggers](https://docs.popcorn.ai/triggers.md).
+`#team-offsite` works on a [Schedule](https://docs.popcorn.ai/triggers.md)
+that runs every fifteen minutes, so Jane's email goes out within about that
+long. Each Run emails anyone new and marks them *Waiting*, which is how your
+agent can tell. It then reads replies, records the answers on each Row, and
+follows up on any questions still open. Replacing the questionnaire also
+starts work, reading in the new questions.
 
-> [!NOTE] One Run at a time
-> If a Run of that Schedule is already going, nothing new starts. Ask again
-> once it has finished.
+> [!TIP] Don't want to wait?
+> Ask the Routine's [Agent](https://docs.popcorn.ai/agent.md), in
+> `#team-offsite` in Popcorn, to run its Schedule now. It says what will
+> run, and starts it once you agree. If a Run is already going, nothing new
+> starts.
 
 ## See the replies
 

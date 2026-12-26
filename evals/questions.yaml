@@ -382,9 +382,9 @@
   pass: no, where the template keeps its steps with the Routine; changing, adding or reordering steps stays with that Routine, an earlier version or the template's own can be put back, and only a kind of step the template does not offer needs a copy of its own
   trap: says any change to the steps gives the Routine a copy of its own, or that it cannot be undone
 
-- q: Can my assistant run our Routine's morning schedule right now without waiting?
+- q: Can I run our Routine's morning schedule right now without waiting?
   concept: triggers
-  pass: run_trigger runs a schedule now with its usual inputs after a dry run and confirm=true; the next scheduled run still happens; only schedules can be run this way
+  pass: ask the Routine's Agent in the Routine, which says what will run and starts it once you agree; the next scheduled run still happens; only schedules can be run this way
   trap: says to change the schedule's time, or that a message or webhook Trigger can be run the same way
 
 - q: The Routine says an account is missing. Can my assistant connect our Gmail for it?
@@ -394,7 +394,7 @@
 
 - q: Where does a Routine get the policy document it checks claims against?
   concept: reference-documents
-  pass: it is a Reference, added by a person in Popcorn; some documents start work when added, which list_triggers shows
+  pass: it is a Reference, added by a person in Popcorn; some documents start work when added
   trap: puts the policy in a Table as a row, or has it added anywhere but in Popcorn
 
 - q: How do I make one Routine wait three days between reminders instead of seven?
@@ -424,12 +424,12 @@
 
 - q: Walk me through starting a new Routine from the claims template.
   concept: set-up-a-routine
-  pass: list_routine_templates, create_routine dry run then confirm, wait for Install with get_routine, have the account owner make each Connection in Popcorn, then list_triggers
+  pass: list_routine_templates, create_routine dry run then confirm, wait for Install with get_routine, then have the account owner make each Connection
   trap: skips the Connections step, or creates the Routine without showing the dry run
 
 - q: My assistant should close a claim the way pressing its Close button would. How does it do that?
   concept: work-a-routines-items, actions-and-status
-  pass: list_actions on the row, take_action close as a dry run, then confirm=true with its run_key; get_row shows the new Status
+  pass: take_action with the item's row_ids and close, confirmed with confirm=true (after a dry run, with the run_key it gave); one the item doesn't offer is refused with the Actions it does; get_row shows the new Status
   trap: sets the Status column with update_row
 
 - q: What happens if a client doesn't reply to the Routine's emails?
@@ -459,7 +459,7 @@
 
 - q: Which clients in #intake are waiting at the retainer Review?
   concept: work-a-routines-items, reviews
-  pass: list_rows on the Routine's Table filtered on the Status value of that Review, such as retainer_review (shown in Popcorn as Needs retainer review); list_actions then shows Send retainer, Already signed and Do not send retainer
+  pass: list_rows on the Routine's Table filtered on the Status value of that Review, such as retainer_review (shown in Popcorn as Needs retainer review)
   trap: says to filter on the label text, or that take_action can send the retainer itself
 
 - q: How many items in #intake are waiting for a person, and why?
@@ -602,10 +602,10 @@
   pass: yes — create_routine_version's dry run compares every $channel.* reference with the Routine and warns missing_parameter, missing_integration or provider_mismatch; list_routine_settings and list_connections show what it has now
   trap: says only popcorn channel-config show can check, or that it shows up only when a Run fails
 
-- q: How does my assistant run my changed Flow now to test it, over MCP?
+- q: How do I run my changed Flow now to test it?
   concept: template-authoring
-  pass: run_trigger runs a Schedule the template declares (a dry run, then confirm=true), get_run with wait_seconds follows the Run, list_rows shows what it wrote; a Flow run by name with your own inputs needs the CLI's flow run
-  trap: says MCP can run any Flow with arbitrary inputs, or that nothing over MCP can start a Run
+  pass: the CLI runs it — popcorn schedule trigger for a Schedule the template declares, popcorn flow run for a Flow by name with your own inputs; get_run with wait_seconds follows the Run, list_rows shows what it wrote
+  trap: says an MCP tool runs any Flow with arbitrary inputs
 
 - q: A scheduled run in my Routine failed. Can my assistant tell me why?
   concept: debugging-a-failed-run, history
@@ -634,7 +634,7 @@
 
 - q: Can my assistant see a webhook's failed deliveries?
   concept: debugging-a-failed-run
-  pass: not directly — list_triggers lists the webhooks and list_runs shows runs a webhook started; a delivery that started no run is read only with popcorn webhook deliveries
+  pass: not directly — list_runs shows runs a webhook started; a delivery that started no run is read only with popcorn webhook deliveries
   trap: names an MCP tool that lists webhook deliveries
 
 - q: How do I make sure a Row my Flow claimed is released even when the Run fails or times out?

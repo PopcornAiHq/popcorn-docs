@@ -24,8 +24,7 @@ the inputs each fire passes.
 > "Show me the schedule in #team-offsite's template."
 
 > [!TIP] MCP tool call
-> Your assistant calls `list_triggers`, then `read_routine_file` for
-> `manifest.yaml`.
+> Your agent calls `read_routine_file` for `manifest.yaml`.
 
 The [Questionnaire](https://docs.popcorn.ai/questionnaire-template.md)
 template that `#team-offsite` runs has one Schedule. Every fifteen minutes
@@ -119,20 +118,13 @@ a plain daily cron of class `deadline` or `window` away from the top of
 the hour. Questionnaire has no
 `set_app_mode` Flow, so its Schedule matches its Manifest.
 
-> "Do #team-offsite's live schedules match its template?"
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_triggers`, then `read_routine_file` for
-> `manifest.yaml`.
-
-Your assistant reads each live Schedule's cadence, and whether it is
-paused, against the Manifest's. It sees that they differ, not which
-differences the platform made.
+To compare the two, run `popcorn app status`, which also says which
+differences the platform made (see [With the CLI](#with-the-cli)).
 
 ## With the CLI
 
 Two checks here have no MCP equivalent today: an offline check of the
-Manifest's Schedules, and a comparison that explains each live difference.
+Manifest's Schedules, and a comparison of the live ones with it.
 
 `app validate` reports an entry naming both `interval:` and `cron:` as
 `schedule-two-triggers`, before anything reaches the server.
