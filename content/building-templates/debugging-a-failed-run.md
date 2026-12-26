@@ -351,60 +351,74 @@ The Version one Run pinned is read only in the CLI.
 
 ## Fix it and run it again
 
-1. Stop what is still running, if it should not finish:
+### Stop what is still running
 
-   > "Stop that run in #team-offsite."
+If a Run should not finish, stop it:
 
-   > [!TIP] MCP tool call
-   > Your assistant calls `list_runs`, then `stop_run`.
+> "Stop that run in #team-offsite."
 
-   The Run stops at its next Step; a Step already under way finishes, and
-   what the Run already did stays done.
-2. Fix the Bundle in a Checkout of the Routine's
-   [Copy](https://docs.popcorn.ai/copying-a-template.md) and check it. Here
-   the Ask again Transition has to write `Last Asked: null`, and `version:`
-   has to go up, as for every Publish:
+> [!TIP] MCP tool call
+> Your assistant calls `list_runs`, then `stop_run`.
 
-   ```bash
-   popcorn app checkout --channel '#team-offsite'
-   # ... edit ./questionnaire
-   popcorn app validate ./questionnaire
-   popcorn flow validate ./questionnaire
-   ```
+The Run stops at its next Step; a Step already under way finishes, and
+what the Run already did stays done.
 
-   `app validate` runs the checks a Publish makes. Most stop at the first
-   problem, so fix what it reports and run it again. `flow validate` checks
-   each Flow's references. Neither catches one that is absent only at
-   runtime.
-3. Publish:
+### Fix the Bundle and check it
 
-   ```bash
-   popcorn app publish ./questionnaire -m "Ask again clears Last Asked"
-   ```
+Fix the Bundle in a Checkout of the Routine's
+[Copy](https://docs.popcorn.ai/copying-a-template.md) and check it. Here the
+Ask again Transition has to write `Last Asked: null`, and `version:` has to go
+up, as for every Publish:
 
-   A Publish reaches every Routine on the Copy, not only this one. An agent
-   running it adds [`--yes`](https://docs.popcorn.ai/template-authoring.md#publish-a-version).
-4. Wait until `get_routine` says `Install: installed`, so the next Run gets
-   the fix. `failed`, `skipped`, `locked` or `behind` will not clear by
-   waiting: follow what it says moves the Routine on (see "Which Version
-   the Run ran").
-5. Run it again the way it failed. For an Action, take it again:
+```bash
+popcorn app checkout --channel '#team-offsite'
+# ... edit ./questionnaire
+popcorn app validate ./questionnaire
+popcorn flow validate ./questionnaire
+```
 
-   > "Ask Jane again in #team-offsite."
+`app validate` runs the checks a Publish makes. Most stop at the first
+problem, so fix what it reports and run it again. `flow validate` checks
+each Flow's references. Neither catches one that is absent only at
+runtime.
 
-   > [!TIP] MCP tool call
-   > Your agent calls `take_action` with `ask_again`.
+### Publish the fix
 
-   For a scheduled Flow, wait for its next Run, or run the Schedule now
-   from the CLI (see "A Run that never started"). A direct Run with the
-   failed Run's inputs, and a Webhook payload, are sent from the CLI too.
-6. Confirm the effect, not the Outcome: read the Rows the Run should have
-   written. For Ask again, Jane's Row should be back at *Waiting*, with
-   `Follow Ups` at 0, and the next pass should follow up. A Run can succeed
-   without writing any; see "A Run that succeeded and did nothing".
+```bash
+popcorn app publish ./questionnaire -m "Ask again clears Last Asked"
+```
 
-   > [!TIP] MCP tool call
-   > Your assistant calls `get_row`, or `list_history` for what changed.
+A Publish reaches every Routine on the Copy, not only this one. An agent
+running it adds [`--yes`](https://docs.popcorn.ai/template-authoring.md#publish-a-version).
+
+### Wait for the Install
+
+Wait until `get_routine` says `Install: installed`, so the next Run gets the
+fix. `failed`, `skipped`, `locked` or `behind` will not clear by waiting:
+follow what it says moves the Routine on (see "Which Version the Run ran").
+
+### Run it the way it failed
+
+Run it again the way it failed. For an Action, take it again:
+
+> "Ask Jane again in #team-offsite."
+
+> [!TIP] MCP tool call
+> Your agent calls `take_action` with `ask_again`.
+
+For a scheduled Flow, wait for its next Run, or run the Schedule now
+from the CLI (see "A Run that never started"). A direct Run with the
+failed Run's inputs, and a Webhook payload, are sent from the CLI too.
+
+### Confirm the effect
+
+Confirm the effect, not the Outcome: read the Rows the Run should have
+written. For Ask again, Jane's Row should be back at *Waiting*, with `Follow
+Ups` at 0, and the next pass should follow up. A Run can succeed without
+writing any; see "A Run that succeeded and did nothing".
+
+> [!TIP] MCP tool call
+> Your assistant calls `get_row`, or `list_history` for what changed.
 
 ## With the CLI
 
