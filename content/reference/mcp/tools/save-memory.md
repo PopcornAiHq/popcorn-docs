@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/save-memory
 title: save_memory
-order: 348
+order: 345
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-25
+updated: 2026-12-26
 summary: >
   Keep something about the person you work for, for every later session of
   yours to read: your own memory in this workspace, under the name

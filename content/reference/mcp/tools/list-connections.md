@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-connections
 title: list_connections
-order: 327
+order: 326
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-25
+updated: 2026-12-26
 summary: >
   List the Connections a Routine needs: the accounts and other services its
   template works through.

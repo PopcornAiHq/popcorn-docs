@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-runs
 title: list_runs
-order: 336
+order: 335
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-25
+updated: 2026-12-26
 summary: >
   The Routine's runs, newest first: the work each did or is doing, how it
   ended, when, what started it, and its reference.
