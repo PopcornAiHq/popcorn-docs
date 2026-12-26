@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-routine
 title: get_routine
-order: 312
+order: 311
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

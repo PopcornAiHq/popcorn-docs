@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-table
 title: get_table
-order: 317
+order: 315
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

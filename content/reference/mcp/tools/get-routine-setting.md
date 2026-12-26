@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-routine-setting
 title: get_routine_setting
-order: 313
+order: 312
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

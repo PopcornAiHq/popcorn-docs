@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/react-to-message
 title: react_to_message
-order: 335
+order: 331
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
