@@ -108,6 +108,8 @@ CONCEPTS: dict[str, tuple[str, ...] | None] = {
     "messages": None,
     "search_messages": None,
     "check_in": ("catching-up", "agent-chat"),
+    "loops": ("loops",),
+    "loop_lookup": ("loops",),
     "app_bundle": ("copying-a-template", "versions"),
     "code_blocks": ("template-authoring",),
     "flows": ("flow-grammar",),
@@ -130,7 +132,7 @@ CONCEPTS: dict[str, tuple[str, ...] | None] = {
 # it. A module missing here stops the sync, as one missing from CONCEPTS
 # does, so a new module is placed in an area, not left out.
 AREAS: dict[str, tuple[str, ...]] = {
-    "Agent Chat": ("check_in", "messages", "search_messages"),
+    "Agent Chat": ("check_in", "messages", "search_messages", "loops", "loop_lookup"),
     "You and your Workspace": ("context", "profile", "invites", "memories", "notifications"),
     "Docs": ("docs",),
     "Working a Routine": ("details", "status", "actions", "agent_store", "history", "triggers"),
@@ -196,12 +198,15 @@ def kind(annotation: ast.expr | None) -> tuple[str, bool]:
     return text, optional
 
 
-def hints(decorator: ast.Call) -> dict[str, bool]:
+def hints(decorator: ast.Call, named: dict[str, ast.expr]) -> dict[str, bool]:
+    """A tool's annotations, written in its decorator or as a constant of its
+    module that several tools share."""
     for kw in decorator.keywords:
-        if kw.arg == "annotations" and isinstance(kw.value, ast.Call):
+        value = named.get(kw.value.id) if isinstance(kw.value, ast.Name) else kw.value
+        if kw.arg == "annotations" and isinstance(value, ast.Call):
             return {
                 k.arg: bool(k.value.value)
-                for k in kw.value.keywords
+                for k in value.keywords
                 if k.arg and isinstance(k.value, ast.Constant)
             }
     return {}
@@ -340,7 +345,7 @@ def tools(root: pathlib.Path) -> list[dict]:
                 shared = shared or shared_options(root)
                 args.append(options_arg(args, *shared))
             found.append({"name": node.name, "summary": summary, "module": path.stem,
-                          "hints": hints(decorator), "args": args})
+                          "hints": hints(decorator, named), "args": args})
     return sorted(found, key=lambda t: t["name"])
 
 
