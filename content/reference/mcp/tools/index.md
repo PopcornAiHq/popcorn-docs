@@ -95,7 +95,7 @@ Routine.
 - **[`list_decisions`](https://docs.popcorn.ai/mcp/tools/list-decisions.md)** — [read-only] List the decisions recorded in Agent Chat, the latest first.
 - **[`list_follow_ups`](https://docs.popcorn.ai/mcp/tools/list-follow-ups.md)** — [read-only] List follow-ups in Agent Chat: the ones that need the person, that they're waiting on, in threads they follow, or everyone's.
 - **[`list_memories`](https://docs.popcorn.ai/mcp/tools/list-memories.md)** — [read-only] List the memories kept for a Routine, the workspace or you, most recently changed first: what people told an agent and what templates keep.
-- **[`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md)** — [read-only] A Routine's top-level messages, newest first, or one thread's replies, for reading history.
+- **[`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md)** — [read-only] A Routine's top-level messages, newest first, one thread's replies, or the messages sent to the person, for reading history.
 - **[`list_routine_settings`](https://docs.popcorn.ai/mcp/tools/list-routine-settings.md)** — [read-only] List a Routine's settings, set or not: what its template lets this Routine change on its own.
 - **[`list_routines`](https://docs.popcorn.ai/mcp/tools/list-routines.md)** — [read-only] List the Routines you can see in this workspace: the ones you're in, and the ones you can view without joining.
 - **[`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md)** — [read-only] List a table's rows, newest first unless sort says otherwise.
