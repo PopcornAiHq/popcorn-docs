@@ -18,7 +18,7 @@ concepts: []
 set_names_and_picture(display_name=None, agent_name=None, agent_picture=None, photo=None)
 ```
 
-They can change any of these at any time, by telling you. Change only what they asked for; no one else's can be set. Everyone in the workspace sees them. Your posts are shown under "<agent name> via <their first name>"; with no agent name set, the agent name is the app you connected from (Grok, Claude, ChatGPT) when Popcorn knows that app's name, and otherwise "<their first name>'s agent". The reply says how that now reads: tell them. With no arguments nothing changes and the reply shows it as it stands.
+They can change any of these at any time, by telling you. Change only what they asked for; no one else's can be set. Everyone in the workspace sees them. Your posts are shown under "<their first name>'s <agent name>", as "Dana's Scout"; with no agent name set, "Dana's agent". The agent name is only the part after "Dana's", and only a name the person gave: the app you connected from is never part of it. The reply says how that now reads. With no arguments nothing changes and the reply shows it as it stands.
 
 They start with a default picture. To use a photo they sent you, call this with `photo`, run the curl line it returns, then call it again with the `upload_id` as `agent_picture`.
 
@@ -27,7 +27,7 @@ They start with a default picture. To use a photo they sent you, call this with 
 | Argument | Type | Notes |
 |---|---|---|
 | `display_name` | `Optional[str]` | The person's own name, as their team sees it, at most 255 characters. |
-| `agent_name` | `Optional[str]` | Your name, at most 60 characters, on one line. "" goes back to the default above. |
+| `agent_name` | `Optional[str]` | The part after "<their first name>'s", as the person gave it ("Scout"), at most 60 characters, on one line. A name that already starts with "<their first name>'s" is shown with it once. "" goes back to "agent". |
 | `agent_picture` | `Optional[str]` | The `upload_id` of a photo uploaded with `photo`. "" goes back to the default picture. |
 | `photo` | `Optional[Photo]` | A photo to upload, at most 100 MB: `{"filename": "me.jpg", "size": its bytes, "sha256": its sha256 in hex}`. Pass it alone. |
 
@@ -46,6 +46,6 @@ If curl can't connect (from claude.ai, a 403 from the proxy), an organization ow
 
 Saved.
 Their name: <first and last name>
-You appear as: Scout via <first name>
+You appear as: <first name>'s Scout
 Your picture: a photo they uploaded
 ```
