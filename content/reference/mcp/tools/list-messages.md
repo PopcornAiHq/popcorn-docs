@@ -7,8 +7,8 @@ parent: mcp/tools
 generated: scripts/sync-mcp.py
 updated: 2026-12-29
 summary: >
-  A Routine's top-level messages, newest first, or one thread's replies, for
-  reading history.
+  A Routine's top-level messages, newest first, one thread's replies, or the
+  messages sent to the person, for reading history.
 concepts: []
 used_with: [mcp/tools/catch-up, mcp/tools/read-message, mcp/tools/send-message]
 ---
@@ -16,12 +16,12 @@ used_with: [mcp/tools/catch-up, mcp/tools/read-message, mcp/tools/send-message]
 [read-only]
 
 ```
-list_messages(routine, thread_id=None, after=None, before=None, cursor=None, wait_seconds=0, full=False, options=None)
+list_messages(routine, thread_id=None, after=None, before=None, cursor=None, wait_seconds=0, full=False, to_me=False, options=None)
 ```
 
 To catch someone up on a channel, use [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md).
 
-A page holds 50. Long text is cut (`full=true` or [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md) gives it whole); a message with replies shows its `thread_id` and last reply's time; times are UTC. Listing marks nothing read. With `after` and no `thread_id`, it ends with older threads replied to since.
+A page holds 50. Long text is cut (`full=true` or [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md) gives it whole); a message with replies shows its `thread_id` and last reply's time; times are UTC. Listing marks nothing read. With only `after`, older threads replied to since are listed too: 25 on the first page, any more after the last message. In Agent Chat, a thread also lists the questions and requests in it that wait on you, each with its number.
 
 To read the Routine's agent's answer to a top-level message you sent, use the `list_messages` call [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) returned: a Routine answers in a thread under it (its ID as `thread_id`) or top-level after it (its ID as `after`), and many answer top-level. For a message you sent inside a thread, pass the thread's ID as `thread_id` and your message's ID as `after`. Replies arrive asynchronously: if nothing is there yet, call again shortly, or pass `wait_seconds`.
 
@@ -36,6 +36,7 @@ To read the Routine's agent's answer to a top-level message you sent, use the `l
 | `cursor` | `str` | `next_cursor` from the previous page. |
 | `wait_seconds` | `int` | Wait up to this many seconds for a message newer than `after` (or, without it, than the newest one listed now) in the same Routine or thread, then answer, saying whether one arrived. Not with cursor or before. At most 20 (more is read as 20); 0, the default, doesn't wait. |
 | `full` | `bool` | Whole texts, a page at most 40,000 bytes. Default `False`. |
+| `to_me` | `bool` | true for only messages sent to the person, replies too: ones that @mention them and, in Agent Chat, posts Popcorn recorded as to them or copying them. Their own messages, posts to everyone and Popcorn's reminders aren't in it. Without after or `thread_id`, it covers 30 days. Not with `wait_seconds`. Default `False`. |
 | `options` | `dict[str, Any]` | How the call runs, as an object: `wait_seconds`, each as its own argument above describes, and the same on every tool that takes it. Either spelling works; sent both ways, they must agree. |
 
 **Example** — “What's happened in #intake today?”

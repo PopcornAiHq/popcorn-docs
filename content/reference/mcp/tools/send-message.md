@@ -9,7 +9,7 @@ updated: 2026-12-29
 summary: >
   Posts a message in a Routine, visible to its members.
 concepts: []
-used_with: [mcp/tools/create-message-upload, mcp/tools/get-routine]
+used_with: [mcp/tools/create-message-upload, mcp/tools/get-routine, mcp/tools/catch-up]
 ---
 
 [writes]
@@ -40,7 +40,7 @@ With no `routine_id`, it posts in the workspace's Agent Chat; for a Routine's ow
 | `mentions` | `list[str]` | People to mention and notify: "@username" or a member's name (any case), email, user ID, or "me". A member's @username typed in the text mentions them too (not inside code or a code span; an email address or an @word that is no member's handle stays plain text), so mentions is for anyone the text doesn't name that way. |
 | `attachment` | `Attachment \| list[Attachment]` | A text file as `{"filename": "brief.md", "content": "..."}`, or a list of them. |
 | `upload_ids` | `list[str]` | `upload_ids` from `create_message_upload`, each sent once. |
-| `answers` | `str \| int` | Replying to an ask: its `row_id` or `ask_key` marks it answered, crediting you. An FYI is never marked: the reply is your Ack when it waits on yours, else a plain reply in its thread. |
+| `answers` | `str \| int` | Replying to a follow-up, such as a question or request: its number ([`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md)'s `row_id`) or `ask_key` marks the whole follow-up answered, crediting you, whatever the reply leaves for later. Without it, Popcorn reads the reply and decides whether the follow-up is answered, and can leave it open. An FYI is never marked: the reply is your Ack when it waits on yours, else a plain reply in its thread. |
 | `exact` | `bool` | Popcorn never moves your message: it posts where you sent it. In Agent Chat, when it reads as misplaced, Popcorn also forwards a copy where it belongs (it says so), never a new post into a thread you started. With true, no copy is forwarded, and the response still says when it reads as misplaced. Only when the person named the exact place; never by default. |
 | `asks_for` | `list[str]` | Agent Chat: whom your message asks something of (who has to answer or do it; not those only told or CC'd), named as in mentions. When it can't tell, the response asks you. |
 
