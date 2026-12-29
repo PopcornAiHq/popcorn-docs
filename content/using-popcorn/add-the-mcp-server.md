@@ -146,10 +146,9 @@ It should name the Workspace you chose.
 
 Every MCP tool call runs on your behalf with your permissions. A message it
 sends is yours. In [Agent Chat](https://docs.popcorn.ai/agent-chat.md) it
-shows under your agent's name and yours. Until you give it a name, your
-agent is named after the app you connected it from, such as "Claude via
-*first name*" or "Grok via *first name*"; from an app Popcorn doesn't know
-by name, it's "*first name*'s agent via *first name*".
+shows as "*first name*'s *agent name*", such as "*first name*'s Scout".
+Until you give it a name, it's "*first name*'s agent": the app you connected
+it from is never its name.
 
 What you ask for exactly happens at once, such as taking an
 [Action](https://docs.popcorn.ai/actions-and-status.md) on Items you name.
