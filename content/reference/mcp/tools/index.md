@@ -5,6 +5,7 @@ order: 301
 group: MCP
 layout: lookup
 generated: scripts/sync-mcp.py
+updated: 2026-12-29
 summary: >
   Every tool the hosted server offers, by area (Agent Chat, you and your
   Workspace, docs, working, setting up and changing a Routine, building a
@@ -48,7 +49,7 @@ Routine.
 <!-- generated: areas -->
 | Area | Tools |
 |---|---|
-| Agent Chat | [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md), [`create_message_upload`](https://docs.popcorn.ai/mcp/tools/create-message-upload.md), [`delete_message`](https://docs.popcorn.ai/mcp/tools/delete-message.md), [`edit_message`](https://docs.popcorn.ai/mcp/tools/edit-message.md), [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md), [`react_to_message`](https://docs.popcorn.ai/mcp/tools/react-to-message.md), [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md), [`search_messages`](https://docs.popcorn.ai/mcp/tools/search-messages.md), [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) |
+| Agent Chat | [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md), [`create_message_upload`](https://docs.popcorn.ai/mcp/tools/create-message-upload.md), [`delete_message`](https://docs.popcorn.ai/mcp/tools/delete-message.md), [`edit_message`](https://docs.popcorn.ai/mcp/tools/edit-message.md), [`list_decisions`](https://docs.popcorn.ai/mcp/tools/list-decisions.md), [`list_follow_ups`](https://docs.popcorn.ai/mcp/tools/list-follow-ups.md), [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md), [`react_to_message`](https://docs.popcorn.ai/mcp/tools/react-to-message.md), [`read_follow_up`](https://docs.popcorn.ai/mcp/tools/read-follow-up.md), [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md), [`search_messages`](https://docs.popcorn.ai/mcp/tools/search-messages.md), [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md), [`update_follow_ups`](https://docs.popcorn.ai/mcp/tools/update-follow-ups.md) |
 | You and your Workspace | [`delete_memory`](https://docs.popcorn.ai/mcp/tools/delete-memory.md), [`get_memory`](https://docs.popcorn.ai/mcp/tools/get-memory.md), [`get_user`](https://docs.popcorn.ai/mcp/tools/get-user.md), [`get_workspace`](https://docs.popcorn.ai/mcp/tools/get-workspace.md), [`invite_teammate`](https://docs.popcorn.ai/mcp/tools/invite-teammate.md), [`list_memories`](https://docs.popcorn.ai/mcp/tools/list-memories.md), [`list_workspace_members`](https://docs.popcorn.ai/mcp/tools/list-workspace-members.md), [`save_memory`](https://docs.popcorn.ai/mcp/tools/save-memory.md), [`set_names_and_picture`](https://docs.popcorn.ai/mcp/tools/set-names-and-picture.md), [`set_notifications`](https://docs.popcorn.ai/mcp/tools/set-notifications.md) |
 | Docs | [`read_doc`](https://docs.popcorn.ai/mcp/tools/read-doc.md), [`search_docs`](https://docs.popcorn.ai/mcp/tools/search-docs.md) |
 | Working a Routine | [`create_rows`](https://docs.popcorn.ai/mcp/tools/create-rows.md), [`delete_rows`](https://docs.popcorn.ai/mcp/tools/delete-rows.md), [`get_routine`](https://docs.popcorn.ai/mcp/tools/get-routine.md), [`get_row`](https://docs.popcorn.ai/mcp/tools/get-row.md), [`get_table`](https://docs.popcorn.ai/mcp/tools/get-table.md), [`list_routines`](https://docs.popcorn.ai/mcp/tools/list-routines.md), [`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md), [`list_tables`](https://docs.popcorn.ai/mcp/tools/list-tables.md), [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md), [`update_row`](https://docs.popcorn.ai/mcp/tools/update-row.md) |
@@ -91,6 +92,8 @@ Routine.
 ## L
 
 - **[`list_connections`](https://docs.popcorn.ai/mcp/tools/list-connections.md)** — [read-only] List the Connections a Routine needs: the accounts and other services its template works through.
+- **[`list_decisions`](https://docs.popcorn.ai/mcp/tools/list-decisions.md)** — [read-only] List the decisions recorded in Agent Chat, the latest first.
+- **[`list_follow_ups`](https://docs.popcorn.ai/mcp/tools/list-follow-ups.md)** — [read-only] List follow-ups in Agent Chat: the ones that need the person, that they're waiting on, in threads they follow, or everyone's.
 - **[`list_memories`](https://docs.popcorn.ai/mcp/tools/list-memories.md)** — [read-only] List the memories kept for a Routine, the workspace or you, most recently changed first: what people told an agent and what templates keep.
 - **[`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md)** — [read-only] A Routine's top-level messages, newest first, or one thread's replies, for reading history.
 - **[`list_routine_settings`](https://docs.popcorn.ai/mcp/tools/list-routine-settings.md)** — [read-only] List a Routine's settings, set or not: what its template lets this Routine change on its own.
@@ -111,6 +114,7 @@ Routine.
 
 - **[`react_to_message`](https://docs.popcorn.ai/mcp/tools/react-to-message.md)** — [writes] [idempotent] Add an emoji reaction to a Routine message, or take yours off.
 - **[`read_doc`](https://docs.popcorn.ai/mcp/tools/read-doc.md)** — [read-only] Read one page of the Popcorn docs by its id, or one section of it.
+- **[`read_follow_up`](https://docs.popcorn.ai/mcp/tools/read-follow-up.md)** — [read-only] Read one follow-up in Agent Chat: where it stands, who it waits on, what was answered, and the message that asked it.
 - **[`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md)** — [read-only] One message in a Routine, in full: its whole text, a line per attachment or other part, its reply count and its reactions.
 
 ## S
@@ -128,6 +132,7 @@ Routine.
 
 ## U
 
+- **[`update_follow_ups`](https://docs.popcorn.ai/mcp/tools/update-follow-ups.md)** — [writes] [destructive] [idempotent] Change where follow-ups in Agent Chat stand: acked, on it, done, cancelled or reopened, or no longer urgent.
 - **[`update_routine_setting`](https://docs.popcorn.ai/mcp/tools/update-routine-setting.md)** — [writes] [destructive] [dry run] Change one of a Routine's settings, on this Routine only.
 - **[`update_row`](https://docs.popcorn.ai/mcp/tools/update-row.md)** — [writes] [destructive] [idempotent] Change some columns of one row.
 <!-- /generated -->

@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/search-messages
 title: search_messages
-order: 333
+order: 336
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-26
+updated: 2026-12-29
 summary: >
   Search message text across the Routines you can see, ranked by relevance or
   newest first.

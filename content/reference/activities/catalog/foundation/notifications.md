@@ -6,7 +6,7 @@ group: Activities
 parent: activities/catalog/foundation
 layout: lookup
 generated: scripts/sync-activities.py
-updated: 2026-12-26
+updated: 2026-12-29
 summary: >
   One domain's activities, each with the Step that calls it, its arguments and
   what it returns.
@@ -83,6 +83,6 @@ their settings let nothing be sent for it.
 | `post_id` | string | The post's message id, in the run's conversation. |
 | `rev` | integer, optional | The revision of what `on` was read from (a store row's `_rev`), which only grows. A step handed an older revision than the one last applied to this post leaves it alone, so overlapping runs cannot apply out of order. Omitted: always applied. |
 | `section` | `urgent` / `needs_you` / `following` | The section its rows sit in. `urgent` and `needs_you` say whose move it is (a loop) and resolve only loop rows; `following` tells the asker of an answer (`told`), resolves nothing, and never notifies over a loop on them. |
-| `everyone` | boolean | For a post that was deleted: resolve every loop row of the post not in `on`, and delete its Following rows (their line quotes the deleted words). |
+| `everyone` | boolean | For a post that was deleted: resolve every loop row of the post not in `on`, delete its Following rows (their line quotes the deleted words), and take it out of the Slack DMs that told of it. |
 | `on` | list of NotificationPerson | Everyone the post is on now. Empty resolves the rows of everyone it was on. |
 | `own` | list of string | Those of `on` it is on by their own doing: no notification is created for them. |
