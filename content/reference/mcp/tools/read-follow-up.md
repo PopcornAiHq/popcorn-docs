@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/read-follow-up
 title: read_follow_up
-order: 332
+order: 333
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-30
 summary: >
   Read one follow-up in Agent Chat: where it stands, who it waits on, what was
   answered, and the message that asked it.

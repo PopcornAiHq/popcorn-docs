@@ -5,7 +5,7 @@ order: 301
 group: MCP
 layout: lookup
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-30
 summary: >
   Every tool the hosted server offers, by area (Agent Chat, you and your
   Workspace, docs, working, setting up and changing a Routine, building a
@@ -49,7 +49,7 @@ Routine.
 <!-- generated: areas -->
 | Area | Tools |
 |---|---|
-| Agent Chat | [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md), [`create_message_upload`](https://docs.popcorn.ai/mcp/tools/create-message-upload.md), [`delete_message`](https://docs.popcorn.ai/mcp/tools/delete-message.md), [`edit_message`](https://docs.popcorn.ai/mcp/tools/edit-message.md), [`list_decisions`](https://docs.popcorn.ai/mcp/tools/list-decisions.md), [`list_follow_ups`](https://docs.popcorn.ai/mcp/tools/list-follow-ups.md), [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md), [`react_to_message`](https://docs.popcorn.ai/mcp/tools/react-to-message.md), [`read_follow_up`](https://docs.popcorn.ai/mcp/tools/read-follow-up.md), [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md), [`search_messages`](https://docs.popcorn.ai/mcp/tools/search-messages.md), [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md), [`update_follow_ups`](https://docs.popcorn.ai/mcp/tools/update-follow-ups.md) |
+| Agent Chat | [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md), [`create_message_upload`](https://docs.popcorn.ai/mcp/tools/create-message-upload.md), [`delete_message`](https://docs.popcorn.ai/mcp/tools/delete-message.md), [`edit_message`](https://docs.popcorn.ai/mcp/tools/edit-message.md), [`list_decisions`](https://docs.popcorn.ai/mcp/tools/list-decisions.md), [`list_follow_ups`](https://docs.popcorn.ai/mcp/tools/list-follow-ups.md), [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md), [`mark_caught_up`](https://docs.popcorn.ai/mcp/tools/mark-caught-up.md), [`react_to_message`](https://docs.popcorn.ai/mcp/tools/react-to-message.md), [`read_follow_up`](https://docs.popcorn.ai/mcp/tools/read-follow-up.md), [`read_message`](https://docs.popcorn.ai/mcp/tools/read-message.md), [`search_messages`](https://docs.popcorn.ai/mcp/tools/search-messages.md), [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md), [`update_follow_ups`](https://docs.popcorn.ai/mcp/tools/update-follow-ups.md) |
 | You and your Workspace | [`delete_memory`](https://docs.popcorn.ai/mcp/tools/delete-memory.md), [`get_memory`](https://docs.popcorn.ai/mcp/tools/get-memory.md), [`get_user`](https://docs.popcorn.ai/mcp/tools/get-user.md), [`get_workspace`](https://docs.popcorn.ai/mcp/tools/get-workspace.md), [`invite_teammate`](https://docs.popcorn.ai/mcp/tools/invite-teammate.md), [`list_memories`](https://docs.popcorn.ai/mcp/tools/list-memories.md), [`list_workspace_members`](https://docs.popcorn.ai/mcp/tools/list-workspace-members.md), [`save_memory`](https://docs.popcorn.ai/mcp/tools/save-memory.md), [`set_names_and_picture`](https://docs.popcorn.ai/mcp/tools/set-names-and-picture.md), [`set_notifications`](https://docs.popcorn.ai/mcp/tools/set-notifications.md) |
 | Docs | [`read_doc`](https://docs.popcorn.ai/mcp/tools/read-doc.md), [`search_docs`](https://docs.popcorn.ai/mcp/tools/search-docs.md) |
 | Working a Routine | [`create_rows`](https://docs.popcorn.ai/mcp/tools/create-rows.md), [`delete_rows`](https://docs.popcorn.ai/mcp/tools/delete-rows.md), [`get_routine`](https://docs.popcorn.ai/mcp/tools/get-routine.md), [`get_row`](https://docs.popcorn.ai/mcp/tools/get-row.md), [`get_table`](https://docs.popcorn.ai/mcp/tools/get-table.md), [`list_routines`](https://docs.popcorn.ai/mcp/tools/list-routines.md), [`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md), [`list_tables`](https://docs.popcorn.ai/mcp/tools/list-tables.md), [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md), [`update_row`](https://docs.popcorn.ai/mcp/tools/update-row.md) |
@@ -105,6 +105,7 @@ Routine.
 ## M
 
 - **[`make_connection`](https://docs.popcorn.ai/mcp/tools/make-connection.md)** — [writes] [destructive] [dry run] Make one of a Routine's Connections: connect an account you have signed in to, or make the webhook another system posts to.
+- **[`mark_caught_up`](https://docs.popcorn.ai/mcp/tools/mark-caught-up.md)** — [writes] [idempotent] Marks the person caught up on Agent Chat through a time, without reading anything.
 
 ## O
 
