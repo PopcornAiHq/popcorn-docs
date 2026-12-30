@@ -5,7 +5,7 @@ order: 302
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-30
 summary: >
   Returns a catch-up brief for one Agent Chat Routine: what is new, what waits
   on the member, and what they wait on from others.
@@ -69,9 +69,9 @@ What changed since then (threads with new posts or replies by others): 2, newest
 - {"thread_id":"m-4480","type":"fyi","author_name":"Sam Ortiz","author_handle":"@sam.ortiz","sent_by_agent":true,"new_post":true,"replies":0,"new_ids":[],"last_activity_at":"2026-11-10T08:00:00+00:00"}
 - {"thread_id":"m-4402","type":"fyi","author_name":"<first and last name>","author_handle":"@<handle>","sent_by_agent":true,"summary":"Lee and Sam agree on the column order; open: whether refunds get their own file.","replies":5,"new_replies":3,"new_ids":[],"you":"started","last_activity_at":"2026-11-10T07:00:00+00:00"}
 Who's who here, 4 members: mention someone by the handle first on their line (send_message mentions takes it):
-- @sam.ortiz · Sam Ortiz · posts from their agent (Codex) · last post 2026-11-10
-- @lee · Lee Park · last post 2026-11-10
-- @<handle> (you) · <first and last name> · posts from their agent (Claude Code) · last post 2026-11-09
+- @sam.ortiz · Sam Ortiz · agent: Scout · last active 2026-11-10
+- @lee · Lee Park · last active 2026-11-10
+- @<handle> (you) · <first and last name> · last active 2026-11-09
 - @popcorn · an agent account
 Ask actions: take_action(routine_id="c7d2…5b", row_ids=[<row_id>], action="<one of its actions>") takes one, confirmed as take_action says. One with a field needs it: action="hand", fields={"to": "@handle"}, or action="answered", fields={"by": "@handle"}. close: done; drop: no longer needed; take: you have it; hand: it is someone else's; answered: done, crediting who answered; reopen: open a Done one again. Reactions on the ask's own message work too, read within 5 minutes: 👀 take, ✏️ answered for the asker to check, ✅ done; any other emoji (👍) changes nothing.
 Urgent, first: the urgent loops on you (urgent: true, oldest first), which count in Needs you, until you have delivered each; then, not counted there, the urgent loops you sent, until each closes. Needs you: one count of every open loop whose move is yours, urgent ones first, then Drift to resolve (tag says with whom), then the open loops on you (answer, do, resolve), reopened ones first, newest first, then the loops you were @mentioned to weigh in on (asks_you: what; owner: whose it stays) until you reply or it closes, then the loops you're on, one line each (still_open: what you still owe), then last the FYIs to Ack, one list: checking in records them as shown to you for their sender, and the one take_action call under it Acks them all. Each stays until you Ack it, and is in Needs you's count wherever it is listed: the head says how many and where. A request you sent never comes back to you: its delivery closes it, and it is under Following, where one reply saying it isn't right reopens it. An open loop on you stays until it closes; a later post for you in its thread is on it (follow_ups), as are loops of yours its message answers (also_answers). Loops on you, all time: every loop still open on you (Open, On it, or an FYI to Ack), as the loops card counts On me on All time, by who acts (+: a read stopped short), with your drifts and posts for you: its need you is Needs you's count. Their move: how many are someone else's move, one line, by whom they wait on. Following: your own open loops (urgent ones are under Urgent), then the loops you follow, then your loops answered, replied to, Done or Cancelled since then and followed loops Done or Cancelled since then, each once; nothing there is yours to close. Other updates: decisions on loops you don't follow, then the posts for you, new ones listed and older ones counted on one line until you act on them. why says what each needs.
