@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/update-row
 title: update_row
-order: 343
+order: 344
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-30
 summary: >
   Change some columns of one row.
 concepts: [tables]

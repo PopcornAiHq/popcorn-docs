@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/update-follow-ups
 title: update_follow_ups
-order: 341
+order: 342
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-30
 summary: >
   Change where follow-ups in Agent Chat stand: acked, on it, done, cancelled
   or reopened, or no longer urgent.

@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/search-docs
 title: search_docs
-order: 335
+order: 336
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-30
 summary: >
   Search the Popcorn docs and get the best pages' titles, ids and summaries.
 concepts: []
