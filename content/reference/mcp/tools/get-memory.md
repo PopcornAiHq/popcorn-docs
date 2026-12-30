@@ -5,7 +5,7 @@ order: 310
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-26
+updated: 2026-12-30
 summary: >
   One memory in full: its text, its category and name, when it was saved and
   last changed, and its metadata.
@@ -25,7 +25,7 @@ A very long one comes a range at a time, with a `next_cursor` for the rest.
 
 | Argument | Type | Notes |
 |---|---|---|
-| `memory` [required] | `str` | The memory's name as [`list_memories`](https://docs.popcorn.ai/mcp/tools/list-memories.md) shows it (category/key, e.g. "autochat:channel/picture", or category/short ID), or its full ID. |
+| `memory` [required] | `str` | The memory's name as [`list_memories`](https://docs.popcorn.ai/mcp/tools/list-memories.md) shows it (category/key, e.g. "personalagent:channel/picture", or category/short ID), or its full ID. |
 | `routine` | `str` | Routine name ("#intake") or ID, for scope "routine". |
 | `scope` | `Scope` | "routine" (the default), "workspace" or "me", as for `list_memories`. Leave out routine for "workspace" and "me". |
 | `cursor` | `str` | `next_cursor` from the previous range of this memory. |
@@ -33,10 +33,10 @@ A very long one comes a range at a time, with a `next_cursor` for the rest.
 **Example** — “What's #intake's agent's picture of the channel?”
 
 ```text
-→ get_memory(routine="#intake", memory="autochat:channel/picture")
+→ get_memory(routine="#intake", memory="personalagent:channel/picture")
 
 Routine: #intake (c7d2…5b) · memory
-Memory: autochat:channel/picture
+Memory: personalagent:channel/picture
 ID: 0000…03
 Created: 2026-11-05 03:00
 Last changed: 2026-11-05 03:00
