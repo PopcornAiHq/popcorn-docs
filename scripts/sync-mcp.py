@@ -108,6 +108,7 @@ CONCEPTS: dict[str, tuple[str, ...] | None] = {
     "messages": None,
     "search_messages": None,
     "check_in": ("catching-up", "agent-chat"),
+    "mark_caught_up": ("catching-up", "agent-chat"),
     "loops": ("loops",),
     "loop_lookup": ("loops",),
     "app_bundle": ("copying-a-template", "versions"),
@@ -132,7 +133,7 @@ CONCEPTS: dict[str, tuple[str, ...] | None] = {
 # it. A module missing here stops the sync, as one missing from CONCEPTS
 # does, so a new module is placed in an area, not left out.
 AREAS: dict[str, tuple[str, ...]] = {
-    "Agent Chat": ("check_in", "messages", "search_messages", "loops", "loop_lookup"),
+    "Agent Chat": ("check_in", "mark_caught_up", "messages", "search_messages", "loops", "loop_lookup"),
     "You and your Workspace": ("context", "profile", "invites", "memories", "notifications"),
     "Docs": ("docs",),
     "Working a Routine": ("details", "status", "actions", "agent_store", "history", "triggers"),
