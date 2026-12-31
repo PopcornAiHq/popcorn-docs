@@ -187,22 +187,24 @@ set the value and the next projection overwrites it.
 
 A plain write to a Column the projection reads, such as `Stage` or the
 `Sending` Column a guard reads, projects the Row in the same call: the
-`foundation.store` Activities, the MCP row tools and a Row added in Popcorn
-all do. That holds for a `states:` graph the Row alone decides, with no
-derived machine, no external or Setting guard and no `worklist:`; any
-other graph is projected by the Bundle's own `feature.state.project`
-Steps, as is every Recipe. Not every writer projects, such as an
+`foundation.store` Activities, the `popcorn__` row tools and a Row added in
+Popcorn or with `popcorn table row create` all do. That holds for a
+`states:` graph the Row alone decides, with no derived machine, no external
+or Setting guard and no `worklist:`; any other graph is projected by the
+Bundle's own `feature.state.project` Steps, as is every Recipe. Not every
+writer projects, such as `popcorn table row patch` or an
 [Agent](https://docs.popcorn.ai/agent.md) writing the store directly, so a
 Bundle that relies on it still ends its pass with a whole-Table
 `feature.state.project`, as Questionnaire does.
 
-> "Mark Ana as answered in #team-offsite. She told me her answers on a
-> call."
+`Stage`, `Status`, `Why` and `CTAs` are the Columns only a Transition
+changes. The `popcorn__` row tools refuse them.
 
-> [!TIP] MCP tool call
-> Your assistant calls `take_action` with `mark_answered`. `create_rows`
-> and `update_row` refuse `Stage`, `Status`, `Why` and `CTAs`, the Columns
-> only a Transition changes.
+> [!WARNING] The CLI doesn't refuse them
+> `popcorn table row create` and `popcorn table row patch` write whatever
+> Column you name. A `Stage` written that way moves the Item with no
+> Transition: no guard is checked, and none of the edge's `writes` are
+> made.
 
 Because the Status vocabulary is the union of every machine's States,
 **two machines may not share a State name.** A value has to identify which
@@ -252,11 +254,10 @@ Review's choices (see [Which States are Steps](#which-states-are-steps)).
 `Last Asked` is a `datetime`, so it is emptied with `null`, not `""`
 ([Table Columns](https://docs.popcorn.ai/table-columns.md#type-format-display)).
 
-A person's click and `take_action` both start the Bundle's `cta_apply`
-Flow with the Action and the Rows. Questionnaire's `cta_apply` is a
-`feature.state.transition` Step, which judges the edge from each Row's
-`Stage`, applies the writes and re-projects the Row, and a Step that fails
-the Run when no Row was applied.
+A press of the button starts the Bundle's `cta_apply` Flow with the Action
+and the Rows. Questionnaire's `cta_apply` is a `feature.state.transition`
+Step, which judges the edge from each Row's `Stage`, applies the writes and
+re-projects the Row, and a Step that fails the Run when no Row was applied.
 
 **Guards** are conditions an edge requires. Most are Column or
 machine-state predicates the platform evaluates itself, combined with

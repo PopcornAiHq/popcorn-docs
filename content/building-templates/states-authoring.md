@@ -81,15 +81,15 @@ status:new,waiting,answered,no_response,closed;warn=no_response;labels=new:Not a
 
 ### Read a Routine's graph
 
-> "What Statuses can a recipient in #team-offsite have?"
+The installed hint lists every Status a recipient in `#team-offsite` can
+have, under the Column's `display`:
 
-> [!TIP] MCP tool call
-> Your assistant calls `get_table` on the `recipients` Table.
+```bash
+popcorn --json table schema recipients --channel '#team-offsite'
+```
 
-Your assistant lists the Table's Columns, with `Status` and `Stage` marked
-as changed only by Transitions, and the machine with its States. For the
-whole file, ask it to read `manifest.yaml` from the
-[Routine](https://docs.popcorn.ai/routines.md).
+For the whole graph, read `states:` in the `manifest.yaml` that `popcorn app
+checkout --channel '#team-offsite'` writes to your computer.
 
 ## How the Flows move a recipient
 
@@ -177,15 +177,15 @@ doesn't; if it did, giving up would be:
 
 Then an illegal move is refused, as an Action is, rather than written.
 
-`create_rows` and `update_row` refuse a state Column, so neither your
-assistant nor the Routine's [Agent](https://docs.popcorn.ai/agent.md) can
-set `Stage` or `Status` by hand. A person moves a recipient with an Action.
+The `popcorn__create_rows` and `popcorn__update_row` tools refuse a state
+Column, so the Routine's [Agent](https://docs.popcorn.ai/agent.md) can't set
+`Stage` or `Status` with them. A person moves a recipient with an Action.
 
 ## How an Action runs
 
-A press of a button, in Popcorn or through `take_action`, starts the Bundle
-Flow named `cta_apply` with the Action's `action`, the Rows' `record_ids`
-and a `payload`. Questionnaire's is two Steps:
+A press of a button in Popcorn starts the Bundle Flow named `cta_apply` with
+the Action's `action`, the Rows' `record_ids` and a `payload`.
+Questionnaire's is two Steps:
 
 ```yaml title="cta_apply.yaml"
 name: cta_apply
@@ -236,26 +236,23 @@ over". Nothing is sent here. A recipient asked again is followed up by the
 next pass, because a blank `Last Asked` is due at once.
 
 > [!IMPORTANT] The name is fixed
-> Popcorn and `take_action` both start the Flow by the literal name
-> `cta_apply`, with those three inputs. A Publish refuses a Bundle whose
-> staff Transitions carry `cta:` buttons and that has no `cta_apply` Flow:
-> see [the Publish checks](#the-publish-checks).
+> Popcorn starts the Flow by the literal name `cta_apply`, with those
+> three inputs. A Publish refuses a Bundle whose staff Transitions carry
+> `cta:` buttons and that has no `cta_apply` Flow: see [the Publish
+> checks](#the-publish-checks).
 
-### Take one from your agent
+### Take one from an Agent
 
-> "Jane answered at standup. Mark Jane as answered."
-
-> [!TIP] MCP tool call
-> Your agent calls `list_rows` to find Jane's Row, then `take_action`.
-
-`take_action` reads the Row's `CTAs` Column, the buttons the last
-projection offered, and takes only one of those. Asked for another, it
-changes nothing and lists the ones the Row does offer, each with the name
-to take it by and the Status it lands on. An agent can take an Action that
-a press completes, `route: deterministic` with `ui: button`, which all
-three of Questionnaire's are, or one whose fields it can fill in, with
-`ui: input`. Others are listed marked "in Popcorn", and `take_action`
-refuses them.
+The Routine's Agent takes an Action when a Member asks it to, and so can an
+agent the template defines, with the [platform
+tool](https://docs.popcorn.ai/platform-tools.md) `popcorn__take_action`. The
+tool reads the Row's `CTAs` Column, the buttons the last projection offered,
+and takes only one of those. Asked for another, it changes nothing and lists
+the ones the Row does offer, each with the name to take it by and the Status
+it lands on. An agent can take an Action that a press completes, `route:
+deterministic` with `ui: button`, which all three of Questionnaire's are, or
+one whose fields it can fill in, with `ui: input`. Others are listed marked
+"in Popcorn", and the tool refuses them.
 
 ## The guard that keeps an Action from landing under a pass
 
@@ -291,8 +288,8 @@ and come back when its Run ends.
 
 > [!TIP] Give a guard words
 > Without `code:` and `message:`, a refusal reads `guard not_held refused`
-> with the code `NoEdge`. `take_action` quotes the message when it
-> explains why an Action isn't offered.
+> with the code `NoEdge`. `popcorn__take_action` quotes the message when
+> it explains why an Action isn't offered.
 
 ## Adopting Rows from before the States tier
 

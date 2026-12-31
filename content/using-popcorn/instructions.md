@@ -5,8 +5,8 @@ order: 28
 group: Customizing a Routine
 summary: >
   A Routine's Instructions say in plain language what its Agent should do
-  and how: how to word a follow-up, when to ask a person first, what each
-  Step asks.
+  and how: how to word a follow-up, when to ask a person before emailing,
+  what each Step asks.
   Your agent reads the settings among them with list_routine_settings and
   what people told the Agent with list_memories, and changes a setting with
   update_routine_setting; ask the Routine's Agent for the rest.

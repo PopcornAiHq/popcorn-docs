@@ -7,8 +7,9 @@ summary: >
   An Item's Status says where it stands, such as Waiting or No response, and
   Popcorn works it out from what has happened, so it is never written
   directly. Actions are what a person does to move an Item on: ask again,
-  mark answered, approve, send, close. take_action takes one, as pressing its
-  button would; asked for one the Item isn't offering, it lists those it is.
+  mark answered, approve, send, close. A person presses an Action's button,
+  or asks in the Routine for it to be taken; an Item offers only those that
+  fit where it stands.
 lede: >
   An Item's Status says where it stands, and its Actions are what a person
   does to move it on, such as approve, send or close.
@@ -47,49 +48,43 @@ buttons and the Status can't disagree.
 
 ## Seeing what an Item offers
 
-> "What can I do about Jane?"
+> "Ask #team-offsite's Agent what we can do about Jane."
 
 > [!TIP] MCP tool call
-> Your agent calls `get_row`: the Row's `CTAs` Column holds the Item's
-> buttons. Some Routines, such as a claims intake one, keep the buttons of an
-> Item that needs a person in a second Table, `issues`, under `ctas`.
-> `take_action`, asked for an Action the Item doesn't offer, changes nothing
-> and lists the ones it does.
+> Your agent calls `send_message`, @mentioning the Agent, then
+> `list_messages` to read the answer.
 
-Your agent reads the Actions the Item offers now, each with the Status it
-moves the Item to. Some Actions are taken only in Popcorn, such as a form to
-fill in, a document to sign or a request to the Routine's
-[Agent](https://docs.popcorn.ai/agent.md).
+The Routine's [Agent](https://docs.popcorn.ai/agent.md#talking-to-it)
+answers with the Actions the Item offers now. Some Actions are taken only in
+Popcorn, such as a form to fill in or a document to sign.
 
 ## Counting the Items at a Status
 
-> "How many people in #team-offsite are still waiting?"
+> "Ask #team-offsite's Agent how many people are still waiting."
 
-> [!TIP] MCP tool call
-> Your agent calls `list_rows` with a filter on the Status Column, such as
-> `{"Status": "waiting"}`.
+With the [Popcorn CLI](https://docs.popcorn.ai/cli.md), `popcorn table rows`
+lists the Items at a Status, here *Waiting*:
 
-Your agent lists the Items at that Status and says how many there are.
+```bash
+popcorn table rows recipients --channel '#team-offsite' --filter '{"Status": "waiting"}'
+```
 
 ## Taking one
 
-> "Jane answered at standup. Mark Jane as answered."
+> "Jane answered at standup. Ask #team-offsite's Agent to mark her as
+> answered."
 
-> [!TIP] MCP tool call
-> Your assistant calls `take_action`.
+The Action applies in the background, and the Item then shows its new
+Status; see [Make the
+call](https://docs.popcorn.ai/work-a-routines-items.md#make-the-call).
 
-The Action applies in the background, and your assistant can show the
-Item's new Status once it has; see
-[Make the call](https://docs.popcorn.ai/work-a-routines-items.md#make-the-call).
-
-> [!NOTE] All or nothing
-> If one of the Items doesn't offer the Action now, nothing is done to any
-> of them. Your assistant leaves that Item out and tries again.
+> [!TIP] In Popcorn
+> Some Routines, such as a claims intake one, show the Actions of an Item
+> that needs a person as buttons: choose **Review** above the chat.
 
 ## In the template
 
-Status and Actions come from the same place. The template declares
-[State Machines](https://docs.popcorn.ai/state-machine.md); each Status is
-worked out from them, and each Action is the button on one of their
-Transitions. That is why the Status Column can't be written with
-`create_rows` or `update_row`.
+Status and Actions come from the same place. The template declares [State
+Machines](https://docs.popcorn.ai/state-machine.md); each Status is worked
+out from them, and each Action is the button on one of their Transitions.
+That is why a Status is never set by writing its Column.

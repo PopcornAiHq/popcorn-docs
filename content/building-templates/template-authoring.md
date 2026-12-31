@@ -314,10 +314,9 @@ failed: `popcorn flow runs list --status failed` finds it, and without
 `--status` lists every Run a Schedule or a Webhook started. Then read the
 Rows it wrote:
 
-> "List the recipients in #team-offsite, and when each last changed."
-
-> [!TIP] MCP tool call
-> Your agent calls `list_rows` on `recipients`.
+```bash
+popcorn table rows recipients --channel '#team-offsite'
+```
 
 A Run also fails when a `$channel.*` reference its Flows make has nothing
 behind it. `popcorn channel-config show` compares every one in the

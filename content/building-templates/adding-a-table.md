@@ -7,7 +7,7 @@ summary: >
   Adding a Column or a Table to a Routine Template: copy it with `app
   checkout --fork`, declare it under `tables:`, write it from a Flow with
   `foundation.store.*`, check with `app validate`, publish with `app
-  publish`, read it back with get_table. Install adds, never removes or
+  publish`, check it with `table schema`. Install adds, never removes or
   renames. Publish refuses a Column the store would reject;
   only `app validate` catches a Flow writing an undeclared Column.
 lede: >
@@ -247,20 +247,17 @@ Column the Routine's own Merge Key uses, such as `Email`.
 
 ## Confirm it landed
 
-> "Has #team-offsite got the Emails Sent column?"
+> "Is #team-offsite on the new Version yet?"
 
 > [!TIP] MCP tool call
-> Your agent calls `get_routine` for the Version it runs, then `get_table`
-> for `recipients`.
+> Your agent calls `get_routine`.
 
 `get_routine` says whether the latest Install landed, and when it has not,
 why: an Install still running or retrying, or one that failed, was skipped
 or is locked out, with its error and what moves the Routine on. It can wait
-for an Install that is running. `get_table` lists each Column in order with
-its type, `label` and Merge Policy, flags `required` and `unique` Columns,
-and names the Merge Key, so `Emails Sent` shows as `merge: concat`.
+for an Install that is running.
 
-From the terminal, two commands say the same:
+From the terminal, one command says the same, and another shows the Column:
 
 ```bash
 popcorn app status .
@@ -274,17 +271,16 @@ usually `app apply`. In `--json`, from a Checkout or from outside one with
 `--channel`, branch on `install.state`.
 
 `table schema` prints each Column's name and type, and flags `unique`,
-`required`, `internal`, `pii`, `restricted` and `concat`. With `--json` it
-adds everything else, including the other policies, `format`, `display`,
-`label` and the Merge Key.
+`required`, `internal`, `pii`, `restricted` and `concat`, so `Emails Sent`
+shows as `concat`. With `--json` it adds everything else, including the
+other policies, `format`, `display`, `label` and the Merge Key.
 
 The Rows show the Column working once Questionnaire's next pass emails
 someone:
 
-> "Show me who #team-offsite has emailed, and when."
-
-> [!TIP] MCP tool call
-> Your assistant calls `list_rows` on `recipients`.
+```bash
+popcorn --json table rows recipients --channel '#team-offsite'
+```
 
 A recipient asked and then followed up has two lines in `Emails Sent`, and
 one Row: a second Row for the same address would mean the Merge Key did not

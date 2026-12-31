@@ -91,10 +91,9 @@ reply-by date is set, and nobody new is asked once that date has passed.
 Recipients already waiting are still checked.
 
 > [!NOTE] Nothing fires when a Row is added
-> A recipient added by your assistant is asked on the next pass. Adding or
-> replacing the questionnaire,
-> setting the reply-by date and connecting Gmail each start a pass at
-> once.
+> An added recipient is asked on the next pass. Adding or replacing the
+> questionnaire, setting the reply-by date and connecting Gmail each start
+> a pass at once.
 
 ## A recipient's Stage
 

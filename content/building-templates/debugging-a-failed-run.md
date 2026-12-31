@@ -75,7 +75,7 @@ started it:
 | `popcorn flow run` | printed as `workflow_id:`. With `--wait` nothing is printed until the Run succeeds; a failure or timeout names the id in its error, and stderr shows `Waiting for <workflow-id>...` unless `--quiet` or agent mode |
 | a Webhook Delivery | `wh-<delivery id>` — the `id` that `popcorn webhook deliveries` lists |
 | a `call_flow` Step | the parent's `workflow_id`, then `-<step id>`, and under `foreach` the item's index: `…-check[0]` |
-| an Action | `popcorn flow runs list --flow cta_apply`. The `run_…` reference `take_action` returns is not a `workflow_id` |
+| an Action | `popcorn flow runs list --flow cta_apply` |
 | anything else | `popcorn flow runs list` |
 
 ### Read the Outcome, not the status
@@ -543,12 +543,14 @@ In the CLI, `popcorn app status --channel '#team-offsite'` prints
 
 ### Run it the way it failed
 
-Run it again the way it failed. For an Action, take it again:
+Run it again the way it failed. For an Action, take it again: press its
+button in Popcorn, or ask the Routine's
+[Agent](https://docs.popcorn.ai/agent.md#talking-to-it) to.
 
-> "Ask Jane again in #team-offsite."
+> "Ask #team-offsite's Agent to take Ask again on Jane."
 
 > [!TIP] MCP tool call
-> Your agent calls `take_action` with `ask_again`.
+> Your agent calls `send_message`, @mentioning the Agent.
 
 For a scheduled Flow, wait for its next Run, or run the Schedule now with
 `popcorn schedule trigger` (see "From a Schedule").
@@ -575,5 +577,9 @@ written. For Ask again, Jane's Row should be back at *Waiting*, with `Follow
 Ups` at 0, and the next pass should follow up. A Run can succeed without
 writing any; see "A Run that succeeded and did nothing".
 
-> [!TIP] MCP tool call
-> Your agent calls `get_row`.
+Find Jane's Row, then read it in full by the ID in front of it:
+
+```bash
+popcorn table rows recipients --channel '#team-offsite' --filter '{"Name": "Jane"}'
+popcorn table row get recipients <record-id> --channel '#team-offsite'
+```

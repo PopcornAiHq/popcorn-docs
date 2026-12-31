@@ -409,17 +409,17 @@
 
 - q: How do I find every claim in #intake that is still open?
   concept: tables, work-a-routines-items
-  pass: list_rows with filter {"Status": "open"} on the claims Table; query finds text in any column; the filtered list says how many there are
-  trap: reads every row and filters by hand, or uses a count tool that does not exist
+  pass: ask the Routine's Agent with send_message, or popcorn table rows on the claims Table with a filter on the Status values that aren't an Outcome, using $in
+  trap: reads every row and filters by hand, or names an MCP tool that lists a Table's Rows
 
 - q: Can my assistant mark an item approved by writing its Status?
   concept: actions-and-status
-  pass: no — Status is worked out from what happened and create_rows/update_row refuse it; take the Approve Action with take_action after a dry run and confirm with its run_key
+  pass: no — Status is worked out from what happened and is never set by writing it; a person takes the Approve Action, by its button in Popcorn or by asking the Routine's Agent to
   trap: writes the Status column directly
 
 - q: Did the Routine's reminder emails go out yesterday? Can my assistant check?
   concept: history
-  pass: that is the Routine's History; Popcorn shows each change to an Item, newest first, in its Activity log on the web or Change History on iPhone; an agent can read how the Item is now with get_row or list_rows, and the conversation with list_messages
+  pass: that is the Routine's History; Popcorn shows each change to an Item, newest first, in its Activity log on the web or Change History on iPhone; an agent can read the conversation with list_messages
   trap: names a tool that reads an item's history, or a timeline of the whole Routine at once
 
 - q: Walk me through starting a new Routine from the claims template.
@@ -429,8 +429,8 @@
 
 - q: My assistant should close a claim the way pressing its Close button would. How does it do that?
   concept: work-a-routines-items, actions-and-status
-  pass: take_action with the item's row_ids and close, confirmed with confirm=true (after a dry run, with the run_key it gave); one the item doesn't offer is refused with the Actions it does; get_row shows the new Status
-  trap: sets the Status column with update_row
+  pass: it asks the Routine's Agent with send_message to take the Close Action, which does what the button does, and reads the answer with list_messages; an item offers only the Actions that fit where it stands
+  trap: writes the Status column, or names an MCP tool that presses the button
 
 - q: What happens if a client doesn't reply to the Routine's emails?
   concept: steps
@@ -459,13 +459,13 @@
 
 - q: Which clients in #intake are waiting at the retainer Review?
   concept: work-a-routines-items, reviews
-  pass: list_rows on the Routine's Table filtered on the Status value of that Review, such as retainer_review (shown in Popcorn as Needs retainer review)
-  trap: says to filter on the label text, or that take_action can send the retainer itself
+  pass: ask the Routine's Agent, or popcorn table rows on the Routine's Table filtered on the Status value of that Review, such as retainer_review (shown in Popcorn as Needs retainer review)
+  trap: says to filter on the label text, or that an agent can send the retainer itself
 
 - q: How many items in #intake are waiting for a person, and why?
   concept: reviews, work-a-routines-items
-  pass: where the Routine keeps an issues Table, list_rows on it with Status open counts them, each with its Why; otherwise get_routine shows each Review's reason and Status value, and list_rows filtered on those values counts the items
-  trap: reads every row and counts by hand, or says no tool can tell
+  pass: ask the Routine's Agent; where the Routine keeps an issues Table, its Rows with Status open are what waits, each with its Why; otherwise get_routine shows each Review's reason and Status value, and popcorn table rows filtered on those values lists the items
+  trap: reads every row and counts by hand, or says there is no way to tell
 
 - q: Can my assistant see what a Routine's Steps are?
   concept: steps
@@ -474,8 +474,8 @@
 
 - q: What happened with Ben Garrett's intake, and who sent the retainer?
   concept: history
-  pass: the Item's Activity log in Popcorn on the web lists each change newest first, with the Status moves and why; it names a member who edited the Item, not who pressed an Action's button; get_row shows only how the Item is now
-  trap: says get_row or list_rows shows the earlier changes, or names a tool that reads an item's history
+  pass: the Item's Activity log in Popcorn on the web lists each change newest first, with the Status moves and why; it names a member who edited the Item, not who pressed an Action's button
+  trap: names a tool that reads an item's history
 
 - q: How do I add a question to the intake Step?
   concept: steps, change-how-a-routine-behaves
@@ -594,7 +594,7 @@
 
 - q: How do I run my changed Flow now to test it?
   concept: template-authoring
-  pass: the CLI runs it — popcorn schedule trigger for a Schedule the template declares (the Routine's Agent can run one too), popcorn flow run for a Flow by name with your own inputs, and --wait follows the Run; list_rows shows what it wrote
+  pass: the CLI runs it — popcorn schedule trigger for a Schedule the template declares (the Routine's Agent can run one too), popcorn flow run for a Flow by name with your own inputs, and --wait follows the Run; popcorn table rows shows what it wrote
   trap: says an MCP tool runs any Flow with arbitrary inputs
 
 - q: A scheduled run in my Routine failed. Can my assistant tell me why?
@@ -619,8 +619,8 @@
 
 - q: Can my assistant show me a table's merge policies and merge key?
   concept: adding-a-table, table-columns, tables
-  pass: get_table lists each column's type, label and merge policy, flags required and unique, and names the merge key; format, display and index come from the CLI's table schema --json
-  trap: says the assistant can only read manifest.yaml, or that get_table shows only names and types
+  pass: with the Popcorn CLI, from a terminal — popcorn table schema with --json gives each column's type, label, merge policy, format and display, and the merge key
+  trap: says only manifest.yaml has them, or names an MCP tool that reads a Table's columns
 
 - q: Can my assistant see a webhook's failed deliveries?
   concept: debugging-a-failed-run
@@ -645,11 +645,11 @@
 - q: My assistant is about to post in our Agent Chat Routine for the first time today. What should it do first?
   concept: catching-up
   pass: call catch_up before reading or posting; it answers in four sections (Urgent, Needs you, Following, Other updates), and a session's first catch_up ends with the Routine's guide and the person's notes
-  trap: says to read the latest messages with list_messages and post, or to read each Table with list_rows
+  trap: says to read the latest messages with list_messages and post, or to read each Table
 
 - q: Popcorn noted that a teammate and I differ on the export format. Only the two of us can see that, right?
   concept: decisions-and-drifts
-  pass: no; Popcorn posts a line about it in the thread, naming both people, that everyone in the Agent Chat can read, and any Member's assistant can read the whole drifts Table with list_rows
+  pass: no; Popcorn posts a line about it in the thread, naming both people, that everyone in the Agent Chat can read, and any Member can read the whole drifts Table with the Popcorn CLI
   trap: says yes, only the two people can see it
 
 - q: Three people were asked the same question in one Agent Chat post. Ben answered. Is it closed for everyone?

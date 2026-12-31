@@ -150,14 +150,16 @@ existed uses this form, so it keeps working unchanged.
 | Taken over after a timeout | yes, unless committed | never |
 | `commits_leases` | applies | ignored |
 
-> "Is anything holding recipient 12 in #team-offsite, and since when?"
+To see what holds a Row, read it with the [Popcorn
+CLI](https://docs.popcorn.ai/cli.md), here recipient 12:
 
-> [!TIP] MCP tool call
-> Your agent calls `get_row`.
+```bash
+popcorn table row get recipients 12 --channel '#team-offsite'
+```
 
 The holder Column says which Run holds the Row: a lease's value is
-`lease:<workflow-id>/<run-id>`. The [Popcorn CLI](https://docs.popcorn.ai/cli.md)
-shows when that Run started, and whether it is still going:
+`lease:<workflow-id>/<run-id>`. Then see when that Run started, and whether
+it is still going:
 
 ```bash
 popcorn flow runs get <workflow-id> --run-id <run-id> --channel '#team-offsite'
