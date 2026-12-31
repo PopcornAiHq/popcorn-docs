@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-routines
 title: list_routines
-order: 324
+order: 320
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-31
 summary: >
   List the Routines you can see in this workspace: the ones you're in, and the
   ones you can view without joining.

@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/make-connection
 title: make_connection
-order: 328
+order: 322
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-31
 summary: >
   Make one of a Routine's Connections: connect an account you have signed in
   to, or make the webhook another system posts to.

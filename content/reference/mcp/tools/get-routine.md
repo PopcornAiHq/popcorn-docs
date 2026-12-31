@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/get-routine
 title: get_routine
-order: 311
+order: 309
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
@@ -10,7 +10,6 @@ summary: >
   Show one Routine: its details, your membership, its Routine Template and the
   version it's on, and its Connections.
 concepts: [routines]
-used_with: [mcp/tools/list-rows, mcp/tools/take-action]
 ---
 
 [read-only]
@@ -23,7 +22,7 @@ It also shows the latest version, where its updates come from (Popcorn, or this 
 
 Connections are shown only to the Routine's members and workspace admins. A Routine shared in from another workspace shows no version, Connections or Steps: its home workspace manages them.
 
-A Routine whose template has Steps also lists them in order, with which version of them is installed. A Step's Status value is what [`list_rows`](https://docs.popcorn.ai/mcp/tools/list-rows.md) filters on. A choice marked [in Popcorn] opens a form there; [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md) takes the others.
+A Routine whose template has Steps also lists them in order, with which version of them is installed. A Step's Status value is the one stored on an item at that Step, except while another state, such as a problem, shows over it. A Review's choices are Actions, the buttons on its items in Popcorn; one marked [in Popcorn] isn't done by a press alone, as when it opens a form, needs a signature or messages the Routine's agent.
 
 ## Arguments
 

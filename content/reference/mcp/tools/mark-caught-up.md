@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/mark-caught-up
 title: mark_caught_up
-order: 329
+order: 323
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-30
+updated: 2026-12-31
 summary: >
   Marks the person caught up on Agent Chat through a time, without reading
   anything.

@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/get-routine-setting
 title: get_routine_setting
-order: 312
+order: 310
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-26
+updated: 2026-12-31
 summary: >
   Show one of a Routine's settings in full: its whole value, the template
   default, what it accepts and who may change it.

@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/read-follow-up
 title: read_follow_up
-order: 333
+order: 327
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

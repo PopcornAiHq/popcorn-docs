@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/edit-message
 title: edit_message
-order: 309
+order: 307
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-31
 summary: >
   Replace the text of a Routine message you wrote, keeping its files.
 concepts: []

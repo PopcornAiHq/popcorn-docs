@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/get-memory
 title: get_memory
-order: 310
+order: 308
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-30
+updated: 2026-12-31
 summary: >
   One memory in full: its text, its category and name, when it was saved and
   last changed, and its metadata.

@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/list-follow-ups
 title: list_follow_ups
-order: 320
+order: 316
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

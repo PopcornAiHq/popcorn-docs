@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/open-setup
 title: open_setup
-order: 330
+order: 324
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-30
+updated: 2026-12-31
 summary: >
   Show a Routine's setup checklist, the steps on its Today tab in Popcorn, in
   order, each with whether it's done and what it still needs.
