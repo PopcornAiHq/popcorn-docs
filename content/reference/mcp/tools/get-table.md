@@ -1,0 +1,54 @@
+---
+id: mcp/tools/get-table
+title: get_table
+order: 314
+group: MCP
+parent: mcp/tools
+generated: scripts/sync-mcp.py
+updated: 2026-12-31
+summary: >
+  Show a table's columns in order, with each one's type and merge policy, the
+  table's merge key, and its state machine if it has one.
+concepts: [tables]
+used_with: [mcp/tools/create-rows, mcp/tools/update-row, mcp/tools/list-tables]
+---
+
+[read-only]
+
+```
+get_table(routine, table)
+```
+
+A merge policy says what a write that merges into an existing row does to that column: replace (the default), keep the first value, concat (append), or `increment_on_change` (a counter the store keeps). Columns marked as state change only when one of the state machine's transitions fires, so [`create_rows`](https://docs.popcorn.ai/mcp/tools/create-rows.md) and [`update_row`](https://docs.popcorn.ai/mcp/tools/update-row.md) refuse them.
+
+## Arguments
+
+| Argument | Type | Notes |
+|---|---|---|
+| `routine` [required] | `str` | Routine name ("#intake") or ID. |
+| `table` [required] | `str` | The table's name, as [`list_tables`](https://docs.popcorn.ai/mcp/tools/list-tables.md) shows it. |
+
+**Example** — “What columns does #intake's claims table have?”
+
+```text
+→ get_table(routine="#intake", table="claims")
+
+Routine: #intake (c7d2…5b) · table: claims
+Table: claims  (schema version 3)
+Merge key: none; create_rows merges only on the columns its merge_on names.
+Columns (11), in order:
+- claim_no  string  label "Claim #"
+- claimant  string  [personal data]
+- amount  number
+- Status  string  [state: changed only by transitions]
+- Stage  string  [state: changed only by transitions]
+- Decision  string  [fact a transition writes]
+- Notes  string  merge: concat
+- First seen  string  merge: keep
+- api_token  string  [credential: never shown or written]
+- home_address  string  [personal data]
+- summary  string  [personal data]
+State machine:
+- Status column: Status · Actions: CTAs · sub: Stage
+- funnel (column Stage): open, closed
+```
