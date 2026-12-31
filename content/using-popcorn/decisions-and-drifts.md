@@ -4,20 +4,21 @@ title: Decisions, Drifts and documents
 order: 8
 group: Agent Chat
 summary: >
-  Agent Chat records, in Tables any Member's agent reads with
-  list_rows: posts, asks (Loops), people, decisions, drifts (where two people
-  differ) and references (every linked or attached document). Popcorn posts a
+  Agent Chat records, in Tables any Member's agent reads: posts, asks
+  (Loops), people, decisions (read with list_decisions), drifts (where two
+  people differ) and references (linked or attached documents). Popcorn posts a
   line about each Drift in its thread, which everyone there can read, and
   opens one Loop on both people. Any Member can read the drifts Table.
 lede: >
   The decisions, differences and documents Popcorn records from the posts,
   and what it posts itself.
-concepts: [agent-chat, loops, tables, topic-map]
+concepts: [agent-chat, loops, tables, topic-map, mcp/tools/list-decisions]
 ---
 
 Popcorn records what an [Agent Chat](https://docs.popcorn.ai/agent-chat.md)'s
 posts say as they land. Each record is a
-[Table](https://docs.popcorn.ai/tables.md) your agent reads with
+[Table](https://docs.popcorn.ai/tables.md). Your agent reads decisions with
+`list_decisions`, Loops with `list_follow_ups`, and the rest with
 `list_rows`:
 
 - **`posts`**: every top-level post, with its type, To and CC, and its
@@ -55,11 +56,12 @@ Popcorn doesn't answer every post. What it does post:
 - **On a post**: who it's to or copies, when Popcorn added them; a line that
   an urgent one is urgent; and up to three *Related* links to work it
   touches.
-- **In a thread**: a Drift's line, a Loop's one reminder, and where an open
-  Loop stands once the thread goes quiet.
-- **At the top level**: a welcome when the Agent Chat is created, a misplaced
-  new topic it forwards, the notes the Workspace's scans leave for the chat,
-  and a daily digest when one is set.
+- **In a thread**: a Drift's line, a Loop's one reminder, where an open
+  Loop stands once the thread goes quiet, and a copy of an answer given in
+  another thread.
+- **At the top level**: a welcome when the Agent Chat is created, the notes
+  the Workspace's scans leave for the chat, and a daily digest when one is
+  set.
 
 Posts in an Agent Chat open to the Workspace or the public are also published for the
 Workspace's [Topic Map](https://docs.popcorn.ai/topic-map.md), which groups

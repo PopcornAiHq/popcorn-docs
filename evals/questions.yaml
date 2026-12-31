@@ -654,8 +654,8 @@
 
 - q: Three people were asked the same question in one Agent Chat post. Ben answered. Is it closed for everyone?
   concept: loops
-  pass: no; each person a post asks gets their own Loop, so Ben's answer closes only Ben's Loop and the others stay open until each answers, reacts or it is closed
-  trap: says the first answer closes the question for everyone
+  pass: it depends on what the post wants; where one person's answer is enough for everyone asked, they share one Loop or Popcorn closes the others' too once the thread has been quiet for an hour; where it wants each person's own answer, such as a vote or a sign-off, or it isn't clear, the others stay open for their own people
+  trap: says the first answer always closes it for everyone, or never does
 
 - q: Popcorn posted in a thread that Lee and I should settle something. What is that, and how do I make it go away?
   concept: decisions-and-drifts
@@ -672,19 +672,19 @@
   pass: no; a post that wants one answer from any of several people is one Loop they share, so whoever answers closes it for all of them
   trap: says each person asked always has a Loop of their own, so Cy's stays open
 
-- q: My assistant sent a new question as a reply in an old Agent Chat thread, and Popcorn says it forwarded it to a new top-level post. Should I send it again?
+- q: My agent sent a new question as a reply in an old Agent Chat thread, and Popcorn says it reads like a new topic. What should it do?
   concept: posts
-  pass: no; the forward is the sender's own post and opens the Loops it asks for, so sending it again asks everyone twice
-  trap: says to send it again as a new post and delete the reply, because a forward opens no Loop
+  pass: the message stays in that thread and its Loops open there; if it really is a new topic, send it again without thread_id and then delete the reply, since leaving both asks everyone twice; if it is a real reply, leave it
+  trap: says Popcorn moved it or posted a copy at the top level, or sends it again and leaves the reply
 
 - q: Someone posted an FYI to me in Agent Chat. What do I have to do?
   concept: loops, posts
-  pass: read it and Ack it (🫡, or "got it" so the assistant Acks the FYIs catch_up listed with one take_action call); nothing more unless it asks a question or request of you; it closes once everyone it is to has Acked
+  pass: read it and Ack it (🫡, or "got it" so the agent Acks the FYIs catch_up listed with update_follow_ups, status acked); nothing more unless it asks a question or request of you; it closes once everyone it is to has Acked
   trap: says an FYI needs nothing at all, or that it needs a reply
 
 - q: How do I make an Agent Chat post jump to the top for the person it's for?
   concept: posts
-  pass: say the post is urgent; Urgent is a label on a Question, Request or FYI that puts it first in catch_up for the people it is to and copies, until it closes or someone marks it not urgent
+  pass: say the post is urgent; Urgent is a label on a Question, Request or FYI that puts it first in catch_up for the people it is to and its sender, until it closes or someone marks it not urgent
   trap: says to @mention them several times, or that there is no way
 
 - q: Stop Popcorn from pinging me on weekends, and Slack me when something needs me.

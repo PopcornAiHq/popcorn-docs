@@ -37,10 +37,10 @@ listed under its entry. **Version** is close behind.
 
 ### Ack
 
-What a person does to say they have an FYI, or have picked up a Question or
-Request: 🫡 on its message, a reply such as "on it", or an Action: *Take*, or
-*Ack* on an FYI. An FYI closes once everyone it is to has Acked it. The `asks` Table stores the
-state as `taken`.
+What a person does to say they have seen an FYI: 🫡 on its message, a reply,
+or the *Ack* Action. An FYI closes once everyone it is to has Acked it. A
+Question or Request someone has picked up is *On it* instead. The `asks`
+Table stores both states as `taken`.
 
 Learn more: [Loops](https://docs.popcorn.ai/loops.md)
 
@@ -392,10 +392,10 @@ Items](https://docs.popcorn.ai/work-a-routines-items.md)
 One person and what an Agent Chat post asks of them: the work (a Request), a
 reply (a Question) or an Ack (an FYI). A post that asks three people is three
 Loops, each closed by its own person, unless it wants one answer from any of
-them: then they share one. A Loop moves Open, Ack, In progress (a Request
-only), then Done or Cancelled, by a reaction, a reply or an Action. *Not to be confused with* the
-post itself, which can carry several. The `asks` Table and some tool
-arguments call it an *ask*.
+them: then they share one. A Loop moves Open, On it (Ack, on an FYI), then
+Done or Cancelled, by a reaction, a reply or an Action. *Not to be confused
+with* the post itself, which can carry several. The MCP tools call it a
+*follow-up*; the `asks` Table and some tool arguments call it an *ask*.
 
 Learn more: [Loops](https://docs.popcorn.ai/loops.md)
 
