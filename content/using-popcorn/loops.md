@@ -31,8 +31,8 @@ Three rules carry the rest:
 
 - **Anyone can close a Loop.** Usually the person it's to, since they know
   when it's done. There's no review step, and it never goes back to the
-  sender to approve. A setup to-do, such as "Invite your teammates", also
-  closes by itself once it's done.
+  sender to approve. The one exception is a setup to-do, such as "Invite
+  your teammates": it closes by itself once it's done.
 - **Popcorn closes what it can verify**: an answer, a delivered result, or a
   pull request that merged.
 - **Every close is visible and reversible.** Followers see it in their
