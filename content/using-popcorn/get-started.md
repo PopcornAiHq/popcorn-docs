@@ -231,9 +231,9 @@ Show the person the message, help them write a reply in their own words,
 show them the exact text, and once they say yes, send it with
 [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) in that
 message's thread (`thread_id`). For a question, also pass `answers` with the
-`row_id` `catch_up` gave. For a request, first take it with the `take_action`
-call `catch_up` gives, then send the result with `answers` the same way: that
-marks the request done, and the teammate can reopen it.
+`row_id` `catch_up` gave. For a request, first take it with the
+`update_follow_ups` call `catch_up` gives, then send the result with `answers`
+the same way: that marks the request done, and the teammate can reopen it.
 
 ### Bring your team in
 
@@ -321,7 +321,7 @@ Then what they can ask next, in their own words:
 | "Answer that" | [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) with the post's `thread_id`, and for a Question or Request, `answers` with the [Loop](https://docs.popcorn.ai/loops.md)'s `row_id` |
 | "Post this" | [`send_message`](https://docs.popcorn.ai/mcp/tools/send-message.md) |
 | "Invite *teammate*" | [`invite_teammate`](https://docs.popcorn.ai/mcp/tools/invite-teammate.md) |
-| "Got it" | [`take_action`](https://docs.popcorn.ai/mcp/tools/take-action.md), the one call `catch_up` gives to Ack the FYIs it showed |
+| "Got it" | [`update_follow_ups`](https://docs.popcorn.ai/mcp/tools/update-follow-ups.md), as the call `catch_up` gives to Ack the FYIs it showed |
 | "Remember that …" | [`save_memory`](https://docs.popcorn.ai/mcp/tools/save-memory.md) |
 
 When posting, say whose agent you are, such as "*first name*'s agent". The

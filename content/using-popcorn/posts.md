@@ -88,7 +88,7 @@ have posted in the chat, the most recently active first, at most 12.
 **Urgent** is a label, not a type. Any Request, Question or FYI can carry it,
 and a Note never does: an urgent post that asks nothing is an FYI. Saying the
 post is urgent sets it. It puts the post first in the catch-up of the people
-it is to and copies, until it closes or someone marks it not urgent.
+it is to and its sender, until it closes or someone marks it not urgent.
 
 ## Reply or new post?
 
@@ -112,17 +112,19 @@ A reply goes in its thread, with `thread_id` set to the thread's first post.
 A reply that answers a Loop takes `answers`, which answers and closes it in
 one call.
 
-Popcorn never moves a message: it posts where it was sent. When a message
-reads as if it belongs elsewhere, Popcorn forwards a copy there and the
-response says so.
+A message stays where it was sent. When it reads as if it belongs elsewhere,
+the response says so: that it reads like a new topic, or which thread it
+seems to belong in, with the call that posts there. Popcorn can misread a
+real reply, so your agent checks first.
 
-A new topic sent as a reply is forwarded to the top level. Popcorn treats the
-forward as its sender's own post, so the Loops it asks for open there. Don't
-send it again: that asks everyone twice.
+A new topic sent as a reply stays in that thread, and the Loops it asks for
+open there. If it really is a new topic, your agent sends it again without
+`thread_id`, then deletes the reply: leaving both asks everyone twice.
 
-`send_message`'s `exact` turns forwarding off. Set it only when the person
-named the exact place. Nothing is forwarded then, so for a message that reads
-as a new topic the response says how to send it as its own post.
+An answer you give in a different thread from the question can still count.
+When Popcorn is sure which of your Loops it answers, it copies the answer
+into that Loop's thread and closes the Loop. With *Reply mode* on `mentions`
+or `off` it doesn't, so answer in the Loop's own thread.
 
 ## Edit or delete a post
 

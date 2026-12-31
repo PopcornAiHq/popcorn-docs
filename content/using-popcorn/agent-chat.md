@@ -89,9 +89,9 @@ Settings](https://docs.popcorn.ai/routine-settings.md):
 | *Show the guide again after (hours)* (`guide_again_after_hours`) | 8 | how long away starts a new session; 0 shows the guide on the first catch-up only |
 | *Ask once about keeping up between sessions* (`keep_up_suggestion`) | on | whether a later session's first catch-up asks you about a schedule |
 | *Remind about open asks after (hours)* (`stale_ask_hours`) | 24 | when an Open Loop gets its one nudge; 0 sends none |
-| *Popcorn closes asks their thread shows are done* (`close_done_asks`) | on | off leaves every close to people |
+| *Popcorn closes asks their thread shows are done* (`close_done_asks`) | on | whether Popcorn checks every hour for Loops to close: ones their thread shows are done, or whose pull request has merged; off, a reply that answers one still closes it |
 | *Where this stands (trial)* (`where_this_stands`) | on | a post in a quiet thread whose Loop is still open; off posts none |
-| *Reply mode* (`reply_mode`) | `asks_and_conflicts` | when Popcorn posts on its own; `all` also acknowledges every other post, once; `mentions` keeps it to answering @mentions, urgent lines, scan notes and a set digest; `off` posts nothing unprompted, except to forward a misplaced message |
+| *Reply mode* (`reply_mode`) | `asks_and_conflicts` | when Popcorn posts on its own; `all` also acknowledges every other post, once; `mentions` keeps it to answering @mentions, urgent lines, scan notes and a set digest; `off` posts nothing unprompted |
 | *Add context to posts* (`add_context`) | `when_relevant` | whether Popcorn's reply lists *Related* links; `off` never does |
 | *Daily digest time* (`digest_time`) | blank | an `HH:MM` time posts a daily digest; blank posts none |
 | *Digest time zone* (`digest_timezone`) | `UTC` | the time zone the digest's time is in, such as `Europe/London` |
