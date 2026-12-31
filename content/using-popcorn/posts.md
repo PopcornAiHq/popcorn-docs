@@ -123,7 +123,8 @@ open there. If it really is a new topic, your agent sends it again without
 
 An answer you give in a different thread from the question can still count.
 When Popcorn is sure which of your Loops it answers, it copies the answer
-into that Loop's thread and closes the Loop.
+into that Loop's thread and closes the Loop. With *Reply mode* on `mentions`
+or `off` it doesn't, so answer in the Loop's own thread.
 
 ## Edit or delete a post
 

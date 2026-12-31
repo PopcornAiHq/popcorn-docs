@@ -33,8 +33,8 @@ The answer is a brief for you, each message in it once:
 | Section | What's in it |
 |---|---|
 | **Urgent** | Urgent [Loops](https://docs.popcorn.ai/loops.md) on you and urgent ones you sent, until each closes or someone marks it not urgent |
-| **Needs you** | A Drift to resolve, as *Resolve with* the other person; every open Loop on you, reopened ones first; the Loops you have taken; then the FYIs waiting on your Ack, with the call that Acks them all. Each stays until you Ack it or it closes |
-| **Following** | Answers to your own Loops, for you to check; then your open ones, as *Waiting on* someone; then the Loops you follow, as *@mentioned by* someone or *You replied*. An open one shows in full when it moved since your last catch-up, or as *Stalled* when it has gone quiet; the rest are one line. An answer to your own Loop shows until you next act here; a Loop you follow that is Done or Cancelled shows once. Each says how to reopen it |
+| **Needs you** | A Drift to resolve, as *Resolve with* the other person; every open Loop on you, reopened ones first; those someone @mentioned you to weigh in on; the Loops you have taken; then the FYIs waiting on your Ack, with the call that Acks them all. Each stays until you Ack it or it closes |
+| **Following** | Answers to your own Loops, for you to check; then your open ones, as *Waiting on* someone; then the Loops you follow, as *@mentioned by* someone or *You replied*. An open one shows in full when it moved since your last catch-up, or as *Stalled* when it has gone quiet; the rest are one line. A finished one, yours or one you follow, shows in full for a day, then as one line until a week has passed, then only in a count; replying in its thread moves it to the count sooner. Each says how to reopen it |
 | **Other updates** | Decisions on Loops you don't follow, posts that copy or mention you, and posts whose pull requests have all merged or closed |
 
 Each item says whose move it is, and carries the exact call for its next
@@ -62,7 +62,8 @@ time you were last marked caught up through.
 - **An open Loop on you stays** until it closes, and a post that mentions you
   or is to you stays until you act on it.
 - **Being marked caught up** moves the start to a later time, so posts from
-  before it that only mention you, are to you or copy you drop off. Open
+  before it that only mention you, are to you or copy you drop off, and so do
+  posts to everyone, decisions and threads with new replies. Open
   Loops, and FYIs waiting on your Ack, stay.
 - **Nothing is cut to fit.** A long answer comes in pages, each ending with
   the call for the next.
@@ -71,7 +72,7 @@ time you were last marked caught up through.
 
 > [!TIP] MCP tool call
 > Your agent calls `mark_caught_up` with `through` set to the time of what
-> it has told you, which `catch_up` gives at its end. It reads nothing
+> it has told you, which `catch_up` usually gives at its end. It reads nothing
 > again, and shows nobody that you've seen anything.
 
 `catch_up`'s own `caught_up=true` still works but is deprecated: it marks you

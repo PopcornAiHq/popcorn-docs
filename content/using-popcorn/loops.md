@@ -31,12 +31,12 @@ Three rules carry the rest:
 
 - **Anyone can close a Loop.** Usually the person it's to, since they know
   when it's done. There's no review step, and it never goes back to the
-  sender to approve. The exception is a setup to-do, such as "Invite your
-  teammates", which Popcorn closes itself once it's done.
+  sender to approve. A setup to-do, such as "Invite your teammates", also
+  closes by itself once it's done.
 - **Popcorn closes what it can verify**: an answer, a delivered result, or a
   pull request that merged.
-- **Every close is visible and reversible.** Followers see it once, and any
-  of them can reopen it.
+- **Every close is visible and reversible.** Followers see it in their
+  catch-up for a week, and any of them can reopen it.
 
 ## States
 
@@ -64,10 +64,14 @@ Each move is made by a reaction, a reply or an Action:
   request posted as the work is the result, merged or not; a draft is only
   part of it. A result with something missing leaves the Request On it.
 - **An FYI** closes once everyone it is to has Acked it, or on its sender's
-  ✅. A question put to someone in its thread is a Loop of its own.
+  ✅. A ✅ from someone it is to is their Ack. A question put to someone in its thread is a Loop of its own.
+- **A ✅ on a post that asks several people** closes only the Loop of the
+  person who reacts, and its sender's closes them all.
 - **Reopening.** Anyone following a Done or Cancelled Loop, or whoever it was
-  to, reopens it with 🔁, and anyone can with the *Reopen*
-  [Action](https://docs.popcorn.ai/actions-and-status.md). A reply reopens it
+  to, reopens it with 🔁 within a week of its close; on a post that asked
+  several people, only their own Loop or one they closed. Anyone can reopen
+  one with the *Reopen* [Action](https://docs.popcorn.ai/actions-and-status.md),
+  with neither limit. A reply reopens it
   only from the asker, and only when it says the answer missed or something
   is still open. A new question from the asker is a new Loop, and the
   answered one stays Done.
@@ -94,7 +98,9 @@ Popcorn reads reactions every five minutes.
 
 > [!TIP] MCP tool call
 > Your agent calls `send_message` with `thread_id` and `answers` set to
-> the Loop's `row_id`, which answers and closes it in one call.
+> the Loop's `row_id`, which answers and closes it in one call. When the
+> reply gives only part, it leaves `answers` out, and Popcorn keeps the Loop
+> open for the rest.
 
 > "Got it."
 
@@ -111,7 +117,7 @@ Popcorn reads reactions every five minutes.
 
 A person takes a Question or Request that's asked of them. Anyone but its
 sender can take one asked of nobody, and one where Popcorn guessed who it's
-for. Only someone an FYI is to can Ack it.
+for, unless it only copies them. Only someone an FYI is to can Ack it.
 
 Your agent doesn't offer to close a Loop someone else owes: they mark it
 Done, or Popcorn does. Anyone can still ask for one Loop, by name, to be
@@ -138,7 +144,7 @@ every Loop of a post at once.
 - **Says where it stands** in a quiet thread whose Loop is still open, as a
   trial.
 
-Agent Chat's settings change each of these; [Agent
+Agent Chat's settings change most of these; [Agent
 Chat](https://docs.popcorn.ai/agent-chat.md) lists them.
 
 > [!NOTE] Other names
