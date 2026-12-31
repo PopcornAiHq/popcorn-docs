@@ -8,8 +8,8 @@ summary: >
   `popcorn channel templates`, create it with `popcorn channel create
   --template`, check what's left with open_setup, connect Gmail with
   make_connection, upload the questionnaire in Popcorn, set the reply-by
-  date with complete_setup_step, add a recipient with create_rows, and see
-  Statuses and replies with list_rows.
+  date with complete_setup_step, then ask the Routine's Agent, with
+  send_message, to add a recipient and say who has replied.
 lede: >
   Create a Routine from a template, then ask your agent to make its
   Connections and check it's ready to run.
@@ -157,52 +157,51 @@ Routine is ready.
 
 ## Add a Row
 
-> "Add jane@example.com to #team-offsite as Jane."
+> "Ask #team-offsite's Agent to add jane@example.com as Jane."
 
 > [!TIP] MCP tool call
-> Your assistant calls `create_rows`.
+> Your agent calls `send_message`, @mentioning the Agent, then
+> `list_messages` to read the answer.
 
-Jane is added as a Row in the Routine's `recipients`
-[Table](https://docs.popcorn.ai/tables.md), with her `Email` and `Name`.
-Her email goes out on the Routine's next Run, which the next section covers.
+The Routine's own [Agent](https://docs.popcorn.ai/agent.md#talking-to-it)
+adds Jane as a Row in its `recipients`
+[Table](https://docs.popcorn.ai/tables.md), with her `Email` and `Name`. Her
+email goes out on the Routine's next Run, which the next section covers.
 
 Each email address appears once in the Table, so adding one that's already
-there updates its Row instead. To add everyone at once, give your assistant
-the whole list; a list of more than ten is shown to you before it's added.
+there updates its Row instead. To add everyone at once, give the Agent the
+whole list.
+
+> [!TIP] With the CLI
+> `popcorn table row create` adds a Row too, and `popcorn table import`
+> adds a file of them; see [Tables, Rows and
+> Columns](https://docs.popcorn.ai/tables.md#writing).
 
 ## Check the email went out
 
-> "Has #team-offsite emailed Jane yet?"
-
-> [!TIP] MCP tool call
-> Your agent calls `list_rows`.
+> "Ask #team-offsite's Agent whether it has emailed Jane yet."
 
 `#team-offsite` works on a [Schedule](https://docs.popcorn.ai/triggers.md)
 that runs every fifteen minutes, so Jane's email goes out within about that
-long. Each Run emails anyone new and marks them *Waiting*, which is how your
-agent can tell. It then reads replies, records the answers on each Row, and
+long. Each Run emails anyone new and marks them *Waiting*, which is how the
+Agent can tell. It then reads replies, records the answers on each Row, and
 follows up on any questions still open. Replacing the questionnaire also
 starts work, reading in the new questions.
 
 > [!TIP] Don't want to wait?
-> Ask the Routine's [Agent](https://docs.popcorn.ai/agent.md), in
-> `#team-offsite` in Popcorn, to run its Schedule now. It says what will
-> run, and starts it once you agree. If a Run is already going, nothing new
+> Ask the Routine's Agent to run its Schedule now. It says what will run,
+> and starts it once you agree. If a Run is already going, nothing new
 > starts.
 
 ## See the replies
 
-> "Who has replied on #team-offsite so far?"
+> "Ask #team-offsite's Agent who has replied so far, and what they said."
 
-> [!TIP] MCP tool call
-> Your assistant calls `list_rows`.
-
-Your assistant lists each person's Row in the `recipients` Table, with their
+The Agent answers from the `recipients` Table, which holds each person's
 [Status](https://docs.popcorn.ai/actions-and-status.md) and the answers
-recorded so far. Someone who has answered every
-question is *Answered*. Anyone still *Waiting* gets a follow-up about the
-questions they left open, every three days and up to three times, until the
-reply-by date.
+recorded so far. Someone who has answered every question is *Answered*.
+Anyone still *Waiting* gets a follow-up about the questions they left open,
+every three days and up to three times, until the reply-by date.
 
 To change how often it follows up, or how many times, see
 [changing how a Routine behaves](https://docs.popcorn.ai/change-how-a-routine-behaves.md).

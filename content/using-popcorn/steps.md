@@ -83,9 +83,10 @@ Popcorn does:
   [Version](https://docs.popcorn.ai/versions.md) of them that is installed.
 
 > [!TIP] Filtering by Step
-> Each Step shows its Status value. Ask your agent for the Items at a Step,
-> and it calls `list_rows` with a filter on that value, which also counts
-> them.
+> Each Step shows its Status value. `popcorn table rows`, with a
+> `--filter` on that value, lists the Items at the Step; see [List the
+> Items at a
+> Review](https://docs.popcorn.ai/work-a-routines-items.md#list-the-items-at-a-review).
 
 ## Changing them
 

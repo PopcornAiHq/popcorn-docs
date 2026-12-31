@@ -57,9 +57,10 @@ there merges into their Row instead of adding a second one, and they are
 never asked twice. Matching trims surrounding whitespace and ignores case,
 so `Ana@Example.com ` lands on `ana@example.com`.
 
-> [!TIP] MCP tool call
-> When your assistant adds Rows with `create_rows`, its dry run says which
-> Rows would be added and which merged into one already there.
+> [!TIP] Added or merged
+> `popcorn table row create` says which it did once it's done: *Created*,
+> or *Merged into existing*. With `--json`, `created` and `updated` say
+> it. It has no dry run.
 
 The Columns in `merge_key.any_of` must be indexed (`index: true`,
 `unique: true`, or computed) and string-typed unless computed: `Email` is

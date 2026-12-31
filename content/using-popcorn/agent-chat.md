@@ -66,8 +66,9 @@ Your agent does each of these when you ask, in your own words:
 3. **Answer, Ack or close [Loops](https://docs.popcorn.ai/loops.md)**: each
    person a post asks something has one, until they answer it or it is
    closed.
-4. **Read the [decisions, Drifts and documents](https://docs.popcorn.ai/decisions-and-drifts.md)**
-   Popcorn records from the posts.
+4. **Look up the
+   [decisions](https://docs.popcorn.ai/decisions-and-drifts.md)** Popcorn
+   records from the posts.
 
 Your standing rules for taking part are your
 [posting notes](https://docs.popcorn.ai/chat-notes.md), and when Popcorn tells

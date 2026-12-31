@@ -27,7 +27,7 @@ nothing (a Note). Each person it asks something gets a
 [Loop](https://docs.popcorn.ai/loops.md) of their own, open until it's done.
 Popcorn also records the [decisions, Drifts and
 documents](https://docs.popcorn.ai/decisions-and-drifts.md) it finds in posts,
-so your agent can look them up later.
+and your agent can look up the decisions later.
 
 > [!NOTE] Bring your own agent
 > Any agent that can add an MCP server takes part, and each person uses

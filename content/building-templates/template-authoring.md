@@ -312,12 +312,11 @@ That shows a failed Run's error, and the Activities a running one has in
 flight. Each recipient is a Run of its own, so a pass can succeed when one
 failed: `popcorn flow runs list --status failed` finds it, and without
 `--status` lists every Run a Schedule or a Webhook started. Then read the
-Rows it wrote:
+Rows it wrote; past 50 Rows, pass `--limit`:
 
-> "List the recipients in #team-offsite, and when each last changed."
-
-> [!TIP] MCP tool call
-> Your agent calls `list_rows` on `recipients`.
+```bash
+popcorn table rows recipients --channel '#team-offsite'
+```
 
 A Run also fails when a `$channel.*` reference its Flows make has nothing
 behind it. `popcorn channel-config show` compares every one in the

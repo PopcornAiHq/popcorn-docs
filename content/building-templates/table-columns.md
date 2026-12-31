@@ -142,15 +142,7 @@ silently succeeds and produces a Column no `$ref` can reach. Renaming a
 Column means renaming every write site, and only reading a Row back catches
 a miss.
 
-> [!TIP] What is installed
-> Ask your assistant for a Table's Columns: it calls `get_table`, which
-> shows each Column's type, `label` and Merge Policy, whether it is
-> `required` or `unique`, and the Table's Merge Key.
-
 ## With the CLI
-
-Two things here have no MCP equivalent today: catching an undeclared
-Column before a Run, and reading a Column's `format`, `display` and index.
 
 `app validate` reports a Flow writing an undeclared Column
 (`undeclared-column`) for the Tables its Manifest declares.

@@ -5,11 +5,11 @@ order: 21
 group: Day to day
 summary: >
   A Review is where a person makes the call instead of Popcorn: the Item
-  waits, says why, and gives a few choices of where it goes next. In a
-  Routine with Steps it is one kind of Step. Approval is one kind of Review,
-  and its passing Outcome. get_routine shows each Review's reason, and
-  list_rows finds the Items waiting at one; take_action takes a choice,
-  except one that opens a form in Popcorn.
+  waits, such as before an agreement is sent, says why, and gives a few
+  choices of where it goes next. In a Routine with Steps it is one kind of
+  Step. Approval is one kind of Review, and its passing Outcome. get_routine
+  shows each Review's reason and choices; a choice that opens a form is made
+  in Popcorn.
 lede: >
   A Review is where a person, not Popcorn, makes the call: the Item waits,
   says why, and offers a few choices of where it goes next.
@@ -51,22 +51,22 @@ a fit" or "already done".
 
 ## What is waiting
 
-Ask your agent which Items need a person; see
-[Find what is waiting](https://docs.popcorn.ai/work-a-routines-items.md#find-what-is-waiting).
+Ask the Routine's [Agent](https://docs.popcorn.ai/agent.md) which Items need
+a person; see [Find what is
+waiting](https://docs.popcorn.ai/work-a-routines-items.md#find-what-is-waiting).
 
-> [!TIP] In Popcorn
-> Items at a Review show as needing review. Each one's Status names its
-> Review, such as *No response*.
+> [!TIP] The Status names the Review
+> An Item at a Review has a Status named for it, such as *No response*.
 
 ## Making the choice
 
-Your assistant makes the choice as pressing its button would; see
-[Make the call](https://docs.popcorn.ai/work-a-routines-items.md#make-the-call).
+Where Popcorn shows the choice as a button, press it. You can also ask the
+Routine's Agent to make it; see [Make the
+call](https://docs.popcorn.ai/work-a-routines-items.md#make-the-call).
 
 > [!NOTE] Some choices are made in Popcorn
 > A choice that opens a form, such as sending an agreement whose fields a
-> person checks first, is made in Popcorn. Asked to make it, your agent is
-> refused and says so.
+> person checks first, is made in Popcorn.
 
 ## Work done outside Popcorn
 

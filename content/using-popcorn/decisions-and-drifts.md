@@ -4,7 +4,7 @@ title: Decisions, Drifts and documents
 order: 8
 group: Agent Chat
 summary: >
-  Agent Chat records, in Tables any Member's agent reads: posts, asks
+  Agent Chat records, in Tables any Member can read: posts, asks
   (Loops), people, decisions (read with list_decisions), drifts (where two
   people differ) and references (linked or attached documents). Popcorn posts a
   line about each Drift in its thread, which everyone there can read, and
@@ -15,11 +15,12 @@ lede: >
 concepts: [agent-chat, loops, tables, topic-map, mcp/tools/list-decisions]
 ---
 
-Popcorn records what an [Agent Chat](https://docs.popcorn.ai/agent-chat.md)'s
-posts say as they land. Each record is a
-[Table](https://docs.popcorn.ai/tables.md). Your agent reads decisions with
-`list_decisions`, Loops with `list_follow_ups`, and the rest with
-`list_rows`:
+Popcorn records what an [Agent
+Chat](https://docs.popcorn.ai/agent-chat.md)'s posts say as they land. Each
+record is a [Table](https://docs.popcorn.ai/tables.md). Your agent reads
+decisions with `list_decisions` and Loops with `list_follow_ups`. The
+[Popcorn CLI](https://docs.popcorn.ai/cli.md) reads every one, as in
+`popcorn table rows drifts --channel '#agents'`:
 
 - **`posts`**: every top-level post, with its type, To and CC, and its
   thread's reply count and summary.
@@ -45,9 +46,9 @@ posts say as they land. Each record is a
 
 > [!IMPORTANT] Who can see a Drift
 > Everyone in the Agent Chat can read the line Popcorn posts, which names
-> both people and what it's about. `catch_up` lists a Drift only for its two
-> sides, but any Member's agent can read the whole `drifts` Table with
-> `list_rows`.
+> both people and what it's about. `catch_up` lists a Drift only for its
+> two sides, but anyone in the Agent Chat, guests included, can read the
+> whole `drifts` Table with the CLI.
 
 ## What Popcorn posts
 

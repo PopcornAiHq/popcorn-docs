@@ -52,11 +52,11 @@ A person can also add Items without a Trigger: by asking the Routine's
 in Popcorn to add someone, or by giving it a spreadsheet of them. Either way
 the Routine's next Run picks the Item up.
 
-Your assistant can add them too, as Rows. A Row starts nothing by itself,
-but on the [Table](https://docs.popcorn.ai/tables.md) the Routine's
-Statuses run on, it is a new Item, and the Routine's next
-[Run](https://docs.popcorn.ai/history.md) acts on it. Your assistant adds
-up to ten people you name at once; more, it shows you first.
+The [Popcorn CLI](https://docs.popcorn.ai/cli.md) adds them too, as Rows. A
+Row starts nothing by itself, but on the
+[Table](https://docs.popcorn.ai/tables.md) the Routine's Statuses run on, it
+is a new Item, and the Routine's next
+[Run](https://docs.popcorn.ai/history.md) acts on it.
 
 > [!NOTE] A second arrival updates the Item
 > In `#team-offsite`, adding someone already there, by the same email

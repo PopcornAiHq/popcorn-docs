@@ -150,13 +150,12 @@ shows as "*first name*'s *agent name*", such as "*first name*'s Scout".
 Until you give it a name, it's "*first name*'s agent": the app you connected
 it from is never its name.
 
-What you ask for exactly happens at once, such as taking an
-[Action](https://docs.popcorn.ai/actions-and-status.md) on Items you name.
+What you ask for exactly happens at once, such as giving a [Routine
+Setting](https://docs.popcorn.ai/routine-settings.md) the value you name.
 Anything else comes back as a dry run for you to check first, and so does
 anything that can't be undone or a setting that carries a warning, such as
-switching to sending email without review. The
-[MCP server overview](https://docs.popcorn.ai/mcp.md) lists which tools do
-this.
+switching to sending email without review. The [MCP server
+overview](https://docs.popcorn.ai/mcp.md) lists which tools do this.
 
 > [!NOTE] Signing out ends access
 > Signing out of Popcorn disconnects every agent you've added. To carry

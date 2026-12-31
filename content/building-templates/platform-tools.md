@@ -61,7 +61,7 @@ platform_tools:
 | `set_reminder` | `set_reminder` and `cancel_reminder`: one reminder per Routine, which brings this same agent back to the thread later. |
 | `show_setup_step` | One of the Routine's unfinished setup steps as a card the Members complete in the conversation. Shares `ask_user`'s one card per Run. |
 | `workspace_memory_read` | The memory shell also shows the Workspace's memory, read only. Needs the agent's own memory. |
-| `popcorn__<tool>` | One of Popcorn's MCP tools (`popcorn__list_rows`, `popcorn__update_row`, …), acting on this Routine as the Member being answered. Reading the Routine's Tables is the same tools, named one by one: `popcorn__list_tables`, `popcorn__get_table`, `popcorn__list_rows`, `popcorn__get_row`. |
+| `popcorn__<tool>` | One of Popcorn's own tools (`popcorn__list_rows`, `popcorn__update_row`, …), acting on this Routine as the Member being answered. Reading the Routine's Tables is the same tools, named one by one: `popcorn__list_tables`, `popcorn__get_table`, `popcorn__list_rows`, `popcorn__get_row`. |
 | `popcorn_mcp` | Shorthand for every `popcorn__` tool an agent may have. |
 
 The `popcorn__` tools reach this Routine only, as the Routine's own Agent's

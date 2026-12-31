@@ -5,10 +5,10 @@ order: 23
 group: Day to day
 summary: >
   A Routine's History is what has happened in it — did the reminder emails go
-  out, why was this claim closed: changes to its Items, the Runs behind them
-  and its conversation. Popcorn shows an Item's changes, newest first; get_row
-  shows only how the Item is now. The CLI reads the Runs, and list_messages
-  the conversation.
+  out, was the retainer sent, why was this claim closed: changes to its
+  Items, the Runs behind them and its conversation. Popcorn shows an Item's
+  changes, newest first, in its Activity log on the web or Change History on
+  iPhone. The CLI reads the Runs, and list_messages the conversation.
 lede: >
   A Routine's History records what happened in it: each change to its Items
   and why, and the Runs behind it.
@@ -54,8 +54,8 @@ read here.
 > In a Workspace set up around Agent Chat, Popcorn on the web can't open a
 > Routine.
 
-Your agent can read how the Item is now, and when it last changed, with
-`get_row`.
+To read only how the Item is now, use `popcorn table row get`; see [Tables,
+Rows and Columns](https://docs.popcorn.ai/tables.md#reading).
 
 ## Runs
 
