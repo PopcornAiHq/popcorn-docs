@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/set-names-and-picture
 title: set_names_and_picture
-order: 339
+order: 333
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-30
+updated: 2026-12-31
 summary: >
   Set the name of the person you work for, and the name and picture you post
   under in Popcorn.

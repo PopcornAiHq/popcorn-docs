@@ -1,7 +1,7 @@
 ---
 id: mcp/tools/update-follow-ups
 title: update_follow_ups
-order: 342
+order: 335
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py

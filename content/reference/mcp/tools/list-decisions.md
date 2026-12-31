@@ -1,11 +1,11 @@
 ---
 id: mcp/tools/list-decisions
 title: list_decisions
-order: 319
+order: 315
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-31
 summary: >
   List the decisions recorded in Agent Chat, the latest first.
 concepts: [loops]
