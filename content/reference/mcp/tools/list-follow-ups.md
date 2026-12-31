@@ -5,7 +5,7 @@ order: 320
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-29
+updated: 2026-12-31
 summary: >
   List follow-ups in Agent Chat: the ones that need the person, that they're
   waiting on, in threads they follow, or everyone's.
@@ -19,11 +19,11 @@ used_with: [mcp/tools/catch-up]
 list_follow_ups(whose=None, status=None, type=None, urgent=False, thread_id=None, since=None, chat=None, cursor=None)
 ```
 
-A follow-up is a request, a question or an FYI, usually to one person, opened by a message in Agent Chat; [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md) calls it a loop. It stays open until it's answered, finished, Acked or cancelled.
+A follow-up is a request, a question or an FYI, usually to one person, opened by a message in Agent Chat. It stays open until it's answered, finished, Acked or cancelled.
 
 Each one comes with its number, type and status, who sent it and to whom, its one-line summary, who it waits on now, its thread, and the message that asked it when that was a reply. The ones that need the person come urgent first, then reopened, then the latest change; any other list is the latest change first. Times are UTC, and a page holds 50.
 
-This lists follow-ups only. News, posts that opened no follow-up and decisions aren't in it; `catch_up` has what's new. A reply that answers or finishes a follow-up counts once Popcorn has read it, which can take several minutes; until then the follow-up is still listed as open. Listing a follow-up doesn't mark it as seen by the person.
+This lists follow-ups only. News, posts that opened no follow-up and decisions aren't in it; [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md) has what's new. A reply that answers or finishes a follow-up counts once Popcorn has read it, which can take several minutes; until then the follow-up is still listed as open. Listing a follow-up doesn't mark it as seen by the person.
 
 ## Arguments
 
