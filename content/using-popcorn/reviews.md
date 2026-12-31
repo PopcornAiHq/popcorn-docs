@@ -6,10 +6,10 @@ group: Day to day
 summary: >
   A Review is where a person makes the call instead of Popcorn: the Item
   waits, such as before an agreement is sent, says why, and gives a few
-  choices of where it goes next. In a
-  Routine with Steps it is one kind of Step. Approval is one kind of Review,
-  and its passing Outcome. get_routine shows each Review's reason and
-  choices; a choice that opens a form is made in Popcorn.
+  choices of where it goes next. In a Routine with Steps it is one kind of
+  Step. Approval is one kind of Review, and its passing Outcome. get_routine
+  shows each Review's reason and choices; a choice that opens a form is made
+  in Popcorn.
 lede: >
   A Review is where a person, not Popcorn, makes the call: the Item waits,
   says why, and offers a few choices of where it goes next.
@@ -60,8 +60,8 @@ waiting](https://docs.popcorn.ai/work-a-routines-items.md#find-what-is-waiting).
 
 ## Making the choice
 
-Where Popcorn shows the choice as a button, press it. In any Routine, you can
-ask the Agent to make the choice; see [Make the
+Where Popcorn shows the choice as a button, press it. You can also ask the
+Routine's Agent to make it; see [Make the
 call](https://docs.popcorn.ai/work-a-routines-items.md#make-the-call).
 
 > [!NOTE] Some choices are made in Popcorn

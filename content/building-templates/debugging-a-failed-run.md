@@ -543,9 +543,9 @@ In the CLI, `popcorn app status --channel '#team-offsite'` prints
 
 ### Run it the way it failed
 
-Run it again the way it failed. For an Action, take it again: press its
-button in Popcorn, or ask the Routine's
-[Agent](https://docs.popcorn.ai/agent.md#talking-to-it) to.
+Run it again the way it failed. For an Action, take it again: ask the
+Routine's [Agent](https://docs.popcorn.ai/agent.md#talking-to-it) to, or
+press its button where Popcorn shows one.
 
 > "Ask #team-offsite's Agent to take Ask again on Jane."
 
@@ -580,6 +580,7 @@ writing any; see "A Run that succeeded and did nothing".
 Find Jane's Row, then read it in full by the ID in front of it:
 
 ```bash
-popcorn table rows recipients --channel '#team-offsite' --filter '{"Name": "Jane"}'
+popcorn table rows recipients --channel '#team-offsite' \
+  --filter '{"Name": "Jane"}'
 popcorn table row get recipients <record-id> --channel '#team-offsite'
 ```

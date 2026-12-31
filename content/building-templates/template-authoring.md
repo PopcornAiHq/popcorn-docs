@@ -312,7 +312,7 @@ That shows a failed Run's error, and the Activities a running one has in
 flight. Each recipient is a Run of its own, so a pass can succeed when one
 failed: `popcorn flow runs list --status failed` finds it, and without
 `--status` lists every Run a Schedule or a Webhook started. Then read the
-Rows it wrote:
+Rows it wrote; past 50 Rows, pass `--limit`:
 
 ```bash
 popcorn table rows recipients --channel '#team-offsite'

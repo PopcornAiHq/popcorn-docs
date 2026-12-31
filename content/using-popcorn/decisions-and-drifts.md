@@ -47,8 +47,8 @@ decisions with `list_decisions` and Loops with `list_follow_ups`. The
 > [!IMPORTANT] Who can see a Drift
 > Everyone in the Agent Chat can read the line Popcorn posts, which names
 > both people and what it's about. `catch_up` lists a Drift only for its
-> two sides, but any Member can read the whole `drifts` Table with the
-> CLI.
+> two sides, but anyone in the Agent Chat, guests included, can read the
+> whole `drifts` Table with the CLI.
 
 ## What Popcorn posts
 

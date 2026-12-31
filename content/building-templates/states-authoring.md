@@ -183,9 +183,9 @@ Column, so the Routine's [Agent](https://docs.popcorn.ai/agent.md) can't set
 
 ## How an Action runs
 
-A press of a button in Popcorn starts the Bundle Flow named `cta_apply` with
-the Action's `action`, the Rows' `record_ids` and a `payload`.
-Questionnaire's is two Steps:
+A press of a button in Popcorn, or an Agent taking the Action, starts the
+Bundle Flow named `cta_apply` with the Action's `action`, the Rows'
+`record_ids` and a `payload`. Questionnaire's is two Steps:
 
 ```yaml title="cta_apply.yaml"
 name: cta_apply

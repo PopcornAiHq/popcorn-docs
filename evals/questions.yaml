@@ -409,7 +409,7 @@
 
 - q: How do I find every claim in #intake that is still open?
   concept: tables, work-a-routines-items
-  pass: ask the Routine's Agent with send_message, or popcorn table rows on the claims Table with a filter on the Status values that aren't an Outcome, using $in
+  pass: ask the Routine's Agent with send_message, or popcorn table rows on the claims Table with a filter on the Status values that aren't an Outcome, using $in, past the first 50 with --limit
   trap: reads every row and filters by hand, or names an MCP tool that lists a Table's Rows
 
 - q: Can my assistant mark an item approved by writing its Status?

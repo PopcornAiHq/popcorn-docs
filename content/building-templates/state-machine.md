@@ -254,10 +254,11 @@ Review's choices (see [Which States are Steps](#which-states-are-steps)).
 `Last Asked` is a `datetime`, so it is emptied with `null`, not `""`
 ([Table Columns](https://docs.popcorn.ai/table-columns.md#type-format-display)).
 
-A press of the button starts the Bundle's `cta_apply` Flow with the Action
-and the Rows. Questionnaire's `cta_apply` is a `feature.state.transition`
-Step, which judges the edge from each Row's `Stage`, applies the writes and
-re-projects the Row, and a Step that fails the Run when no Row was applied.
+A press of the button, or an Agent taking the Action, starts the Bundle's
+`cta_apply` Flow with the Action and the Rows. Questionnaire's `cta_apply`
+is a `feature.state.transition` Step, which judges the edge from each Row's
+`Stage`, applies the writes and re-projects the Row, and a Step that fails
+the Run when no Row was applied.
 
 **Guards** are conditions an edge requires. Most are Column or
 machine-state predicates the platform evaluates itself, combined with

@@ -31,14 +31,17 @@ every Row has, and a **Cell** is one Row's value in one Column.
 > `list_messages` to read the answer.
 
 The Routine's [Agent](https://docs.popcorn.ai/agent.md#talking-to-it) reads
-its Tables and answers in the Routine. To read the Rows yourself, use the
-[Popcorn CLI](https://docs.popcorn.ai/cli.md), which calls a Routine a
-*channel*:
+its Tables and answers in the Routine. Depending on the Workspace, personal
+data may be hidden from it.
+
+To read the Rows yourself, use the [Popcorn
+CLI](https://docs.popcorn.ai/cli.md), which calls a Routine a *channel*:
 
 ```bash
 popcorn table list --channel '#team-offsite'
 popcorn table schema recipients --channel '#team-offsite'
-popcorn table rows recipients --channel '#team-offsite' --filter '{"Status": "waiting"}'
+popcorn table rows recipients --channel '#team-offsite' \
+  --filter '{"Status": "waiting"}'
 popcorn table row get recipients <record-id> --channel '#team-offsite'
 ```
 
@@ -48,6 +51,11 @@ popcorn table row get recipients <record-id> --channel '#team-offsite'
 | `table schema` | a Table's Columns, each with its type |
 | `table rows` | Rows, oldest first, each with its ID |
 | `table row get` | one Row in full |
+
+> [!IMPORTANT] A page at a time
+> `table rows` shows 50 Rows unless you pass `--limit`, up to 1,000. The
+> number it prints counts the Rows on that page, not the whole Table;
+> `--cursor` gets the next page.
 
 `--filter` finds Rows in two ways:
 
@@ -75,8 +83,8 @@ popcorn table row create recipients --channel '#team-offsite' \
 - **Adding.** `table row create` adds one Row, and `table import` adds many
   from a file. Neither has a dry run.
 - **Merging.** A Row that matches an existing one on the Table's identifying
-  Columns merges into it instead of adding another. The command says which
-  it did: *Created*, or *Merged into existing*.
+  Columns merges into it instead of adding another. `table row create` says
+  which it did: *Created*, or *Merged into existing*.
 - **Changing.** `table row patch` changes the Columns you name on one Row
   and leaves the rest. It doesn't check whether someone changed the Row
   since you read it.
@@ -97,7 +105,8 @@ popcorn table row create recipients --channel '#team-offsite' \
 > A Row's Status changes when an
 > [Action](https://docs.popcorn.ai/actions-and-status.md) is taken or the
 > Routine moves the Item on. The CLI doesn't stop you writing the Column,
-> but the Item then says something that didn't happen.
+> but the Item then shows something that didn't happen, until the Routine
+> next works its Status out.
 
 Some Columns keep their own rules. A notes Column may append what is
 written rather than replace it, and a first-seen date may keep its first

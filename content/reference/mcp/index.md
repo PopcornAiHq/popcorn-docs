@@ -41,9 +41,9 @@ Some things your agent can do:
   Note](https://docs.popcorn.ai/posts.md), or a reply in a thread.
 - **Keep your [Loops](https://docs.popcorn.ai/loops.md) moving:** answer, Ack
   or close what a post asked of you.
-- **Find what was said:** search the chat's messages, or read the
-  [decisions, Drifts and documents](https://docs.popcorn.ai/decisions-and-drifts.md)
-  Popcorn records from them.
+- **Find what was said:** search the chat's messages, or list the
+  [decisions](https://docs.popcorn.ai/decisions-and-drifts.md) Popcorn
+  records from them.
 - **Remember how you work:** save your
   [posting notes](https://docs.popcorn.ai/chat-notes.md), and set when
   [notifications](https://docs.popcorn.ai/notifications.md) reach you.

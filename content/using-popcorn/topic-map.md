@@ -35,9 +35,10 @@ words, and your agent finds the topic.
 > Your agent calls `list_memories` with `scope` set to `workspace` and
 > `category` to `topic:topic`, then `get_memory` for the topic it finds.
 
-The Topic Map keeps each topic on the map in the Workspace's memory, so your
-agent reads the list and picks the topic you mean. The full text says where
-the work stands and what is waiting under it.
+The Topic Map keeps each topic in the Workspace's memory until it leaves the
+map, so your agent reads the list and picks the topic you mean. Each is one
+line: the topic's name, where the work stands, and what it's blocked on, if
+anything. For more, ask the Topic Map's Agent, as below.
 
 > [!NOTE] Guests can't read it
 > The Workspace's memory is open to its
@@ -56,15 +57,21 @@ A topic offers **one**
 already stands decides which way it goes: **Mark done** while it is on the
 map, **Reopen** once it is closed. Whoever takes it never picks between two
 verbs. The Routine's [Agent](https://docs.popcorn.ai/agent.md#talking-to-it)
-takes it for the person who asked, and may ask you to confirm first.
+takes it for the person who asked, and may ask you to confirm first. To ask
+it, you need to be a Member of the Topic Map.
 
 The [Popcorn CLI](https://docs.popcorn.ai/cli.md) does the same with the
 topic's key, the part of its memory's name after `topic:topic/`:
 
 ```bash
-popcorn flow run mark_done --channel '#topic-map' --inputs '{"slug": "<key>"}'
-popcorn flow run reopen --channel '#topic-map' --inputs '{"slug": "<key>"}'
+popcorn flow run mark_done --channel '#topic-map' \
+  --inputs '{"slug": "<key>"}'
+popcorn flow run reopen --channel '#topic-map' \
+  --inputs '{"slug": "<key>"}'
 ```
+
+The command only starts the work, and does nothing for a topic that's
+already where you're moving it. Read the topic again to see that it moved.
 
 Mark done closes the topic there and then and records which Member closed it
 and when. Reopen clears that and puts the topic back on the map. The Routine

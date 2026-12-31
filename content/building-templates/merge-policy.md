@@ -59,7 +59,8 @@ so `Ana@Example.com ` lands on `ana@example.com`.
 
 > [!TIP] Added or merged
 > `popcorn table row create` says which it did once it's done: *Created*,
-> or *Merged into existing*. It has no dry run.
+> or *Merged into existing*. With `--json`, `created` and `updated` say
+> it. It has no dry run.
 
 The Columns in `merge_key.any_of` must be indexed (`index: true`,
 `unique: true`, or computed) and string-typed unless computed: `Email` is

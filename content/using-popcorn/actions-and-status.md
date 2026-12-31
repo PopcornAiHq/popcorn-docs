@@ -66,7 +66,8 @@ With the [Popcorn CLI](https://docs.popcorn.ai/cli.md), `popcorn table rows`
 lists the Items at a Status, here *Waiting*:
 
 ```bash
-popcorn table rows recipients --channel '#team-offsite' --filter '{"Status": "waiting"}'
+popcorn table rows recipients --channel '#team-offsite' \
+  --filter '{"Status": "waiting"}' --limit 1000
 ```
 
 ## Taking one
@@ -80,7 +81,8 @@ call](https://docs.popcorn.ai/work-a-routines-items.md#make-the-call).
 
 > [!TIP] In Popcorn
 > Some Routines, such as a claims intake one, show the Actions of an Item
-> that needs a person as buttons: choose **Review** above the chat.
+> that needs a person as buttons: choose **Review**, just above the
+> message box.
 
 ## In the template
 

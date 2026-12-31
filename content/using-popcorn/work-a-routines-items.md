@@ -45,10 +45,10 @@ reads each Review, with why an Item waits there and its
 says which Items are at those Statuses.
 
 > [!TIP] In Popcorn
-> Some Routines, such as a claims intake one, count what is waiting above
-> the chat. **Review** goes through the Items one at a time, each with its
-> choices. `#team-offsite` doesn't, and in a Workspace set up around Agent
-> Chat, Popcorn on the web can't open a Routine.
+> Some Routines, such as a claims intake one, count what is waiting just
+> above the message box. **Review** goes through the Items one at a time,
+> each with its choices. `#team-offsite` doesn't, and in a Workspace set
+> up around Agent Chat, Popcorn on the web can't open a Routine.
 
 ## List the Items at a Review
 
@@ -58,10 +58,12 @@ To list them yourself, use the [Popcorn
 CLI](https://docs.popcorn.ai/cli.md), which calls a Routine a *channel*:
 
 ```bash
-popcorn table rows recipients --channel '#team-offsite' --filter '{"Status": "no_response"}'
+popcorn table rows recipients --channel '#team-offsite' \
+  --filter '{"Status": "no_response"}'
 ```
 
-You can filter by Status, or by any other Column; see [Tables, Rows and
+That shows the first 50; pass `--limit` for more. You can filter by any
+other Column too; see [Tables, Rows and
 Columns](https://docs.popcorn.ai/tables.md#reading).
 
 > [!NOTE] A Status's label and its value
@@ -111,8 +113,8 @@ them.
 > answered."
 
 Taking an Action is the same as pressing its button: anything it sends or
-records happens. The Agent may ask you to confirm first; answer it in the
-same thread.
+records happens. The Agent asks you to confirm first: answer in the same
+thread within half an hour. Nothing happens until you do.
 
 > [!NOTE] A Status that doesn't move
 > The Action applies in the background, and the Routine can still refuse it,
@@ -135,7 +137,7 @@ them *No response* again, so
 |---|---|
 | **A wrong value** | The Column to change, and its new value. |
 | **A missing Item** | The Item to add. A Row that matches an existing one merges into it rather than adding a duplicate. |
-| **A duplicate** | The Row to delete. |
+| **A duplicate** | The Row to delete. The Agent shows it to you and asks first. |
 
 None of these starts work by itself, and none is a way to set a Status: the
 Routine's work and its Actions change that. The CLI makes the same changes;
