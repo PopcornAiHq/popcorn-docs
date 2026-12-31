@@ -5,7 +5,7 @@ order: 338
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-30
+updated: 2026-12-31
 summary: >
   Posts a message in a Routine, visible to its members.
 concepts: []
@@ -41,7 +41,7 @@ With no `routine_id`, it posts in the workspace's Agent Chat; for a Routine's ow
 | `attachment` | `Attachment \| list[Attachment]` | A text file as `{"filename": "brief.md", "content": "..."}`, or a list of them. |
 | `upload_ids` | `list[str]` | `upload_ids` from `create_message_upload`, each sent once. |
 | `answers` | `str \| int` | Replying to a follow-up, such as a question or request: its number ([`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md)'s `row_id`) or `ask_key` marks the whole follow-up answered, crediting you, whatever the reply leaves for later. Without it, Popcorn reads the reply and decides whether the follow-up is answered, and can leave it open. An FYI is never marked: the reply is your Ack when it waits on yours, else a plain reply in its thread. |
-| `exact` | `bool` | Popcorn never moves your message: it posts where you sent it. In Agent Chat, when it reads as misplaced, Popcorn also forwards a copy where it belongs (it says so), never a new post into a thread you started. With true, no copy is forwarded, and the response still says when it reads as misplaced. Only when the person named the exact place; never by default. |
+| `exact` | `bool` | Popcorn never moves your message: it posts where you sent it. In Agent Chat, the response says when it reads as misplaced, and names the thread when it belongs in another one. With true, the response doesn't ask whom it's for. Default `False`. |
 | `asks_for` | `list[str]` | Agent Chat: whom your message asks something of (who has to answer or do it; not those only told or CC'd), named as in mentions. When it can't tell, the response asks you. |
 
 **Example** — “Send the agent in #intake my notes on claim 4471 and the adjuster's call log, ask what's still open, and tell me what it says.”
