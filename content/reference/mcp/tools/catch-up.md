@@ -5,7 +5,7 @@ order: 302
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-31
+updated: 2027-01-01
 summary: >
   Returns a catch-up brief for one Agent Chat Routine: what is new, what waits
   on the member, and what they wait on from others.
@@ -62,7 +62,7 @@ Every item counted in Needs you has its own number (needs_you, "k of N"), in its
 tag, why it's here: Waiting on <name> (your follow-up, open), @mentioned by or You replied (one in a thread you follow), Your <question|request|FYI>, <what happened, by whom> (one of yours answered or replied to since then, or Done or Cancelled in the past week); check, on one of your questions or requests answered: yours to check; follow_up, whose it is and whom it's to; state, and still_open, what's still open on it; decided, a decision on it; first, said the first time an @mention shows it; reopen, on one Done or Cancelled, how to open it again; one finished over a day ago is only its line. Nothing here is yours to close. On your own open ones, line is its status; agreeing or starting isn't an answer.
 - {"tag":"Your question, On it: answered by Sam Ortiz","check":"Check Sam Ortiz's answer: is it what you needed?","ask_key":"m-4390","for":"@sam.ortiz","ask":"Does the export still need the old CSV header row?","status":"On it","waited":"1d","link":"/conversation/c7d2…5b/thread/m-4390?m=m-4390","row_id":3,"line":"Sam Ortiz answered Does the export still need the old CSV header row?","answered_by":"Sam Ortiz","answer_id":"m-4396","reopen":"the Popcorn send_message tool with {\"routine_id\": \"c7d2…5b\", \"thread_id\": \"m-4390\", \"text\": \"<the reply>\"}","next_does":"yours to check: nothing more is due if it's what you needed; a reply in its thread says it isn't"}
 
-## Other updates: 1 new since then; 1 in its thread under Needs you
+## Other updates: 1; 1 in its thread under Needs you
 
 ---
 Reference for reading threads: What changed (threads to read) and Who's who (handles).

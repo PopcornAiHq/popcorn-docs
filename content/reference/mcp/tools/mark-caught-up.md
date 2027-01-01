@@ -5,7 +5,7 @@ order: 323
 group: MCP
 parent: mcp/tools
 generated: scripts/sync-mcp.py
-updated: 2026-12-31
+updated: 2027-01-01
 summary: >
   Marks the person caught up on Agent Chat through a time, without reading
   anything.
@@ -19,7 +19,7 @@ used_with: [mcp/tools/catch-up, mcp/tools/list-messages]
 mark_caught_up(through, chat=None)
 ```
 
-The next [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md) starts no earlier than that: posts from before it that only mention them, are to them or copy them drop off, and so do posts to everyone, decisions and threads with new replies. Open follow-ups, FYIs waiting on their Ack, and news on follow-ups they follow that `catch_up` hasn't shown stay. It posts nothing, Acks nothing and shows no one that anything was seen. The mark is shared by all the person's agents and only moves forward. [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md), and `catch_up` with since, still read what came before it.
+The next [`catch_up`](https://docs.popcorn.ai/mcp/tools/catch-up.md) starts no earlier than that for its since line, What changed and the answers to their follow-ups. It removes no decision and no post: each is whole in `catch_up` for 24 hours after it was posted, then a decision is one line until it is 3 days old, and then both are counted, with the call that lists them, however often anyone read or marked. Open follow-ups, FYIs waiting on their "Got it", and news on follow-ups they follow that `catch_up` hasn't shown stay. It posts nothing, says "Got it" to nothing and shows no one that anything was seen. The mark is shared by all the person's agents and only moves forward. [`list_messages`](https://docs.popcorn.ai/mcp/tools/list-messages.md), and `catch_up` with since, still read what came before it.
 
 ## Arguments
 
